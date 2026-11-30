@@ -2,57 +2,94 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE56A606A329
-	for <openbmc@archiver.kernel.org>; Mon, 30 Nov 2026 00:26:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D68606A325
+	for <openbmc@archiver.kernel.org>; Mon, 30 Nov 2026 09:08:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQASPm7U
+	dkim=pass (2048-bit key) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lyLfNb1O
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jd4Yv2Q9Tz2yDs;
-	Mon, 30 Nov 2026 11:25:55 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795998355;
-	cv=none; b=WP6Quu7xUIgoWB2BovPD1xwo+eGmYHrjw/y98aTJIYwHdPCJoUVcFz4EMaOGkB8zK0RPc2UCF8FrDnTNR/4rhuW46eKKCCy2eNyKZQA77KLTD7NNeBKhDpH1asZ7IFfUk9vFrvo0su1rDnOVL20QXT8pYC154PgZoshMfmuEcNhaJkmrg22NfIpjKSAmPXFqgzDSPqz+h7iQB0W97q+PzvNcmY3HBPgQiLvAuXJZp4XG0RJePcIX5gf3xwzFWJMMXjx3nFRtrGKLRG8X1J0NoRF0nLwrz8DPGSBBknSzEKOr0qdBU+zTdW8Y+GIIxckrMqHXVS8V/TjxoV3emuuqfw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdJ8W67QGz2yHD;
+	Mon, 30 Nov 2026 20:08:11 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::431"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796029691;
+	cv=none; b=obziBtKa4bVpvV3sajHwLcYV9FiX6pLP8SQKMivCwkuFXiy6zOy80hAeE9SsEfOD/uGJQKs4FxG2rGJY+tIdepRdJtyC6jeIIAByLf4AFr59eYqWtwkBgtnzzqc/rDhrktQSB3CwiBNNLe3xpTDfdG1ZWQ3ZwoHQiH4FfoazDGXtN57QRlbsHV83NNyTmNRZje8nvCxLl147sIRYlcvfDJD1efWSbLZf2hHwilhz9O/INj02bn/S5i+YcaRz2cRhINR+vpg3XE2SD5HhApQpCOdUN6t2Wm9W/jwHUGiBMnUQIt6bDcj9Gr5a4uZVOqnuNJyczQ2PdoBfEvyF+AumSA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1795998355; c=relaxed/relaxed;
-	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=OhQpV6yt/TyvIiXQgOK0PJWzQkuv8ZeQlmmiFQETpNQKbwbpOW6N/pJXxjkqFo3nex4KyrijiylvvcfaZyFNuad4wBGY89e34O/LSqOymy42AugTjrAaOqo3i2doOQxTAhMPS2ez2hCMCH06ThbqPRplYTjWf/M6OeueDoNnpbB26sQ8xAH/S2tzt1LsXG23XlWaHpnt+LAZIqDkdewjdw/z+Cl2d/DA4b5SkieKfv6ydOdRVugNXIo7CNsaa9P7L9GQnHXOoW3lja7J4YW83/hcTQlVsqygYwIlHdw4Mhc1cJ0jt3r5n6/soMPZs2fx/bsMjrGWsggV0zkOtTTPcA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQASPm7U; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=linusw@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796029691; c=relaxed/relaxed;
+	bh=tUN9tEvr9LNvWsHTZBdHLwyocFdmdYvLvfST5A1T1yk=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=NN3mObKAeQXDaQ9Cr5kjEoxQhODMQetGEdaU574zVDOei28fixHbU3nD9JmQL/o9iix7coYLszenM6STSK2fcbLTB1OskYbJN5oB5PhtvLxK/NtWRscHTxKGI7lnvJxHVyJWbWk5MEeki+3igKWcKg7ROWWctDyPBiMCQFKI5oNQcHsHqQhPPsPT7swTDdVQUs2Wgt81fhj8jzA7vyYMiJol71LxFYYIns7sj2KK11JMtQtwBy5BF/Kcz9hR+SL3QrEeFiLV4eXcwzkt1Jmuo+t3btQKvR9HRWJtwVmXQey/gTIps30qf/AtDG1DXuPOSHCym1C49LrtUsYXA2nHWA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lyLfNb1O; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::431; helo=mail-pf1-x431.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQASPm7U;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lyLfNb1O;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=linusw@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::431; helo=mail-pf1-x431.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pf1-x431.google.com (mail-pf1-x431.google.com [IPv6:2607:f8b0:4864:20::431])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jd4Yt2Nmdz2xRv
-	for <openbmc@lists.ozlabs.org>; Mon, 30 Nov 2026 11:25:54 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 84CB244845
-	for <openbmc@lists.ozlabs.org>; Mon, 30 Nov 2026 00:25:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5568D1F00926
-	for <openbmc@lists.ozlabs.org>; Mon, 30 Nov 2026 00:25:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998351;
-	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IQASPm7UkJhgY+CRmsEUBiNsMH6ugvTFYOLT8uX2U1kQljjMbxpzQzVOX9DPBVR79
-	 MK0OFyXYC6Bs4Q1cTbB/AQGwdCobiJQpTFYlyO2mIzV7aZUxSjOtZawWLcwyEd5xBk
-	 LFeawWPeHEaihxGbYDoFrseb8cCLkv2yYP+eFKexehHw9kKvqheIvVjzYlFnaOQGtR
-	 zH9rFsE9AujuzzS2pK7Xy/P+NdSQ5hm4axjLUxFI3ygqPLGY+CLDYUj75uDsWHuXBd
-	 p4x7ncMuFkl+NYrfu1SkiI3Zbh5riyWY8xkEhrsbp3DS39J+/qn01siB76RiorjmuE
-	 KCZ/++J5KPjvA==
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so4398074e87.1
-        for <openbmc@lists.ozlabs.org>; Sun, 29 Nov 2026 16:25:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFC6F6J6HD3uDZ19DBLRrqJLtCT5ToQfSYievUXmPTjzsY3CcuKyG/PSVfPNoFH1yL+4edS9/k8@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z+QUiSFlSOL05F7AzFeWWuYO1r9A//jb9SmU0zBEqVxM74rVDqx
-	RO17Ds/1q5Cy4DTkISs5D+Mxiu0LflLan1CWGFQZkNijBzxmQEj/GFBOtI4m2Vex5sdBZJarn2V
-	Bxesb/10g3kFLc/3N+xmLkSlzv/mYHKI=
-X-Received: by 2002:ac2:4f0e:0:b0:5c3:282d:4ee9 with SMTP id
- 2adb3069b0e04-5c3282d4f55mr5429579e87.48.1795998349836; Sun, 29 Nov 2026
- 16:25:49 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdJ8T1g8Zz2xLG
+	for <openbmc@lists.ozlabs.org>; Mon, 30 Nov 2026 20:08:07 +1100 (AEDT)
+Received: by mail-pf1-x431.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so5990053b3a.1
+        for <openbmc@lists.ozlabs.org>; Mon, 30 Nov 2026 01:08:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796029684; x=1796634484; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tUN9tEvr9LNvWsHTZBdHLwyocFdmdYvLvfST5A1T1yk=;
+        b=lyLfNb1OK4hgMhhnTzW/SF63uxzBHQ4BUgfiniSGVG2IVP+6qQkrVMleHYlT23llxg
+         AG+kUsl9OREks7UBe5X4HkcYsFoNIu9yOzQrITX8L9s5t4sL98z2CEjyVnlhJ/OTi+JP
+         Ru+3sxurQJymrw3N40X8SazaX9ZFj3x2H1/0i9js+70njD24OssS0EY2lSVrgO9YH7zZ
+         ZmVK10+z6WlMChCIfGCZ+LGAlRpC//KL6qoEyL+y3zFmNfR+V12/rlwhk/ZcvypZW5xI
+         7NcqL25wpSZys1lzQpeg1WPYbX9R3r7eDOlOilUAq6t4gj72PLTrkdXRZ+HBGykggo1Q
+         U9KQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796029684; x=1796634484;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tUN9tEvr9LNvWsHTZBdHLwyocFdmdYvLvfST5A1T1yk=;
+        b=JZgRioUldt/+FkX73Seh9cYUNqwu1vHLbTnzBmKaL0BH8T2o37+0xsKPt/pPh8H4rr
+         93dIIx+yypadFf+wfTr9S5Yb0ntNXxowdR+ZF18FXtgZHhOtIwcD1ykLzFPEt6B7sSYX
+         aVxwlN4TYx2rddTliwNXFLC9cBYuKnAxuR0+m6uby4ligMSOLoLMdLO/ZybdSArwbkad
+         jOVhoKLq4WuxcDFSzuDyiGQsMCnTtiTCK03ZefhdZHl9zY6BxnDjNpiSZ/ipAgDKCa2M
+         w1+3M2SDqCekQ1jeHb9gZJ2qW2tOLT/7pU+kTSxRiQqwAEoCb6cRnboESAzYyU+uqNYr
+         AmVw==
+X-Forwarded-Encrypted: i=1; AL+hErFKteU4ZWi79LmjB8SNuOg95Q6dnKsc4lskj40bHFkUj6ZEbzEska6lLmLTt4lvfT6KQOP+ghAa@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/dvcJegntSxlzJWGlGksmku/yZMhXX2dYwQT2v7BA6f2Tqxttc
+	+vKKjKxigv+fmjH9myMA36FK+/wBayJbSIk4Gh8RanbboHdNzbkR1YrY4q+HoEYIG60=
+X-Gm-Gg: AZFdTZft/FbUm3rWnIV6pr4w3TXRMPU/GdQItvkSgUf7HS0AMHgzoUKC0VLSeeh0cV0
+	x7x1eqtUQlZ04rf3XoG9HQCcP9uxe633d1nlBEDjmqvbTaLtweA0XHVxDIpcfnNy97Gk7ttAicM
+	wDYF2PJRMkYhroPzFn3bGsDB/ZgouEIIM6pKrzfvddq7KNagsTbD8pF0O6YP3gZ1p0Rmjqjxzwb
+	L8+lD9du9gDky9qIaBRYXPBMIv01ZCYfQL+PxP7JYgTqLJnXxouMDAnenA/uHDGcBp2Eclj3mz6
+	lvaAjXz/sVJXBq1nhWMZAsKt4HBCLimO8VtZzfNqbUJlyNJJfuVhO1KsCUx7BkfNubpe9VvpBRF
+	bAYznwg4LLkQ2G8QGaFGFVjGJEjcts4IwnhMNlRJZR5hGbNg4mjto+htdpy+ViaINqqgo7pLhpo
+	YGcuNIN4QmVer+QtzYs39e5WleWoTt/KhJrN++Nh3XN2vISgraVUNecQaynIfF/Hz8kcTN11blO
+	1TZiEVQHKyAr8t2ygM8mYW6ngkCOicWGRzdG6CI5/59xqxROHAvA9KYeFLhHYzlM5Vz8LFwTCyU
+	i6q+eO0x+N3j8PSLY1tUwh60uvDg4TBd1CWknC7aciInDKatAkBhfT/wdS4e4X9vbwDsXGvLkp5
+	k4ZYVo8DYuDhTyw==
+X-Received: by 2002:a05:6a00:929c:b0:8b8:39ac:fed9 with SMTP id d2e1a72fcca58-8c7ddbc8689mr24630678b3a.27.1796029684410;
+        Mon, 30 Nov 2026 01:08:04 -0800 (PST)
+Received: from wak.c.googlers.com.com (246.21.127.34.bc.googleusercontent.com. [34.127.21.246])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873f11da2sm16825663b3a.55.2026.11.30.01.08.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:08:04 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>
+Cc: Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	linux-clk@vger.kernel.org,
+	openbmc@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	"William A. Kennington III" <william@wkennington.com>
+Subject: [PATCH] clk: npcm7xx: Mark the dividers read-only
+Date: Mon, 30 Nov 2026 09:08:02 +0000
+Message-ID: <20261130090802.714600-1-william@wkennington.com>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -64,74 +101,126 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
-In-Reply-To: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 01:25:36 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
-X-Gm-Features: Aa3M54ozV4kMo1J7VtYrlzDggA1CUr1VdoqjrnoVzCJUDm0WakBPQGzWS0HfFNw
-Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
-Subject: Re: [PATCH] irqchip: Convert chained handlers to guard_chained_irq()
-To: Peng Fan <peng.fan@linux.dev>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Gregory Clement <gregory.clement@bootlin.com>, 
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Ryan Chen <ryan_chen@aspeedtech.com>, 
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Tan Siewert <tan.siewert@9elements.com>, Eddie James <eajames@linux.ibm.com>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
-	Scott Branden <sbranden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Caleb James DeLisle <cjd@cjdns.fr>, 
-	Marc Zyngier <maz@kernel.org>, Miodrag Dinic <miodrag.dinic@mips.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Herve Codina <herve.codina@bootlin.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, Vladimir Zapolskiy <vz@mleia.com>, 
-	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, Anup Patel <anup@brainfault.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Samuel Holland <samuel.holland@sifive.com>, 
-	Qin Jian <qinjian@cqplus1.com>, Changhuang Liang <changhuang.liang@starfivetech.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Nishanth Menon <nm@ti.com>, 
-	Tero Kristo <kristo@kernel.org>, Santosh Shilimkar <ssantosh@kernel.org>, 
-	Michal Simek <michal.simek@amd.com>, Anirudha Sarangi <anirudha.sarangi@amd.com>, 
-	Tushar Nimkar <tushar.nimkar@amd.com>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, openbmc@lists.ozlabs.org, 
-	linux-aspeed@lists.ozlabs.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-mips@vger.kernel.org, imx@lists.linux.dev, loongarch@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-sunxi@lists.linux.dev, git@amd.com, linux-arm-msm@vger.kernel.org, 
-	Peng Fan <peng.fan@nxp.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UPPERCASE_50_75 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 14, 2026 at 4:06=E2=80=AFPM Peng Fan <peng.fan@linux.dev> wrote=
-:
+From: Tomer Maimon <tmaimon77@gmail.com>
 
-> From: Peng Fan <peng.fan@nxp.com>
->
-> Use the scope-based guard_chained_irq() helper in all chained handlers
-> under drivers/irqchip/ so that chained_irq_exit() is always invoked when
-> the handler returns. Handlers that duplicated the exit call on an error
-> path or jumped to a common exit label simply return now and rely on the
-> guard.
->
-> No functional changes.
->
-> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+The NPCM7xx clock dividers are programmed by the boot firmware. The
+driver registers them as ordinary dividers, so a consumer that calls
+clk_set_rate() reprograms them.
 
-Nice.
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Register the dividers with CLK_DIVIDER_READ_ONLY, so that the kernel
+keeps what the firmware has set up. clk-npcm8xx already registers most
+of its dividers this way. The SPI3 divider stays writable.
 
-Yours,
-Linus Walleij
+The one in-tree consumer that sets the rate of these clocks is
+spi-npcm-fiu, which asks for the maximum frequency of the flash on each
+transfer. FIU0 and FIUX are clocked from the SPI0 and SPIX dividers, so
+they now stay at the rate the firmware chose and clk_set_rate() on them
+succeeds without changing anything. FIU3 is clocked from the SPI3
+divider and is not affected.
+
+Signed-off-by: Tomer Maimon <tmaimon77@gmail.com>
+[william@wkennington.com: add the flag in place, rewrite the commit message]
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+---
+ drivers/clk/clk-npcm7xx.c | 38 +++++++++++++++++++-------------------
+ 1 file changed, 19 insertions(+), 19 deletions(-)
+
+diff --git a/drivers/clk/clk-npcm7xx.c b/drivers/clk/clk-npcm7xx.c
+index 562d2d406d7a..cb206d22e0f7 100644
+--- a/drivers/clk/clk-npcm7xx.c
++++ b/drivers/clk/clk-npcm7xx.c
+@@ -335,66 +335,66 @@ static const struct npcm7xx_clk_mux_data npcm7xx_muxes[] __initconst = {
+ /* configurable dividers: */
+ static const struct npcm7xx_clk_div_data npcm7xx_divs[] __initconst = {
+ 	{NPCM7XX_CLKDIV1, 28, 3, NPCM7XX_CLK_S_ADC,
+-	NPCM7XX_CLK_S_TIMER, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_ADC},
++	NPCM7XX_CLK_S_TIMER, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_ADC},
+ 	/*30-28 ADCCKDIV*/
+ 	{NPCM7XX_CLKDIV1, 26, 2, NPCM7XX_CLK_S_AHB,
+-	NPCM7XX_CLK_S_AXI, 0, CLK_IS_CRITICAL, NPCM7XX_CLK_AHB},
++	NPCM7XX_CLK_S_AXI, CLK_DIVIDER_READ_ONLY, CLK_IS_CRITICAL, NPCM7XX_CLK_AHB},
+ 	/*27-26 CLK4DIV*/
+ 	{NPCM7XX_CLKDIV1, 21, 5, NPCM7XX_CLK_S_TIMER,
+-	NPCM7XX_CLK_S_TIM_MUX, 0, 0, NPCM7XX_CLK_TIMER},
++	NPCM7XX_CLK_S_TIM_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_TIMER},
+ 	/*25-21 TIMCKDIV*/
+ 	{NPCM7XX_CLKDIV1, 16, 5, NPCM7XX_CLK_S_UART,
+-	NPCM7XX_CLK_S_UART_MUX, 0, 0, NPCM7XX_CLK_UART},
++	NPCM7XX_CLK_S_UART_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_UART},
+ 	/*20-16 UARTDIV*/
+ 	{NPCM7XX_CLKDIV1, 11, 5, NPCM7XX_CLK_S_MMC,
+-	NPCM7XX_CLK_S_SD_MUX, 0, 0, NPCM7XX_CLK_MMC},
++	NPCM7XX_CLK_S_SD_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_MMC},
+ 	/*15-11 MMCCKDIV*/
+ 	{NPCM7XX_CLKDIV1, 6, 5, NPCM7XX_CLK_S_SPI3,
+ 	NPCM7XX_CLK_S_AHB, 0, 0, NPCM7XX_CLK_SPI3},
+ 	/*10-6 AHB3CKDIV*/
+ 	{NPCM7XX_CLKDIV1, 2, 4, NPCM7XX_CLK_S_PCI,
+-	NPCM7XX_CLK_S_GFX_MUX, 0, 0, NPCM7XX_CLK_PCI},
++	NPCM7XX_CLK_S_GFX_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_PCI},
+ 	/*5-2 PCICKDIV*/
+ 	{NPCM7XX_CLKDIV1, 0, 1, NPCM7XX_CLK_S_AXI,
+-	NPCM7XX_CLK_S_CPU_MUX, CLK_DIVIDER_POWER_OF_TWO, CLK_IS_CRITICAL,
++	NPCM7XX_CLK_S_CPU_MUX, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, CLK_IS_CRITICAL,
+ 	NPCM7XX_CLK_AXI},/*0 CLK2DIV*/
+ 
+ 	{NPCM7XX_CLKDIV2, 30, 2, NPCM7XX_CLK_S_APB4,
+-	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB4},
++	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB4},
+ 	/*31-30 APB4CKDIV*/
+ 	{NPCM7XX_CLKDIV2, 28, 2, NPCM7XX_CLK_S_APB3,
+-	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB3},
++	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB3},
+ 	/*29-28 APB3CKDIV*/
+ 	{NPCM7XX_CLKDIV2, 26, 2, NPCM7XX_CLK_S_APB2,
+-	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB2},
++	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB2},
+ 	/*27-26 APB2CKDIV*/
+ 	{NPCM7XX_CLKDIV2, 24, 2, NPCM7XX_CLK_S_APB1,
+-	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB1},
++	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB1},
+ 	/*25-24 APB1CKDIV*/
+ 	{NPCM7XX_CLKDIV2, 22, 2, NPCM7XX_CLK_S_APB5,
+-	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB5},
++	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB5},
+ 	/*23-22 APB5CKDIV*/
+ 	{NPCM7XX_CLKDIV2, 16, 5, NPCM7XX_CLK_S_CLKOUT,
+-	NPCM7XX_CLK_S_CLKOUT_MUX, 0, 0, NPCM7XX_CLK_CLKOUT},
++	NPCM7XX_CLK_S_CLKOUT_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_CLKOUT},
+ 	/*20-16 CLKOUTDIV*/
+ 	{NPCM7XX_CLKDIV2, 13, 3, NPCM7XX_CLK_S_GFX,
+-	NPCM7XX_CLK_S_GFX_MUX, 0, 0, NPCM7XX_CLK_GFX},
++	NPCM7XX_CLK_S_GFX_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_GFX},
+ 	/*15-13 GFXCKDIV*/
+ 	{NPCM7XX_CLKDIV2, 8, 5, NPCM7XX_CLK_S_USB_BRIDGE,
+-	NPCM7XX_CLK_S_SU_MUX, 0, 0, NPCM7XX_CLK_SU},
++	NPCM7XX_CLK_S_SU_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_SU},
+ 	/*12-8 SUCKDIV*/
+ 	{NPCM7XX_CLKDIV2, 4, 4, NPCM7XX_CLK_S_USB_HOST,
+-	NPCM7XX_CLK_S_SU_MUX, 0, 0, NPCM7XX_CLK_SU48},
++	NPCM7XX_CLK_S_SU_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_SU48},
+ 	/*7-4 SU48CKDIV*/
+ 	{NPCM7XX_CLKDIV2, 0, 4, NPCM7XX_CLK_S_SDHC,
+-	NPCM7XX_CLK_S_SD_MUX, 0, 0, NPCM7XX_CLK_SDHC}
++	NPCM7XX_CLK_S_SD_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_SDHC}
+ 	,/*3-0 SD1CKDIV*/
+ 
+ 	{NPCM7XX_CLKDIV3, 6, 5, NPCM7XX_CLK_S_SPI0,
+-	NPCM7XX_CLK_S_AHB, 0, 0, NPCM7XX_CLK_SPI0},
++	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_SPI0},
+ 	/*10-6 SPI0CKDV*/
+ 	{NPCM7XX_CLKDIV3, 1, 5, NPCM7XX_CLK_S_SPIX,
+-	NPCM7XX_CLK_S_AHB, 0, 0, NPCM7XX_CLK_SPIX},
++	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_SPIX},
+ 	/*5-1 SPIXCKDV*/
+ 
+ };
 
