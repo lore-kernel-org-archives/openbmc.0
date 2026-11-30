@@ -1,41 +1,41 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2003B606A325
-	for <openbmc@archiver.kernel.org>; Mon, 30 Nov 2026 09:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01305606A331
+	for <openbmc@archiver.kernel.org>; Mon, 30 Nov 2026 09:52:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=ZtPu24Y6
+	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=f5qv/x6V
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdK7M0hLbz2yMP;
-	Mon, 30 Nov 2026 20:52:15 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c107::9" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796032334;
-	cv=pass; b=H1JtWyoI/0gAXeeCuScXtsFv8j3yiXhWBxhP2w1YBoHDgULcnDZrntMlDm/DWpT8S2HWAWrVXLezfyXiXnL90yIt7zlS2uY8dtQoFvL3XwuCSr6ig7rDJWvIaM0b2EHIprbRqiSLe4q0+gpW/dW5xVpSanXIQLNYvOVOrS1w7V144FB3L28QDWhE3U9bPH6i0R8GqVD+n2GXkzKqyruVQBX55rbF5J0SdJRHVyv74O8+TJ6r3MpGU5x8izAlH9s2xlBr6NLnS+zSTAXTUORhIWYbb9YQUxoifW6NCHvzvtft/ziVjfsYL8MZUZfGat003JS0AFx4rs19ww321j28Ag==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdK7S3jvlz2yPR;
+	Mon, 30 Nov 2026 20:52:20 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c107::3" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796032340;
+	cv=pass; b=olL6NTQDMq0scJtattcS+J2uS383Pfv9PcFpuOp0zYLebKYu3T82JtoWbHOVf09I+lZJgBmxkwQ1o73+oZiqq7oG8w3xaqXACbFDDtPL503Eh13cix+toUtQnYE6ci9JbZn0V43rWpGnn+yMqSDcJJgYGr7lQ250IJIM3vBv5jKgYozevJeGxWiXZnRWfFGcZExOMXpokQstqfMU0Qd+H7mFfyfb0opt50cT98LB04M7M7Ri9Q0PYEJ8qvt3XePPLGZUJmsvzlhpJOhB2SIMjkZgCg2MqxEtMwOARXJQagUnjjI8mHih6YoP30k59twCqBEVx143M55VC3869mtchg==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796032334; c=relaxed/relaxed;
-	bh=r9hOykBkhOueIuyzShhwit+wRE86eBEnGHUCnGaULng=;
+	t=1796032340; c=relaxed/relaxed;
+	bh=+uINOcsW5WCnGXX2CRHDumBtDL5wSJVeDLZG+RF5CJw=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=ec+bVCepaJdwymwQf8eoQKZrC3/+EddWzctEU6Bc9nxY/foY+ieIu9+p0nr+oaI/7tkpApto80cipIxwcaS+ursU0ESYP7SHpccjDcjD0gtoLbPsN1WOo2W/NsBoOH8rcHikqdpWD5s6z+/NKdbl+3yoNxuErupWTsWg7Dz4BMHPjUuXa1XzY6TTKdHGCCfY0HFz8YPXShluJkPbhiwUU1cFN9eNo3ViBacl5PEmO3nvTzYPa64dZKAuVZDlEJMc0Q5MJ3Pnc/Mput6BLKKP9gbxr/ESYSgRBYX7yKXO6jF26Z0TIvLYKpuoju/hpfGj4r2Z0Pmct7fC3ydvFNW8lw==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com; dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=ZtPu24Y6; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c107::9; helo=ph7pr06cu001.outbound.protection.outlook.com; envelope-from=pstepanovic@axiado.com; receiver=lists.ozlabs.org) smtp.mailfrom=axiado.com
+	 In-Reply-To:To:Cc; b=gmPv2J5tZ7dSg+BhFNsi5tTu3eo/5EkSCpvPTPQlJXVAbWHwt9LTYKMcni+oirJSUbZ0A3wu3iQercnI39F5bM2dXzpAmUX3Zb9hXySQF45xh5MNJbbqRto+IfkzFLuNASZDuWOvylAFndgOtaC2UXjYS/fuWIrDajjMJmyNBWPZl9XyWNnC9OxyEOs8yxaUf3WdQab18TFy6qOikgIfkSNDDKpKSufsg0ZK8Z4z/gcme1DLhI5YGLRAtaNvwYDx0hSM08MytG2niqkmsBbUj5ntZUaQBj06Ozfpy0eIXPZAM4BdiA9mxtGTWvS8hNKpqYiEt1mV5cV3PTJ7Lz2HVA==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com; dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=f5qv/x6V; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c107::3; helo=ph0pr06cu001.outbound.protection.outlook.com; envelope-from=pstepanovic@axiado.com; receiver=lists.ozlabs.org) smtp.mailfrom=axiado.com
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=ZtPu24Y6;
+	dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=f5qv/x6V;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=axiado.com (client-ip=2a01:111:f403:c107::9; helo=ph7pr06cu001.outbound.protection.outlook.com; envelope-from=pstepanovic@axiado.com; receiver=lists.ozlabs.org)
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azlp170100009.outbound.protection.outlook.com [IPv6:2a01:111:f403:c107::9])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=axiado.com (client-ip=2a01:111:f403:c107::3; helo=ph0pr06cu001.outbound.protection.outlook.com; envelope-from=pstepanovic@axiado.com; receiver=lists.ozlabs.org)
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azlp170110003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c107::3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdK7H3dfGz2xyB
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdK7H3qRpz2yLF
 	for <openbmc@lists.ozlabs.org>; Mon, 30 Nov 2026 20:52:10 +1100 (AEDT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=L9D//+2jRl5nwExlOFFUqjw2ZzV36iTgD0Td/lm8AxR9qWHxA4or3u2XbjDdnh8NYEyPyjRDgni0RebYvQk6UYxqVMxDkruaqLMu4aKUbusCLFsoHmLKcOWjkM1CGAdW2Wvtoinoxipu/jm+kvl9x5YENXnw+utaG+z9RQDdTgXPiQC9hOB19Hh058mFtHVQXjU9WI02Jam8QxLRqDL1j7hcufrzJRGeEtjjuWxP5UM9Q3nVuasZ6fVNffZlVdF9ZOLRoybP5uZuOjwiuQueW71WuuLTNLGZUixhnrb8yu3WrgN5vZbDTa2SuafSOiVlrFT8UDDV8AGcr4ptQ9rVSQ==
+ b=npgUPrHX11a1Maa1RUnuUeDqTB4Qiad4px0xOewzXl8+D8SCSvIcanKsYlN0M3SlFsbgKAhD9yD+8tW1fd9hXA4yZCw0zpACVsqBgtczPwHEC3DXd2/1V2uPNIJzJJ/qgWbSEMdcZ0jCWurCpJZj+TCNlxGZy5cZ/rSn0b67foJvdANd9dFYB4R26vlPXWRkr4ADbYGn0/CDXUF157LedkMO96V/6qWASlaf/2uDm8+4c2b11TSP4v9VvP8qVtH0FWeh9Mq746xttIS8TG9eOpzvTXwGY4kak8l11Y/3zNeoyuyfFgjbQCBIVBKXtWIGdqI4czFJJQipMzEViviWnw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r9hOykBkhOueIuyzShhwit+wRE86eBEnGHUCnGaULng=;
- b=SQALwVZKpXHkjibh9p5hnJnJXpVutCFEGqLhZSF29queVpWQL7uxNAt3hjAzVNcrObIQvmXMugKve9wtw1bVjCMkR1RGCh9ompZKnlgzl1JZTUYegaLDqHri0B80V3ajnvHnw93HpMtYLjfVKa7MUaJ/+qg3IVUHTfOXzWXTmZrcYkOsVMy/sK9+anrsyq8GvoZO7Yja00jg6c4DVBkZ83oOqhY0CqxFmEVZ+nujU1FlXflthE9QRT8ZTbr7E5rGyA9lxUckAWhsoiOoylsdJLK4B05JdBpE0RmCyAVvDuMgTkITnQRU/9+qT63T1RC/afNlMOxS6mivoBvbb3aPxg==
+ bh=+uINOcsW5WCnGXX2CRHDumBtDL5wSJVeDLZG+RF5CJw=;
+ b=g4sY38cJU25UnBhN4X+xaRQwzdqdXmhxgheGEBx8VPGDOZ0vEpaGGGKdGw+ccplCs8ytTZwKT7fvLgGVcH6cox8cW5abQEsMifB148R7f8G39NWfAFDmlgNrvhtxW3T8lPq1SqQ6hbXQ+MTEDizpWdonMg2gLJQsaaTA2ds+1JUK45wuhd8nRwilG1o0Xml1VYDjMC/xczuYkB2vhRdocTbPQATlXePTnPoHNrKrGEtYHTs3Z2PB6FK9H0hbpSHeCVDw9uJ0JV+CqApILodqOkwoQ2YD5clkObB4zcosNte6OYIoJgFOTICnhF+NiL91yb0yuKpNUR8LbsMNyn1J5w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  64.62.143.114) smtp.rcpttodomain=axiado.com smtp.mailfrom=axiado.com;
  dmarc=none action=none header.from=axiado.com; dkim=none (message not
@@ -43,18 +43,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r9hOykBkhOueIuyzShhwit+wRE86eBEnGHUCnGaULng=;
- b=ZtPu24Y60VyB91LdR0yXFvbApcSGyrIQkkDoW8gyzP79npQ9NKuNHXQH60STw5Ll889I6QTN6kxujbT/BJjXnI5qwbgDkkDCB7x+/VrK4ZIXHv9EX+xkXkBaVnZXG4g+TPpOO438cw4d5XhTbA+cAAg48+0alYq0e1MCxg5aci3R/mOhumULfPsLaE4nCTEZwrNDL6D7UAQQgzFwAKOtuAggKAp9uUIJs0q38ZKgsBbntw2WqX4Mt2BAq1evlmdNyG/TSLoYwdn3SH1aQsCeEgIkJ4hErG3mf/3D3yra8C017tY8N1yBmBW2TmO6py4IxsCh4Uoql5Ihkg0udnnFvg==
-Received: from CH0PR03CA0331.namprd03.prod.outlook.com (2603:10b6:610:11a::22)
- by DM4PR18MB5145.namprd18.prod.outlook.com (2603:10b6:8:50::12) with
+ bh=+uINOcsW5WCnGXX2CRHDumBtDL5wSJVeDLZG+RF5CJw=;
+ b=f5qv/x6VEemWL0wLl72rH5iPP6xWhnDTlpcbZ3Ea58kwnsJoUFBVCFEtHcssLfAp7u+E4Stvzqjb178SKMv9Tu8reIgiF9lZGvo0plmG9N0mcOsJdPQrP0Ky2XcFOWCRKj2i+lTvVb+n07tfZGyYxK1bQZ1GoR5x3Pis4D78VvFPPhyjTRQO2KBtC8/zF7rHQIwdCXLi9V4UujNiBhI5VcRz0vlr/a1DLFrgKIoAOUp3MHvSVI2WT3RONX/g4IR1Z0CHwbagHv/bhloCeQuPWLcVbLaf1Ite6BaR5LU5O7eXfpcmuvT0tM8D9X0dOflYasrQXLGGqIipWCuE0PDYog==
+Received: from CYXPR02CA0075.namprd02.prod.outlook.com (2603:10b6:930:ce::28)
+ by MW4PR18MB5108.namprd18.prod.outlook.com (2603:10b6:303:1b7::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
- 2026 09:51:51 +0000
-Received: from CH1PEPF0005BD5E.namprd02.prod.outlook.com
- (2603:10b6:610:11a:cafe::11) by CH0PR03CA0331.outlook.office365.com
- (2603:10b6:610:11a::22) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Mon, 30
- Nov 2026 09:51:51 +0000
+ 2026 09:51:50 +0000
+Received: from MWH0EPF000DD311.namprd05.prod.outlook.com
+ (2603:10b6:930:ce:cafe::66) by CYXPR02CA0075.outlook.office365.com
+ (2603:10b6:930:ce::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 09:51:50 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 64.62.143.114) smtp.mailfrom=axiado.com; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=axiado.com;
@@ -62,16 +62,16 @@ Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
  designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com;
  client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
 Received: from smtp.corp.axiado.com (64.62.143.114) by
- CH1PEPF0005BD5E.mail.protection.outlook.com (10.167.244.247) with Microsoft
+ MWH0EPF000DD311.mail.protection.outlook.com (10.167.249.9) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
  via Frontend Transport; Mon, 30 Nov 2026 09:51:50 +0000
 Received: from axz-uw1-build-vm02.corp.axiado.com (unknown [10.14.1.22])
-	by smtp.corp.axiado.com (Postfix) with ESMTP id 16CF34186B5A;
-	Mon, 30 Nov 2026 01:51:50 -0800 (PST)
+	by smtp.corp.axiado.com (Postfix) with ESMTP id B3A2E4186B58;
+	Mon, 30 Nov 2026 01:51:49 -0800 (PST)
 From: Petar Stepanovic <pstepanovic@axiado.com>
-Date: Mon, 30 Nov 2026 01:51:48 -0800
-Subject: [PATCH v7 3/6] usb: gadget: udc: crg: Add ring and transfer
- management
+Date: Mon, 30 Nov 2026 01:51:46 -0800
+Subject: [PATCH v7 1/6] dt-bindings: usb: gadget: udc: add Axiado AX3000
+ and AX3005 UDC
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -85,7 +85,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-axiado-ax3000-usb-device-controller-v7-3-f240b1418955@axiado.com>
+Message-Id: <20261130-axiado-ax3000-usb-device-controller-v7-1-f240b1418955@axiado.com>
 References: <20261130-axiado-ax3000-usb-device-controller-v7-0-f240b1418955@axiado.com>
 In-Reply-To: <20261130-axiado-ax3000-usb-device-controller-v7-0-f240b1418955@axiado.com>
 To: Prasad Bolisetty <pbolisetty@axiado.com>, 
@@ -98,41 +98,42 @@ Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  openbmc@lists.ozlabs.org, Petar Stepanovic <pstepanovic@axiado.com>, 
  Krutik Shah <krutikshah@axiado.com>, 
- Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
+ Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796032309; l=23214;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796032309; l=3700;
  i=pstepanovic@axiado.com; s=20250916; h=from:subject:message-id;
- bh=myr7My0j6IAxUka1Sni5rIwSao1uuvZnrXUvE1hcukk=;
- b=c2IDhQy1zYY3IbC6ZWeRVIRXoeDt6UvzoMDs/oQoztbYH4WyQ5Fnu2Qtcre+FyP8odHlUL5RA
- zCiRcxWqmoCBgKNoZc/HASKUYd0R7KvB6P0skPLnzHbqK2MpcCpaSHD
+ bh=lnpyi6Q9RChYj2JDAeYW2gpvVeqZMNM8VW6oE8Bd6JI=;
+ b=C+dvNex44EVkJbibwdgSkV3wnOrifZ37wbtXpBFlDvzn0Et2avMWEbUPP2vr6kuyD0+wZO9QO
+ db7ujMOAwagDPbp11pPc8Tqyvagw+xKziC03S2fVtaPJluBhb0tQ/+4
 X-Developer-Key: i=pstepanovic@axiado.com; a=ed25519;
  pk=70f1UJOGT9U11ZK6o+ENXtv0I5wBE3e+Y9YWODzRsdI=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5E:EE_|DM4PR18MB5145:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7fae0d6d-70d9-453d-4bbf-08df4ec78ec5
+X-MS-TrafficTypeDiagnostic: MWH0EPF000DD311:EE_|MW4PR18MB5108:EE_
+X-MS-Office365-Filtering-Correlation-Id: d4396cc4-e3b7-448a-1cf5-08df4ec78e51
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|1800799024|7416014|376014|6133799003|261009223027099003|261009221227099003|22082099003|18002099003|21046099003|10067099003|56012099006|5023799004|261102123227099003|261026121527099003|261026140227099003|261022075727099003|261022105027099003|261022113327099003|261021121427099003|261028144727099003;
+	BCL:0;ARA:13230040|1800799024|82310400026|376014|7416014|36860700016|23010399003|22082099003|18002099003|6133799003|261009223027099003|10067099003|3023799007|13003099007|261026140227099003|261026121527099003|261102123227099003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|5023799004|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	+WH1cJsDlB5IKg1cmQY3LWCPl7KvD9geYQChNe1YSZhEDK+Q4v/6Y7xdrHdxvDy+5bB21fJg2JSnc2O2ier8pJBbFflQ1k98LZbv68J8XLmDxC3Ftcge0m6SkOTS5cyH1A+iv8u3MyWC0w64Ro/xozwgwY3ueROANWo+lt3KvaLRlIND8Ny5FsA+LXKyaXRjdyI4tt5MATrgA+dBKZoPSace0kyGaWxPTLg5lGE/TK2jddoN5hGvSGQj+tUyVC+RjrTCzRi8LvU+ks3wTf3mTsxN5hn31ZagLWRPkdm5sv9xUQIuP2GVNerUR3n0C/buPKNTN36zLyHKRvpFmoGH7nWIsMI9LrrM80WvoSb/oQHh1/eLMAqnx3L+SbggjNFtC5AJun9YR+9ZqbshjZ9lGlh5NRkZzZDDQGNQ4UkYX9lof11i0Kk0c6s/zavUA/gdv5ZDJ4PNTFoJr/64uZc798jTz3W1iAZ6krarqbEn3YJu2x1OGGSOMhDbT0eBiJ0cqsV+0sSe/CSzCRakQXS54AlJDDKvdQb5S7cHDoVtdb8+tdzWS6hiM43KVrHO/KXBeHfVvObumfZAPJs5r0uo15Q3wEtus+aNsKNEAaFG2HkNI6lECSot2sBH0HaKF4pj7rvD8aR1VbYMC0j7nFR+nE1m9CuhTTqB6k2Ky23XVFZgvbtl2n5bQ9oUD2AVDrU8dHuM5niXOnKuU5158nZxjg==
+	cC+Ul3mT1PhoXm3F3mHAw8rCeMl/Pp4+ZOI8SmlawfKoj6n3oMf+Ucka19u1qVEbJya1U/z2H3iXtxYOGbA0A4JWfkS9W6+dMEE72YiqEU+5tqJxBgAzGlU5sHJleq7QtJNFd2ksXhFieit6Ta8rrf6M7N7bcbAx3Y6+yoFfdHN0/NLfgP8p1q4GcS7DgrUBvZKj8TOgj/92dpzhhmGHZyho1TtHJWKU1EhYOzn+Jjgyp6JhmzhIhtwzVZz9oMADMjL4wSy6C0YNbtj3hTWjUEladfHLnYukUyNqRIE2vaTo8FvG5w2reRQsI6NdiaLUmxT6esO24+ZWVe2E6MlfOtLQzQfDGUW6mKr2tIgzYmVTBxYu4fesnWKmR37BkX/qVhv7vjwKhpRm47IUO6RGHhwzCwG+Spg05AOfw0ZM6Lr2p4tVp7MSmUVVsZxYmGBfgeyuCE1LP21ODJi2ynfO2baQw6/SIVbFBFzpzrLFWKNXA4EApS/SbrvtepgoV2Wf/Z9GwZAlXXVhz8Hw0k1KawgZrl0/xaSETKiEPi6jzEF2hYpxHpd4oduQlqpsUH7r9wxqBiyDtRBRx2rkR/dwig7GeeGKQ7G8OS5wqaSCaO2xGKdfgKcVQaBnlxiNYCGw8xdQAw7NSiE5NqHzlN7C8g==
 X-Forefront-Antispam-Report:
-	CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(7416014)(376014)(6133799003)(261009223027099003)(261009221227099003)(22082099003)(18002099003)(21046099003)(10067099003)(56012099006)(5023799004)(261102123227099003)(261026121527099003)(261026140227099003)(261022075727099003)(261022105027099003)(261022113327099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1102;
+	CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(376014)(7416014)(36860700016)(23010399003)(22082099003)(18002099003)(6133799003)(261009223027099003)(10067099003)(3023799007)(13003099007)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(5023799004)(56012099006);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	Y6SWxoedA02iRQbTgCm/7f5UodHlyLDuHseunQ6hqUisQU6dAzYab4H3G1NHwY7ueEJ2aZfXryTbTb6Qqq7nRyNCeMZ6U8lhYCGSPZCZE4SdkH9TxuyquvI3qL1+tzndafdCLg5nwSIcZAsAxjNvKvafEl4MFnKSPWeGGLGb/+K9ta9S8yEGtIHHnuC88ZdFpgS6r45OJL0d+Ae/CYyHMU7Fuf9jb1HQsOG3YUaqZVKUHnKWJAOUeANoO6RNi8Jjw2F7wxHKvNaQp+HXIJUvFjhlgjnKa60eFsZfHOvPjo9N1sHQGlFAeexCkrFIFwMdcXOfh+/QSqepdItLV8Eh1yCwzwNMU0IuMmLyaseNDuEZZv13TGy+1MVHzzA6RQOg7BQOOwefYhV0bX9z9WnDItdWhT/WEEJc//OqlE5PHcRcoKkRo29zQzoLWf+pRF2o
+	b7p6WhNiZ8nSb1PqWcDSt+emdFfiFXIiu+iNK5nU3k/zSzm3lD4jTMbIFwTfBPGIlqo0oCfvzqOeuR5XMpCCC1qn/Y+da1egTK00FeHQAqa81Q0L+vzuzmfhfWY+b3tstBqYqFcpHhtrlJrLMtaLflcOuEQUjNXiqKO6ywMCCZHCa+a3jhEPsrk9t6cI2nZqj79hrDOGHyks0sM9XUndbj62gxBXRJ4KHGNv1mSJPp9GnTOP88EUJggtUhKv1Zb9uuP5NuCvo96ExwjzTWgLByyB4vfydc5iJ/FQD2zRyitJZaqtF6+4txiyVF/Wm052y/G3u0bNhEmAAjtuXNJbB9Oo2rmkm+1M/46uy3m9B7rwSWQ+U62EAMcEzfvzLj4+7nWCpaPOWKAuo9WPggSNcOlncrC8zlOZSAaPuZ7AApQGinQ+rndPBnEj3nfDVizi
 X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:51:50.7422
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:51:50.1920
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7fae0d6d-70d9-453d-4bbf-08df4ec78ec5
+X-MS-Exchange-CrossTenant-Network-Message-Id: d4396cc4-e3b7-448a-1cf5-08df4ec78e51
 X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7;Ip=[64.62.143.114];Helo=[smtp.corp.axiado.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH1PEPF0005BD5E.namprd02.prod.outlook.com
+	MWH0EPF000DD311.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR18MB5145
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR18MB5108
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -140,8 +141,14 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch introduces the memory management and ring buffer logic
-(TRBs and event rings) required by the Axiado AX3000/AX3005 UDC.
+Add a Devicetree binding for the USB device controller integrated into
+the Axiado AX3000 and AX3005 SoCs.
+
+The controller is based on a Corigine USB 3.1 IP core that is
+dual-role capable (device and host), used here in device role. It
+provides SuperSpeed (5 Gb/s) or High-Speed (480 Mb/s) operation, and
+supports control, bulk, interrupt, and isochronous transfer types
+across multiple configurable endpoints.
 
 Co-developed-by: Krutik Shah <krutikshah@axiado.com>
 Signed-off-by: Krutik Shah <krutikshah@axiado.com>
@@ -149,742 +156,107 @@ Co-developed-by: Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
 Signed-off-by: Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
 Co-developed-by: Tzu-Hao Wei <twei@axiado.com>
 Signed-off-by: Tzu-Hao Wei <twei@axiado.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Petar Stepanovic <pstepanovic@axiado.com>
 ---
- drivers/usb/gadget/udc/crg/crg-udc-ring.c | 725 ++++++++++++++++++++++++++++++
- 1 file changed, 725 insertions(+)
+ .../devicetree/bindings/usb/axiado,ax3000-udc.yaml | 69 ++++++++++++++++++++++
+ MAINTAINERS                                        |  8 +++
+ 2 files changed, 77 insertions(+)
 
-diff --git a/drivers/usb/gadget/udc/crg/crg-udc-ring.c b/drivers/usb/gadget/udc/crg/crg-udc-ring.c
+diff --git a/Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml b/Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml
 new file mode 100644
-index 000000000000..6b2f0d2e781e
+index 000000000000..e119013ade75
 --- /dev/null
-+++ b/drivers/usb/gadget/udc/crg/crg-udc-ring.c
-@@ -0,0 +1,725 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Axiado AX3000/AX3005 USB Device Controller driver.
-+ *
-+ * Copyright (c) 2019 Corigine Inc.
-+ * Copyright (c) 2021-2026 Axiado Corporation.
-+ */
-+#include <linux/sched.h>
-+#include <linux/scatterlist.h>
-+
-+#include "crg-udc.h"
-+
-+void crg_udc_advance_dequeue_pt(struct crg_udc_ep *udc_ep)
-+{
-+	struct crg_udc_request *udc_req;
-+
-+	/* The completed request remains at the queue head until giveback. */
-+	if (!list_empty(&udc_ep->queue)) {
-+		udc_req = list_first_entry(&udc_ep->queue,
-+					   struct crg_udc_request, queue);
-+		if (!list_is_last(&udc_req->queue, &udc_ep->queue)) {
-+			udc_req = list_next_entry(udc_req, queue);
-+			if (udc_req->first_trb) {
-+				udc_ep->deq_pt = udc_req->first_trb;
-+				return;
-+			}
-+		}
-+	}
-+
-+	udc_ep->deq_pt = udc_ep->enq_pt;
-+}
-+
-+unsigned int crg_udc_count_trbs_linear(dma_addr_t addr, u64 len)
-+{
-+	unsigned int num_trbs = 0;
-+
-+	while (len) {
-+		u32 chunk = crg_udc_trb_chunk_len(addr, len);
-+
-+		if (!chunk)
-+			return 0;
-+		num_trbs++;
-+		addr += chunk;
-+		len -= chunk;
-+	}
-+
-+	return num_trbs;
-+}
-+
-+unsigned int crg_udc_count_trbs_sg(struct crg_udc_request *udc_req)
-+{
-+	struct scatterlist *sg;
-+	u64 remaining = udc_req->usb_req.length;
-+	unsigned int i;
-+	unsigned int num_trbs = 0;
-+
-+	for_each_sgtable_dma_sg(&udc_req->bounce->sgt, sg, i) {
-+		dma_addr_t addr;
-+		u64 len;
-+
-+		if (!sg_dma_len(sg))
-+			continue;
-+		if (!remaining)
-+			break;
-+
-+		len = min_t(u64, sg_dma_len(sg), remaining);
-+		addr = sg_dma_address(sg);
-+		while (len) {
-+			u32 chunk = crg_udc_trb_chunk_len(addr, len);
-+
-+			if (!chunk)
-+				return 0;
-+			num_trbs++;
-+			addr += chunk;
-+			len -= chunk;
-+			remaining -= chunk;
-+		}
-+	}
-+
-+	return remaining ? 0 : num_trbs;
-+}
-+
-+static dma_addr_t event_trb_virt_to_dma(struct crg_udc_event *udc_event,
-+					struct crg_event_trb *event)
-+{
-+	dma_addr_t dma_addr = 0;
-+	unsigned long seg_offset;
-+
-+	if (!udc_event || !event)
-+		return DMA_MAPPING_ERROR;
-+
-+	if ((void *)event < udc_event->event_ring.cpu_addr ||
-+	    (void *)event >=
-+		    udc_event->event_ring.cpu_addr + udc_event->event_ring.len)
-+		return DMA_MAPPING_ERROR;
-+
-+	seg_offset = (void *)event - udc_event->event_ring.cpu_addr;
-+	dma_addr = udc_event->event_ring.dma_addr + seg_offset;
-+
-+	return dma_addr;
-+}
-+
-+int crg_udc_init_event_ring(struct crg_gadget_dev *crg_udc, int index)
-+{
-+	struct crg_uicr __iomem *uicr = crg_udc->uicr[index];
-+	struct crg_udc_event *udc_event = &crg_udc->udc_event[index];
-+
-+	int ret;
-+	u32 buff_length;
-+	dma_addr_t mapping;
-+	bool erst_allocated = false;
-+
-+	buff_length = CRG_ERST_SIZE * sizeof(struct crg_erst);
-+	if (!udc_event->erst.cpu_addr) {
-+		udc_event->erst.cpu_addr = dma_alloc_coherent(
-+			crg_udc->dev, buff_length, &mapping, GFP_ATOMIC);
-+
-+		if (!udc_event->erst.cpu_addr)
-+			return -ENOMEM;
-+		erst_allocated = true;
-+	} else {
-+		mapping = udc_event->erst.dma_addr;
-+	}
-+
-+	udc_event->erst.len = buff_length;
-+	udc_event->erst.dma_addr = mapping;
-+	udc_event->p_erst = udc_event->erst.cpu_addr;
-+
-+	buff_length = CRG_EVENT_RING_SIZE * sizeof(struct crg_event_trb);
-+	if (!udc_event->event_ring.cpu_addr) {
-+		udc_event->event_ring.cpu_addr = dma_alloc_coherent(
-+			crg_udc->dev, buff_length, &mapping, GFP_ATOMIC);
-+
-+		if (!udc_event->event_ring.cpu_addr) {
-+			ret = -ENOMEM;
-+			goto err_free_erst;
-+		}
-+	} else {
-+		mapping = udc_event->event_ring.dma_addr;
-+	}
-+
-+	udc_event->event_ring.len = buff_length;
-+	udc_event->event_ring.dma_addr = mapping;
-+	/* Invalidate event handlers which dropped udc_lock during reset. */
-+	udc_event->generation++;
-+	udc_event->dequeued = 0;
-+	udc_event->evt_dq_pt = udc_event->event_ring.cpu_addr;
-+
-+	udc_event->evt_seg0_last_trb =
-+		(struct crg_event_trb *)(udc_event->event_ring.cpu_addr) +
-+		(CRG_EVENT_RING_SIZE - 1);
-+
-+	udc_event->ccs = 1;
-+
-+	udc_event->p_erst->seg_addr_lo =
-+		cpu_to_le32(lower_32_bits(udc_event->event_ring.dma_addr));
-+	udc_event->p_erst->seg_addr_hi =
-+		cpu_to_le32(upper_32_bits(udc_event->event_ring.dma_addr));
-+	udc_event->p_erst->seg_size = cpu_to_le32(CRG_EVENT_RING_SIZE);
-+	udc_event->p_erst->rsvd = cpu_to_le32(0);
-+	/* Ensure that event ring is updated */
-+	dma_wmb();
-+	/* clear the event ring, to avoid hw unexpected ops
-+	 * because of dirty data
-+	 */
-+	memset(udc_event->event_ring.cpu_addr, 0, buff_length);
-+
-+	/* Ensure that event ring is clear before programming
-+	 * ERSTBA/ERSTSZ/ERDP
-+	 */
-+	dma_wmb();
-+
-+	crg_udc->hw_dma_armed = true;
-+	writel(CRG_ERST_SIZE, &uicr->erstsz);
-+	writel(lower_32_bits(udc_event->erst.dma_addr), &uicr->erstbalo);
-+	writel(upper_32_bits(udc_event->erst.dma_addr), &uicr->erstbahi);
-+	writel(lower_32_bits(udc_event->event_ring.dma_addr) |
-+		       CRG_U3DC_ERDPLO_EHB,
-+	       &uicr->erdplo);
-+	writel(upper_32_bits(udc_event->event_ring.dma_addr), &uicr->erdphi);
-+
-+	writel((CRG_U3DC_IMAN_INT_EN | CRG_U3DC_IMAN_INT_PEND), &uicr->iman);
-+	/* Interrupt moderation: 4000 * 250ns = 1ms */
-+	writel(4000, &uicr->imod);
-+	return 0;
-+
-+err_free_erst:
-+	/* Only free what this call allocated; a pre-existing erst is owned
-+	 * by an earlier successful init and released by crg_udc_free_resources().
-+	 */
-+	if (erst_allocated) {
-+		dma_free_coherent(crg_udc->dev, udc_event->erst.len,
-+				  udc_event->erst.cpu_addr,
-+				  udc_event->erst.dma_addr);
-+		udc_event->erst.cpu_addr = NULL;
-+	}
-+	return ret;
-+}
-+
-+static bool is_event_ring_x_empty(struct crg_gadget_dev *crg_udc, int index)
-+{
-+	struct crg_event_trb *event;
-+	struct crg_udc_event *udc_event;
-+
-+	udc_event = &crg_udc->udc_event[index];
-+	if (udc_event->evt_dq_pt) {
-+		event = (struct crg_event_trb *)udc_event->evt_dq_pt;
-+
-+		if (FIELD_GET(EVE_TRB_CYCLE_BIT_MASK,
-+			      le32_to_cpu(event->dw3)) != udc_event->ccs)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+bool crg_udc_is_event_rings_empty(struct crg_gadget_dev *crg_udc)
-+{
-+	int i;
-+
-+	for (i = 0; i < CRG_RING_NUM; i++)
-+		if (!is_event_ring_x_empty(crg_udc, i))
-+			return false;
-+	return true;
-+}
-+
-+/* Snapshot the events visible to software while udc_lock is held. */
-+u32 crg_udc_pending_event_count(struct crg_udc_event *udc_event)
-+{
-+	struct crg_event_trb *event = udc_event->evt_dq_pt;
-+	u8 ccs = udc_event->ccs;
-+	u32 pending;
-+
-+	if (!event)
-+		return 0;
-+
-+	for (pending = 0; pending < CRG_EVENT_RING_SIZE; pending++) {
-+		if (FIELD_GET(EVE_TRB_CYCLE_BIT_MASK,
-+			      le32_to_cpu(READ_ONCE(event->dw3))) != ccs)
-+			break;
-+		if (event == udc_event->evt_seg0_last_trb) {
-+			event = udc_event->event_ring.cpu_addr;
-+			ccs ^= 1;
-+		} else {
-+			event++;
-+		}
-+	}
-+
-+	return pending;
-+}
-+
-+bool crg_udc_is_pointer_less_than(struct crg_transfer_trb *a,
-+				  struct crg_transfer_trb *b,
-+				  struct crg_udc_ep *udc_ep)
-+{
-+	if (!a || !b || !udc_ep->first_trb || !udc_ep->last_trb)
-+		return false;
-+	if (b > a && (udc_ep->enq_pt >= b || udc_ep->enq_pt < a))
-+		return true;
-+	if (b < a && (udc_ep->enq_pt >= b && udc_ep->enq_pt < a))
-+		return true;
-+	return false;
-+}
-+
-+int crg_udc_process_event_ring(struct crg_gadget_dev *crg_udc, int index,
-+			       unsigned long *flags)
-+{
-+	struct crg_event_trb *event;
-+	struct crg_udc_event *udc_event;
-+	struct crg_uicr __iomem *uicr = crg_udc->uicr[index];
-+	u32 val;
-+	dma_addr_t erdp;
-+	int ret;
-+	u32 generation;
-+	unsigned int processed = 0;
-+
-+	if (!uicr)
-+		return -ENODEV;
-+
-+	/* Do not touch the interrupter while the controller is resetting. */
-+	if (unlikely(crg_udc->resetting))
-+		return 0;
-+
-+	val = readl(&uicr->iman);
-+	val |= CRG_U3DC_IMAN_INT_PEND;
-+	writel(val, &uicr->iman);
-+
-+	udc_event = &crg_udc->udc_event[index];
-+	generation = udc_event->generation;
-+	/* Suspend drains this IRQ before it halts the controller. */
-+	while (udc_event->evt_dq_pt && !crg_udc->suspended) {
-+		event = (struct crg_event_trb *)udc_event->evt_dq_pt;
-+
-+		if (FIELD_GET(EVE_TRB_CYCLE_BIT_MASK,
-+			      le32_to_cpu(event->dw3)) != udc_event->ccs)
-+			break;
-+		/* Read the payload only after observing device ownership. */
-+		dma_rmb();
-+
-+		ret = crg_udc_handle_event(crg_udc, event, flags);
-+		/* The giveback callback may release the lock and reset the ring. */
-+		if (unlikely(generation != udc_event->generation ||
-+			     crg_udc->resetting))
-+			return 0;
-+		if (ret == -ECONNRESET) {
-+			/* The disconnect path rebuilt and reprogrammed the ring. */
-+			return 0;
-+		}
-+		if (ret < 0)
-+			dev_dbg(crg_udc->dev, "failed to process event: %d\n",
-+				ret);
-+
-+		/* Consume malformed events so they cannot pin the ring head. */
-+		if (event == udc_event->evt_seg0_last_trb) {
-+			udc_event->ccs = udc_event->ccs ? 0 : 1;
-+			udc_event->evt_dq_pt = udc_event->event_ring.cpu_addr;
-+		} else {
-+			udc_event->evt_dq_pt++;
-+		}
-+		udc_event->dequeued++;
-+
-+		/*
-+		 * udc_event state is only re-read from crg_udc, never cached
-+		 * across this drop, so releasing and reacquiring the lock
-+		 * here is safe and lets other udc_lock users, and this CPU's
-+		 * other interrupts, make progress during a busy event ring.
-+		 */
-+		if (++processed % CRG_EVENT_RING_BATCH == 0) {
-+			erdp = event_trb_virt_to_dma(udc_event,
-+						     udc_event->evt_dq_pt);
-+			if (!dma_mapping_error(crg_udc->dev, erdp)) {
-+				writel(upper_32_bits(erdp), &uicr->erdphi);
-+				writel(lower_32_bits(erdp) |
-+					       CRG_U3DC_ERDPLO_EHB,
-+				       &uicr->erdplo);
-+			}
-+			/* A busy ring may never be empty despite passing a reuse point. */
-+			if (crg_udc->deferred_trb_retries)
-+				crg_udc_retry_deferred_trbs(crg_udc);
-+			spin_unlock_irqrestore(&crg_udc->udc_lock, *flags);
-+			cond_resched();
-+			spin_lock_irqsave(&crg_udc->udc_lock, *flags);
-+			if (unlikely(generation != udc_event->generation ||
-+				     crg_udc->resetting))
-+				return 0;
-+		}
-+	}
-+
-+	/* update dequeue pointer */
-+	erdp = event_trb_virt_to_dma(udc_event, udc_event->evt_dq_pt);
-+	if (dma_mapping_error(crg_udc->dev, erdp))
-+		return -EINVAL;
-+	writel(upper_32_bits(erdp), &uicr->erdphi);
-+	writel(lower_32_bits(erdp) | CRG_U3DC_ERDPLO_EHB, &uicr->erdplo);
-+
-+	return 0;
-+}
-+
-+/* This function will go through the list of the USB requests for the
-+ * given endpoint and schedule any unscheduled trb's to the xfer ring
-+ */
-+int crg_udc_queue_pending_trbs(struct crg_udc_ep *udc_ep_ptr)
-+{
-+	struct crg_udc_request *req;
-+	struct crg_gadget_dev *crg_udc = udc_ep_ptr->crg_udc;
-+	u32 generation = crg_udc->udc_event[0].generation;
-+	u32 ep_generation = udc_ep_ptr->generation;
-+	int ret;
-+
-+restart:
-+	/* A giveback can reset/disable the endpoint while udc_lock is dropped. */
-+	if (!crg_udc_gadget_ready(crg_udc) || crg_udc->port_reset_pending ||
-+	    crg_udc->bus_reset_pending || !udc_ep_ptr->desc ||
-+	    udc_ep_ptr->halt_failed || udc_ep_ptr->nuking ||
-+	    test_bit(udc_ep_ptr->dci, &crg_udc->deferred_trb_retries) ||
-+	    udc_ep_ptr->ep_state != EP_STATE_RUNNING)
-+		return 0;
-+
-+	list_for_each_entry(req, &udc_ep_ptr->queue, queue) {
-+		if (req->all_trbs_queued)
-+			continue;
-+
-+		/* A large request must finish its current TD before the next
-+		 * TD (or the next USB request) can be submitted: the event
-+		 * handler uses all_trbs_queued to complete the USB request.
-+		 */
-+		if (req->td_pending)
-+			return 0;
-+
-+		ret = crg_udc_build_td(udc_ep_ptr, req);
-+		if (ret == -ENOSPC || ret == -EBUSY)
-+			return ret;
-+		if (ret) {
-+			dev_err(crg_udc->dev,
-+				"failed to build pending transfer: %d\n", ret);
-+			/* Giveback removes req and drops udc_lock: callbacks can
-+			 * remove or free every saved request-list iterator.
-+			 */
-+			crg_udc_req_done(udc_ep_ptr, req, ret);
-+			if (generation != crg_udc->udc_event[0].generation ||
-+			    ep_generation != udc_ep_ptr->generation)
-+				return 0;
-+			goto restart;
-+		}
-+
-+		if (udc_ep_ptr->tran_ring_full || !req->all_trbs_queued)
-+			return 0;
-+	}
-+	return 0;
-+}
-+
-+/* num_trbs here is the size of the ring. */
-+u32 crg_udc_room_on_ring(struct crg_gadget_dev *crg_udc, u32 num_trbs,
-+			 struct crg_transfer_trb *p_ring,
-+			 struct crg_transfer_trb *enq_pt,
-+			 struct crg_transfer_trb *dq_pt)
-+{
-+	u32 capacity, enq_idx, dq_idx;
-+
-+	/* One slot is the Link TRB and one data slot remains unused. */
-+	if (num_trbs < 3 || !p_ring || !enq_pt || !dq_pt)
-+		return 0;
-+
-+	capacity = num_trbs - 1;
-+	/* Never dereference a pointer derived from an invalid/stale event. */
-+	if ((unsigned long)enq_pt < (unsigned long)p_ring ||
-+	    (unsigned long)dq_pt < (unsigned long)p_ring ||
-+	    (unsigned long)enq_pt >= (unsigned long)(p_ring + capacity) ||
-+	    (unsigned long)dq_pt >= (unsigned long)(p_ring + capacity)) {
-+		WARN_ON_ONCE(1);
-+		return 0;
-+	}
-+
-+	enq_idx = enq_pt - p_ring;
-+	dq_idx = dq_pt - p_ring;
-+	if (enq_idx == dq_idx)
-+		return capacity - 1;
-+
-+	/* Data slots strictly between enqueue and dequeue, modulo Link. */
-+	return (dq_idx + capacity - enq_idx) % capacity - 1;
-+}
-+
-+void crg_udc_setup_datastage_trb(struct crg_transfer_trb *p_trb, dma_addr_t dma,
-+				 u8 pcs, u32 transfer_length, u32 td_size,
-+				 bool ioc, bool chain, bool azp, u8 dir, u8 setup_tag)
-+{
-+	u32 tmp;
-+
-+	p_trb->dw0 = cpu_to_le32(lower_32_bits(dma));
-+	p_trb->dw1 = cpu_to_le32(upper_32_bits(dma));
-+
-+	/* TRB_Transfer_Length
-+	 * For USB_DIR_OUT, this field is the number of data bytes expected
-+	 * from xhc. For USB_DIR_IN, this field is the number of data bytes
-+	 * the device will send.
-+	 */
-+	tmp = 0;
-+	FIELD_MODIFY(TRB_TRANSFER_LEN_MASK, &tmp, transfer_length);
-+	FIELD_MODIFY(TRB_TD_SIZE_MASK, &tmp, td_size);
-+	FIELD_MODIFY(TRB_INTR_TARGET_MASK, &tmp, 0);
-+	p_trb->dw2 = cpu_to_le32(tmp);
-+
-+	tmp = 0;
-+	FIELD_MODIFY(TRB_CYCLE_BIT_MASK, &tmp, pcs);
-+	FIELD_MODIFY(TRB_INTR_ON_SHORT_PKT_MASK, &tmp, 1);
-+	FIELD_MODIFY(TRB_INTR_ON_COMPLETION_MASK, &tmp, ioc);
-+	FIELD_MODIFY(TRB_CHAIN_BIT_MASK, &tmp, chain);
-+	FIELD_MODIFY(TRB_TYPE_MASK, &tmp, TRB_TYPE_XFER_DATA_STAGE);
-+	FIELD_MODIFY(TRB_APPEND_ZLP_MASK, &tmp, azp);
-+	FIELD_MODIFY(DATA_STAGE_TRB_DIR_MASK, &tmp, dir);
-+	FIELD_MODIFY(TRB_SETUP_TAG_MASK, &tmp, setup_tag);
-+
-+	/* Publish ownership only after the TRB payload is visible. */
-+	dma_wmb();
-+	p_trb->dw3 = cpu_to_le32(tmp);
-+}
-+
-+void crg_udc_setup_link_trb(struct crg_transfer_trb *link_trb, bool toggle,
-+			    dma_addr_t next_trb)
-+{
-+	u32 dw = 0;
-+
-+	link_trb->dw0 = cpu_to_le32(lower_32_bits(next_trb));
-+	link_trb->dw1 = cpu_to_le32(upper_32_bits(next_trb));
-+	link_trb->dw2 = cpu_to_le32(0);
-+
-+	FIELD_MODIFY(TRB_TYPE_MASK, &dw, TRB_TYPE_LINK);
-+	if (toggle)
-+		FIELD_MODIFY(TRB_LINK_TOGGLE_CYCLE_MASK, &dw, 1);
-+	else
-+		FIELD_MODIFY(TRB_LINK_TOGGLE_CYCLE_MASK, &dw, 0);
-+
-+	/* Publish ownership only after the link address is visible. */
-+	dma_wmb();
-+	link_trb->dw3 = cpu_to_le32(dw);
-+}
-+
-+void crg_udc_setup_status_trb(struct crg_gadget_dev *crg_udc,
-+			      struct crg_transfer_trb *p_trb,
-+			      struct usb_request *usb_req, u8 pcs, u8 set_addr,
-+			      u8 stall)
-+{
-+	u32 tmp, dir = 0;
-+
-+	/* There are some cases where crg_udc_setup_status_trb() is called with
-+	 * usb_req set to NULL.
-+	 */
-+	p_trb->dw0 = cpu_to_le32(0);
-+	p_trb->dw1 = cpu_to_le32(0);
-+
-+	tmp = 0;
-+	FIELD_MODIFY(TRB_INTR_TARGET_MASK, &tmp, 0);
-+	p_trb->dw2 = cpu_to_le32(tmp);
-+
-+	tmp = 0;
-+	FIELD_MODIFY(TRB_CYCLE_BIT_MASK, &tmp, pcs);
-+	FIELD_MODIFY(TRB_INTR_ON_COMPLETION_MASK, &tmp, 1);
-+	FIELD_MODIFY(TRB_TYPE_MASK, &tmp, TRB_TYPE_XFER_STATUS_STAGE);
-+
-+	dir = (crg_udc->setup_status == STATUS_STAGE_XFER) ? 0 : 1;
-+	FIELD_MODIFY(DATA_STAGE_TRB_DIR_MASK, &tmp, dir);
-+
-+	FIELD_MODIFY(TRB_SETUP_TAG_MASK, &tmp, crg_udc->setup_tag);
-+	FIELD_MODIFY(STATUS_STAGE_TRB_STALL_MASK, &tmp, stall);
-+	FIELD_MODIFY(STATUS_STAGE_TRB_SET_ADDR_MASK, &tmp, set_addr);
-+
-+	/* Publish ownership only after the TRB payload is visible. */
-+	dma_wmb();
-+	p_trb->dw3 = cpu_to_le32(tmp);
-+}
-+
-+void crg_udc_setup_trb(struct crg_transfer_trb *p_trb, u32 xfer_len,
-+		       dma_addr_t xfer_buf_addr, u8 td_size, u8 pcs,
-+		       u8 trb_type, bool short_pkt, bool chain_bit,
-+		       bool intr_on_compl, bool b_setup_stage, u8 usb_dir,
-+		       bool b_isoc, u16 frame_id, bool sia, bool azp)
-+{
-+	u32 tmp;
-+
-+	p_trb->dw0 = cpu_to_le32(lower_32_bits(xfer_buf_addr));
-+	p_trb->dw1 = cpu_to_le32(upper_32_bits(xfer_buf_addr));
-+
-+	tmp = 0;
-+	FIELD_MODIFY(TRB_TRANSFER_LEN_MASK, &tmp, xfer_len);
-+	FIELD_MODIFY(TRB_TD_SIZE_MASK, &tmp, td_size);
-+	FIELD_MODIFY(TRB_INTR_TARGET_MASK, &tmp, 0);
-+
-+	p_trb->dw2 = cpu_to_le32(tmp);
-+
-+	tmp = 0;
-+	FIELD_MODIFY(TRB_CYCLE_BIT_MASK, &tmp, pcs);
-+	FIELD_MODIFY(TRB_INTR_ON_SHORT_PKT_MASK, &tmp, short_pkt);
-+	FIELD_MODIFY(TRB_CHAIN_BIT_MASK, &tmp, chain_bit);
-+	FIELD_MODIFY(TRB_INTR_ON_COMPLETION_MASK, &tmp, intr_on_compl);
-+	FIELD_MODIFY(TRB_APPEND_ZLP_MASK, &tmp, azp);
-+	FIELD_MODIFY(TRB_TYPE_MASK, &tmp, trb_type);
-+
-+	if (b_setup_stage)
-+		FIELD_MODIFY(DATA_STAGE_TRB_DIR_MASK, &tmp, usb_dir);
-+
-+	if (b_isoc) {
-+		FIELD_MODIFY(ISOC_TRB_FRAME_ID_MASK, &tmp, frame_id);
-+		FIELD_MODIFY(ISOC_TRB_SIA_MASK, &tmp, sia);
-+	}
-+
-+	/* Publish ownership only after the TRB payload is visible. */
-+	dma_wmb();
-+	p_trb->dw3 = cpu_to_le32(tmp);
-+}
-+
-+void crg_udc_squeeze_xfer_ring(struct crg_udc_ep *udc_ep_ptr,
-+			       struct crg_udc_request *udc_req_ptr)
-+{
-+	struct crg_transfer_trb *trb = udc_req_ptr->first_trb;
-+	struct crg_udc_request *next_req;
-+	u8 new_pcs, clear_pcs;
-+
-+	if (!trb)
-+		return;
-+
-+	/* Rewind the producer to the cancelled request.  These TRBs and
-+	 * everything queued after them will be discarded and rebuilt.
-+	 */
-+	new_pcs = FIELD_GET(TRB_CYCLE_BIT_MASK, le32_to_cpu(trb->dw3));
-+	clear_pcs = new_pcs;
-+	while (trb != udc_ep_ptr->enq_pt) {
-+		/* Zero is not always invalid: after a wrap the consumer
-+		 * expects cycle 0.  Invalidate each slot for its cycle pass.
-+		 */
-+		le32p_replace_bits(&trb->dw3, clear_pcs ^ 1,
-+				   TRB_CYCLE_BIT_MASK);
-+		trb++;
-+		if (trb == udc_ep_ptr->last_trb) {
-+			trb = udc_ep_ptr->first_trb;
-+			clear_pcs ^= 1;
-+		}
-+	}
-+
-+	udc_ep_ptr->enq_pt = udc_req_ptr->first_trb;
-+	udc_ep_ptr->pcs = new_pcs;
-+	udc_ep_ptr->tran_ring_full = false;
-+	/* Do not overwrite the Link TRB: a previous active TD may still
-+	 * require its cycle/chain bits to traverse the ring.
-+	 */
-+	dma_wmb();
-+
-+	/* Invalidate the bookkeeping of ALL subsequent requests before
-+	 * attempting to rebuild any: rebuilding may stop when space runs out.
-+	 * The caller gives back the cancelled request before rebuilding.
-+	 */
-+	next_req = udc_req_ptr;
-+	list_for_each_entry_continue(next_req, &udc_ep_ptr->queue, queue) {
-+		next_req->usb_req.status = -EINPROGRESS;
-+		next_req->usb_req.actual = 0;
-+		crg_udc_clear_req_container(next_req);
-+	}
-+}
-+
-+struct crg_transfer_trb *crg_udc_tran_trb_dma_to_virt(struct crg_udc_ep *udc_ep,
-+						    dma_addr_t address)
-+{
-+	dma_addr_t offset;
-+	struct crg_transfer_trb *trb_virt;
-+
-+	if (lower_32_bits(address) & 0xf)
-+		return NULL;
-+
-+	offset = address - udc_ep->tran_ring_info.dma_addr;
-+	if (unlikely(offset >= udc_ep->tran_ring_info.len))
-+		return NULL;
-+	offset = offset / sizeof(struct crg_transfer_trb);
-+	trb_virt = udc_ep->first_trb + offset;
-+	if (unlikely(trb_virt > udc_ep->last_trb))
-+		return NULL;
-+	return trb_virt;
-+}
-+
-+dma_addr_t crg_udc_tran_trb_virt_to_dma(struct crg_udc_ep *udc_ep,
-+					struct crg_transfer_trb *trb)
-+{
-+	unsigned long offset;
-+	int trb_idx;
-+	dma_addr_t dma_addr = 0;
-+
-+	trb_idx = trb - udc_ep->first_trb;
-+	if (unlikely(trb_idx < 0 || trb > udc_ep->last_trb))
-+		return DMA_MAPPING_ERROR;
-+
-+	offset = trb_idx * sizeof(*trb);
-+	if (unlikely(offset >= udc_ep->tran_ring_info.len))
-+		return DMA_MAPPING_ERROR;
-+	dma_addr = udc_ep->tran_ring_info.dma_addr + offset;
-+	return dma_addr;
-+}
-+
-+void crg_udc_update_dequeue_pt(struct crg_event_trb *event,
-+			       struct crg_udc_ep *udc_ep)
-+{
-+	u32 deq_pt_lo = le32_to_cpu(event->dw0);
-+	u32 deq_pt_hi = le32_to_cpu(event->dw1);
-+	u64 dq_pt_addr = (u64)deq_pt_lo | ((u64)deq_pt_hi << 32);
-+	struct crg_transfer_trb *deq_pt;
-+
-+	deq_pt = crg_udc_tran_trb_dma_to_virt(udc_ep, dq_pt_addr);
-+	if (!deq_pt)
-+		return;
-+
-+	/*
-+	 * The reported dequeue pointer can be the Link TRB itself, so wrap
-+	 * before advancing: last_trb is the final entry of the ring buffer
-+	 * and last_trb + 1 is outside the coherent allocation.
-+	 */
-+	if (deq_pt == udc_ep->last_trb)
-+		deq_pt = udc_ep->first_trb;
-+	else
-+		deq_pt++;
-+
-+	if (deq_pt == udc_ep->last_trb ||
-+	    FIELD_GET(TRB_TYPE_MASK, le32_to_cpu(deq_pt->dw3)) == TRB_TYPE_LINK)
-+		deq_pt = udc_ep->first_trb;
-+
-+	udc_ep->deq_pt = deq_pt;
-+}
-+
-+u32 crg_udc_trb_chunk_len(dma_addr_t dma, u64 remaining)
-+{
-+	u32 boundary = CRG_UDC_TRB_MAX_BUFFER_SIZE -
-+		       (lower_32_bits(dma) & (CRG_UDC_TRB_MAX_BUFFER_SIZE - 1));
-+
-+	return min_t(u64, remaining, boundary);
-+}
-+
-+u32 crg_udc_actual_before(struct crg_udc_ep *udc_ep,
-+			  struct crg_udc_request *udc_req,
-+			  struct crg_transfer_trb *pause)
-+{
-+	struct crg_transfer_trb *trb = udc_req->first_trb;
-+	u64 actual = udc_req->td_start_offset;
-+	u32 guard = 0;
-+	u32 max_iter;
-+
-+	if (!trb || !pause || !udc_ep->last_trb)
-+		return 0;
-+	max_iter = udc_ep->last_trb - udc_ep->first_trb + 1;
-+
-+	while (trb != pause && trb != udc_ep->enq_pt && guard++ < max_iter) {
-+		u32 len;
-+
-+		/*
-+		 * Wrap here rather than after the increment below: pause can
-+		 * be the Link TRB, and jumping straight from last_trb - 1 to
-+		 * first_trb would step over it and sum the whole ring.
-+		 */
-+		if (FIELD_GET(TRB_TYPE_MASK, le32_to_cpu(trb->dw3)) ==
-+		    TRB_TYPE_LINK) {
-+			trb = udc_ep->first_trb;
-+			continue;
-+		}
-+		len = FIELD_GET(TRB_TRANSFER_LEN_MASK, le32_to_cpu(trb->dw2));
-+		actual += len;
-+		trb++;
-+	}
-+
-+	return min_t(u64, actual, udc_req->usb_req.length);
-+}
++++ b/Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml
+@@ -0,0 +1,69 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/usb/axiado,ax3000-udc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Axiado AX3000/AX3005 USB Device Controller
++
++maintainers:
++  - Petar Stepanovic <pstepanovic@axiado.com>
++  - Tzu-Hao Wei <twei@axiado.com>
++  - Prasad Bolisetty <pbolisetty@axiado.com>
++
++description:
++  Axiado USB dual-role controller based on the Corigine USB 3.1 IP core.
++  Supports USB 3.1 SuperSpeed and USB 2.0 High-Speed device operation
++  with control, bulk, interrupt, and isochronous transfers.
++
++allOf:
++  - $ref: usb.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - const: axiado,ax3000-udc
++      - items:
++          - const: axiado,ax3005-udc
++          - const: axiado,ax3000-udc
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  phys:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - interrupts
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        usb@81200000 {
++            compatible = "axiado,ax3000-udc";
++            reg = <0x0 0x81200000 0x0 0x100000>;
++            interrupt-parent = <&gic500>;
++            interrupts = <GIC_SPI 21 IRQ_TYPE_LEVEL_HIGH>;
++            resets = <&reset 0>;
++            phys = <&usb_phy>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 222b7fc2c3aa..1bf0408e00f3 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4662,6 +4662,14 @@ F:	Documentation/devicetree/bindings/hwmon/axiado,ax3000-tsadc.yaml
+ F:	Documentation/hwmon/axiado-tsadc.rst
+ F:	drivers/hwmon/axiado-tsadc.c
+ 
++AXIADO USB UDC DRIVER
++M:	Petar Stepanovic <pstepanovic@axiado.com>
++M:	Tzu-Hao Wei <twei@axiado.com>
++M:	Prasad Bolisetty <pbolisetty@axiado.com>
++L:	linux-usb@vger.kernel.org
++S:	Supported
++F:	Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml
++
+ AYANEO PLATFORM EC DRIVER
+ M:	Antheas Kapenekakis <lkml@antheas.dev>
+ L:	platform-driver-x86@vger.kernel.org
 
 -- 
 2.34.1
