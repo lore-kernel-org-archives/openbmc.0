@@ -1,94 +1,112 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85982606A31A
-	for <openbmc@archiver.kernel.org>; Mon, 30 Nov 2026 21:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0786C606A320
+	for <openbmc@archiver.kernel.org>; Mon, 30 Nov 2026 22:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4LyFoM+
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rDoy0tZG
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdd5w3VVPz2xRm;
-	Tue, 01 Dec 2026 08:52:04 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::e2b" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796075524;
-	cv=pass; b=aEcpsfdWpF2TeXtHq42hEsik3XJF4fIsMTPF1mJAcQ2nAZQy5/2DOkJgfjOvp3VLCQ7yuV6VnRs9XPE4cpRQQ5HjhKyjgpj6yHJEMhqys9bCRZsydH//0w43PrmhgbLlgajX9gPyTRJ5uQ6Ax/ECiS4c5fL977uNBMPEhRHexE38ui4ntRSvMh0loJtGexs4z7OmejfDi/vTvz6ERZKzwavpQs6Knqialvawti46LxveZkO0YlBOXIB/NwKIp0gFaTAGk4qLXbtMT1u9Nl3asPYk7yyzfjhIe85LSXKLUSq41OeJoLYnGM2hdY/OXoHgj11cz7cffX3JKFk6l7S0Rg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdfXl3yB3z2yLH;
+	Tue, 01 Dec 2026 09:56:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c201::3" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796033291;
+	cv=pass; b=E+xFZ0LaLf+sjSmKddQUne4KlXsXp1yUhkZcTfWAsZgDAYF+S2yGiaVuV2IXC4WK6rAivm8OhMTJCmZArFnkH8UxfPLSnDQRN+8fo7EOjkxTVWipHlbNB8x4n/5TCY0SSNY0Dni5LzjjL3gS2V5Xezj/qA2KkUAwF8RbsNP+EG89oPNiVVuH98B7o/nIEMwRjThjISqIJ5+OsdSBcaqOBG/nOPw9EostT/E32G6JdBiY0P/+klUSHw8M9svnsdlC3h/iNfmF6q7qwE3NqtaudfdDZasA3+WWQXDZB8pf95ks9sH6zfIbf9AywTCKmjPLOiukALx5Pj8SwnVky01XXQ==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796075524; c=relaxed/relaxed;
-	bh=Z2LvPDmPFmTP6RdmX9fOKXJS6u4/Tp1/Y0Pq7RbEi3c=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=iFZFztjsckkv7qdckCxo8+cSL11PMxtTy6dtl53A1m+1kYdhHGgA32H1e8jLlP6sMUS4wxfDWC+oybl9Ohr40TF7gZt4x3r9qFhLrEhrTzb3wrYEz5Q06povyfosN4lKcRu4bFrv6Fz/fAziQDHYEala9ZVBLvHsegNInYs432DMEn1dn2WwoZt51EnEGksCVUoo8Pe1Vd1se1La0jwnI++tXvZQ5CldwSEV6XsxVI3nZ1TC7aBsr6tjANX6gtcyqBETrnOibSyABdMvs+gUr7klDMwxow5zw2VjYgAN3uKQD9WrrkjRhqPmqv5I1M6XzfBrb/wGFZYDcyeKMlmjGA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4LyFoM+; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::e2b; helo=mail-vs1-xe2b.google.com; envelope-from=geissonator@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796033291; c=relaxed/relaxed;
+	bh=Xu6/OJMeokZoiOGFHdEW86d8SZgUY5tUwbYanGPnX3c=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:Content-Type:
+	 Content-Disposition:In-Reply-To:MIME-Version; b=Thf3/3jYDA858vSgVQynt2ufu3V0hJcaz4gBf3WwnXrFQ+1dQ+JdM9YCVPwCzwZFXq9UzeAqY25KxwMirSF1aaRAvj7VUa6CiGgpbaMosEF1BXmoL0shfnVDonc/JWY72sGfJJ2wmtXAr0SOMRQFvvwvAZDt+e3mojWchQ1iGjQLERYqkTRf68FcO0eYt9it/QHIWGaRk7Lw+2qLkJnGs/Mbr0XGQrxamfL1+8fVWRdSQvDCuEXVyTBJM3EDOxP9afIjmhe9a8Y1Ay8RIw6SzKf4MS32iErB1uE8kZ4Vb/zaa1szUyOo7NwVyUHXybMbel3Uc7YUMJ5NVvuvLDjvIQ==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com; dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rDoy0tZG; dkim-atps=neutral; spf=permerror (client-ip=2a01:111:f403:c201::3; helo=as8pr04cu009.outbound.protection.outlook.com; envelope-from=haibo.chen@oss.nxp.com; receiver=lists.ozlabs.org) smtp.mailfrom=oss.nxp.com
+Authentication-Results: lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4LyFoM+;
+	dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rDoy0tZG;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::e2b; helo=mail-vs1-xe2b.google.com; envelope-from=geissonator@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-vs1-xe2b.google.com (mail-vs1-xe2b.google.com [IPv6:2607:f8b0:4864:20::e2b])
+Authentication-Results: lists.ozlabs.org; spf=permerror (SPF Permanent Error: Void lookup limit of 2 exceeded) smtp.mailfrom=oss.nxp.com (client-ip=2a01:111:f403:c201::3; helo=as8pr04cu009.outbound.protection.outlook.com; envelope-from=haibo.chen@oss.nxp.com; receiver=lists.ozlabs.org)
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazlp170110003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c201::3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdd5t4ZBLz2xMt
-	for <openbmc@lists.ozlabs.org>; Tue, 01 Dec 2026 08:52:01 +1100 (AEDT)
-Received: by mail-vs1-xe2b.google.com with SMTP id ada2fe7eead31-7d2da166818so6616042137.0
-        for <openbmc@lists.ozlabs.org>; Mon, 30 Nov 2026 13:52:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796075519; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I8le0MB8C+syHKyaVfVEaRNSRrwobDU+LbOm8GWyp9vQ2xyd0N8glE+Ssb2VRHXyB+
-         VJSqiT5Ru0hE3afxvlXRQj8nhL6tLD/EOTrTlQRaq1ziqWo4sj0ON0/iYr49ZrI1pa1R
-         NHKP+PVOkFaAJg0HI1XLN9OAAd0bmvCdrz6o4QHDLLtKRQHqXFDeP2kKUyd5agWAMKmz
-         o7gYnR5EKxlV5JU69LrDDHqqV/YCqP6nTkvWAPntXmdB0E7ZkrWrj4j40xLdYYqf7u/C
-         14yb0WYVCPbSZbagKB5HVhSlRBFmmpYBtyAG0JCOjAorbnq/uXzq1G1YRZTI8dzmjGbe
-         Q1Wg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Z2LvPDmPFmTP6RdmX9fOKXJS6u4/Tp1/Y0Pq7RbEi3c=;
-        fh=AulSu6x/5SDhPgZkRV6pJvnrS0BQy2Exe9ZZEP6iE5c=;
-        b=btgznrr2mUFnbunNFfMYcCIxREo2CV2cqd/TapubQ3gkAGuMC8a/SKFrJ5zA089Jcl
-         1d6G3YIqGHMFSqHzvs0+S0LdYq4Pr3loJVeULHIrKGYHdLKyjl4oUO2Ujte+vhvS6fTr
-         gE+9twyJGwALSrd8qZumh+sI2J8YPiAUNKQoKuBM/pDw4loxx32pjvbUX/vlTFmCve8v
-         1cYv4QHp+2JH+8wmrCKVkcutytys425IlqH+AurlIjVFgHLEAZ3aWzyQIIJm6xjDkc1N
-         37kk4nGrAR1PkfNg0iIwyKuFwAhVx4mqyqTXxGD4spq/CS6gcQ6ANj/dKBkqRwM93Sp9
-         16gw==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796075519; x=1796680319; darn=lists.ozlabs.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z2LvPDmPFmTP6RdmX9fOKXJS6u4/Tp1/Y0Pq7RbEi3c=;
-        b=J4LyFoM+6FNpYEu7aMxzQUbAuCUk3MeMcO//MBhhk/oUvqeJ6qJMpyjAI0RwOoCCb5
-         TyOA8OHbAJZori2ZJFX0ZwmYIXP6d0AWGsvLTyN9ouL6xmnGK+Zjt2XoRkXS98Qas6ok
-         aZEGiDQsnClRz4VGp7imSeVLzhWaPzC/ToxkclkvsBjDZpf/YYOk5H1chTffmJFGZCLW
-         JOkRsJ20UH9xGecAYTdfnZQFmxeldu8mb1XfDorYyW5vYdKoS0BaAyOPedvtl9Kp7oqW
-         xpt1rwOBCA77T3SO90IaS2tJncvL7PKSYFi5Ygmz4ymsb36RP2bydUnSgJ0umxw+bcMQ
-         0CPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796075519; x=1796680319;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Z2LvPDmPFmTP6RdmX9fOKXJS6u4/Tp1/Y0Pq7RbEi3c=;
-        b=IcXc3vRCua59V0JprLMFNtvzjh/gigIdQ0gbDq1n3I9wNzkpOAQtnAFu+okjXTUrNz
-         NELhrd+vcIV4E5XkU3z4hWHkbLgx/G3UM9RWJSSqq/Xdmw8CsJtXr211D9cO8V2loa9N
-         VBMTBEKs/jk9aak094+TZR9dJO/GhHMLv7vYJ6fWQ0XtLinQ3XnAQ0nG1x+y/0lzEkO0
-         hsjzrxC1t9Vf8twj9HcJFn6Zc/Hn+nfwotPJwcadi4gwMYbOVv7EuVDS2+W5pAPvWVkI
-         yOiRzHjyiFNGLl/nWvvRsBEccvMWaEI2dYbUQOkHOLjxNXGrI4MGL5OM6fccoE8s2guc
-         DYgg==
-X-Gm-Message-State: APuU4Z8qwgF/MKCrXwpbV+Yr6IZ5zU1G3Pqr/dCpTaARNgZOqBZZs12c
-	dFREHwNtcKdg62wKHKrp1776AIsKI/wcYkf2+Xb85TVwSpAUnP9krzb1Lixa7FCEEDGwRUomyWQ
-	GfYDhrkgERL2Qo5JVo1IihNFPMT2ShsdcbZlo
-X-Gm-Gg: AZFdTZdPUbU8T+LIby6L4OQuRfHLVQW3WdAqstEVMOnz/0Sk5FTdgxJbJr+1xjBWfuw
-	M9m4OuPt4bWnw3ltSBYR5bTgOMX7RtXAVNe5qhHv46tM2ZMKGijamAaSZYYhtZdlb/gT9eKVcm1
-	Rs7/YGy9xxzBqUJFGQSMWzelWOysTejcXS1SO7gkmioiWqs9Nhha9OH60u2xDns28oZASy4wItg
-	eZpMzkuxavayUJGK47thhmfVjQTLIuWYALmtU4FggrROgZ+gyK+DsOjEkoIBlAxhJhhbvT1r/7m
-	PG9byO+vRyxTDAmOydrv/SpNjiay6iDbg3JpYZ9QrrLlFIuckJt1jr8KXukqO4e8nYTivH5l2t/
-	qnpCTTYC8Ry00GTtu+5NAGa5WiLl6H7Zy0B8k1N0K484ycI7jQb65F0n1KKZmasEU1/cF9J44HC
-	BZG1+nr1x/Vxs6VBs3LdhzdQ==
-X-Received: by 2002:a05:6102:6f07:b0:7c3:881f:b775 with SMTP id
- ada2fe7eead31-7d7395e3242mr18700308137.24.1796075518897; Mon, 30 Nov 2026
- 13:51:58 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdKTk1Qttz2xNC
+	for <openbmc@lists.ozlabs.org>; Mon, 30 Nov 2026 21:08:09 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fhpU9nEIt5oOwcPAwj0on5cRqkAEqXKkNCffNaZmFg224wLKhsYhWqEka+NIjJH4wly09U5p2zAuFGBAxQI4RlLjy4jgFKRGLTZHEZ7y38SG/cq8imY8J77bslf8gWMinQQ2wM+mcoTqZGUWeGh/jozhYAdKcaZiOLYMU32ugq9AiMXwJ3uAVU+sjyrEc6CKMP5tE0ONB/gGqQ10LfvOEiIhC15SjA0QS55HcMne4RHphlXTpBeNSOytJ+9+qL3pzaiRwNAPOCLSnFCOp6PuHSWeEysjBJNXEqcTyALKIRTg6VmpNHZNu1jA9IX17tc0HjluCQ+v4nhncjAYuYu69g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Xu6/OJMeokZoiOGFHdEW86d8SZgUY5tUwbYanGPnX3c=;
+ b=IS3UfzEga88S4zmx/WPEIE84jDLLWiKz8TuASS0MMge6mlzPS2hpVia0u0Cgedxswi40cEi6FhKzQ1aUH21tgAC/j/h7oCDIMnye1i1KcCDhXo5sytY/4LpiTu1kSO2hLGQ48tjJIWYiP51hy5NlashZoWpiLcojazEcFvukr1qSJodcBkk7aNEPGLjkc6bdVhQ1rCKV7n27FBDiABrvs62K8d5aJkX8IAknOeX5BlFDGdXfaYhrLK5tYgwU3DH5XsuQgbQooT1fzZ3TLDqTl50rf0drY7ObmSCmcVM9+WbsvaJlt4Wcb0W2Vi9l9Rg3u6dmRa+VFdF9z0j/jH1l2Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Xu6/OJMeokZoiOGFHdEW86d8SZgUY5tUwbYanGPnX3c=;
+ b=rDoy0tZGuhhmH7HUG9DKvHNjzlakpD6pt4YDSa4pqdjOVVAVacTYCaMxtbT5Lu9Nh7HRlJjQu83IBoRvxnn7ebXDSE6WtXF5LWKZwm8ZdyQmH1wOL7xxW/OIH5fPh3yYwshc7TqRNW+RMWpRJ8CSM8WbJh2Gl+JQaMOU46aY63y+yhdaTkOr2eYN5/C4T84ND/reTRBKh33gJej8CYjT+Y9P4oJXj6uKoX105f115iinIDG8ZONS6A/7AvnFqbSj7+xWiTiQAjVxNTE5myVPx+uIkOg7yIxdhWlhlYjUUIGwK3kiGLXJb+dkN7f02Hqhw+XGI69l+BLE13bLq5F5dw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22) by GVXPR04MB10327.eurprd04.prod.outlook.com
+ (2603:10a6:150:1e2::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 10:07:48 +0000
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 10:07:45 +0000
+Date: Mon, 30 Nov 2026 18:12:54 +0800
+From: Bough Chen <haibo.chen@oss.nxp.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>,
+	Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 01/35] spi: spi-mem: Stop checking the dummy
+ buswidth against board wiring
+Message-ID: <20261130101254.ythmlshetshmtmuv@shlinux89>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <20261127-macronix-upstreaming-spi-mem-cycles-v2-1-5c93f5e5d630@bootlin.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-1-5c93f5e5d630@bootlin.com>
+X-ClientProxiedBy: SI2PR01CA0045.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:193::19) To PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22)
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -100,119 +118,108 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAA=gzfAPQoKAamR6Rcy-W+MYO=T-VLcAdTXvyz2kBo+1SJE-Tg@mail.gmail.com>
-In-Reply-To: <CAA=gzfAPQoKAamR6Rcy-W+MYO=T-VLcAdTXvyz2kBo+1SJE-Tg@mail.gmail.com>
-From: Andrew Geissler <geissonator@gmail.com>
-Date: Mon, 30 Nov 2026 15:51:42 -0600
-X-Gm-Features: Aa3M54qAL5yda6XIzqTaEvoTd-Zjbr5wvarxGU4wdXXLmfz5fRqVtPgaxv_oDSQ
-Message-ID: <CALLMt=rnJtPJnbLWa9zme3cXmiKv6cy79vsM30=v+h33OYgG1A@mail.gmail.com>
-Subject: Re: CLA approval request for Gerrit account adi0x90
-To: Aditya Gupta <adi0x90@gmail.com>
-Cc: openbmc@lists.ozlabs.org
-Content-Type: multipart/alternative; boundary="0000000000004b329b0661856b1b"
-X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|GVXPR04MB10327:EE_
+X-MS-Office365-Filtering-Correlation-Id: ecefed3c-1cb0-4182-b832-08df4ec9c76b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|23010399003|366016|11063799006|4143699003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261026140227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261022105027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	Uu5m+NxYnyjRCq2gzEEpm7b8swhZhjW7+1fpP6M/1Z9P5zPwdAnAhG0sNjTV2VLmBaFe5iikR0vNGfbAOfGDP5OBKHwxYJ+AC3ANnYD954oq+cYzQWnRt/p/wDCuYHLFyn28V90XAa3CbAN8cgrwjl1O9OXcGxwy6Cv8cpy0QKJYEkn9xMFdKSRDlz/w3M0B8H93deFjmqRWVsI0xFlWp7kLSkt+KZ6eIP/nuwV72bzYnHYEumUCr+blsk3WCjVa2pOQmaG2SQfq5u21NvOdPfGug+JevXEkQoW9+BN06VFkDHGt2yZzZqOxvAdoy0KmN3AHke+RMAUW4UiAnVyrsSQigkCQ+iHwzkJ/YJBv4M0gOjtNL5OUh5zn326cmdVC2A5+7oEymaqe/7ZTr7R07jPRpGzDsteSMbEE9SaZQZKLI0MkJQTBXCtNM9uuhpjyi58iUcQ6ODDD2BDKRqySQf4D6MpMTESDHW+kaqC4gjomNJ0bm4/hUgFhDYWZ8R9N2gbzOU8XwCm72Ahcq4fetYO6Tga1Squ09RbNEdfFXRW7un93O7IC8yNbAJHfcKEMJJJGS4F5MPFuxByaDq2QYFpWXwCaJoyUZemqVuEOQ0U0TXhvZI6lRBVoiZFo6GCG
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261026140227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?5O+9efG8ft6wFPy70f3cD0tOgotc4PvW3a7RQ9kHt61Ao3nTQlq8kdd9CrBg?=
+ =?us-ascii?Q?SwiB3NG58SBXUSvBZu3q4z/B8PMh/xM/5K/0aVbwigAl/n1kvsgxDl1PrXYS?=
+ =?us-ascii?Q?AqhDLUhAAnoLb5If4twYaChlBSD7KkiSRZitxiyfZEgKQsZo08t3pQ+ONiPd?=
+ =?us-ascii?Q?2vcRNQt1dwhPr34ZzdMky0Wo4LHRJOTZNzeQIE6gapTM0QTswyg3yWL/3VRQ?=
+ =?us-ascii?Q?O5cTh5AWCorkIgPbppkzmiAI32J/qvLM4Y7FWdyBCtodhyjGzdDdx6p6haha?=
+ =?us-ascii?Q?+2k75fsWh7ByAFEHYiUWtNYpCloz46FQcMbo9t6AUsE6ptORCG61Y7VGd90m?=
+ =?us-ascii?Q?mpBGQc7wnCsfZ9wbm3dDAw5XfTL/eGIBSiBxExH1yJJmyPYas4laL8bSs0E5?=
+ =?us-ascii?Q?u1Rfb3s9fV9dsqTvyJxIJX6AfYm5G859UHy3YiWbRDmRB5qsqh8a/gjHcf2H?=
+ =?us-ascii?Q?MfKkT2EDD11jOehwPqhyNXPwYGl+xeMJVZAJJvjxjd/8g8EksY9SM4Xrq5GB?=
+ =?us-ascii?Q?3lyxdeBKVvh/O1neK7aDANVJoEpPai7MEEhZU4WzWcGiz1N4ukd13w4Qb2Ko?=
+ =?us-ascii?Q?hr0flVDQYmKExOsMN3sMQZoswUr62VrWz53gDv26XD7N6C+Y8aRbe6vp07VG?=
+ =?us-ascii?Q?QuUsU69XEt+ZebJR2vnPirwQyn5nd+YYj64jIv2RtqMbWYQPGzuCmsTjpu1S?=
+ =?us-ascii?Q?pIYGnXdDF6xTOaV/LQJbZwn+fr+XL2ArGSj7RC1e4cHsOzMcKqW8fv2rl933?=
+ =?us-ascii?Q?Uwz3TEhJ6dBOQiPU8rP2jVt/35zjpzUTdBTcNj3g/Eo5qHX6CXZZMdREyfpo?=
+ =?us-ascii?Q?H90sPSScYwGePt4rWbb2UOpY/6Bost4bYB0gyS4Mucvnqyn2SAbItHQR4fH1?=
+ =?us-ascii?Q?chDhGlf/pCh4kKyCeNlUvBBVbGay0f1FZV6KYVzVw1vt6J0svaxoTk/MH34E?=
+ =?us-ascii?Q?kxtGVZgoa2+R50q1lIVBuHscwdtPiKb2zpVauF29gEAQz7QiUfDTr5nNVcY3?=
+ =?us-ascii?Q?UprJ7wfBCON+XuhhgHGNeEHZgxw/BA/P4yJMWulSwtYRThtzajX3kRsU+Ab2?=
+ =?us-ascii?Q?TJJFTaWA8Xu9QENOr7hwKi7pvxbHQ6JqJ2llGP83mmz42GLugrsTXamB27dO?=
+ =?us-ascii?Q?oBHwyl2p7RQoQ3g3kp52dqqLfaVPTncqP84FznIEBX106wHQ52BAkcHnXdKT?=
+ =?us-ascii?Q?8vHmtgURAv99BFTFXyiiimvX5OqcoYGY7lzgY0XH4b0vij97qItPPmPgLBC3?=
+ =?us-ascii?Q?EqV+rW2i59sXwczNWexqw6TdftkXoBPgkFvpf6o+Y7RLKGoAvj/dkd2MG3Ja?=
+ =?us-ascii?Q?qCEYZJkiYxh6QA816xbQ4zs/0vJ8FIPxkAN9NVOJk56vIRW3sURFq5z55QKB?=
+ =?us-ascii?Q?fiHUIy38GMoM/IBjvj0mS5GkhnGqE9AvzOJd5NNgjNB5P0IlAcAqYVH5x6bE?=
+ =?us-ascii?Q?BHKKxQzRUBKLr+ooaj3tUltNg9PhELkjgmMuvJTjLpWQJDg+yR4Muvt95Zwi?=
+ =?us-ascii?Q?3Wp+7L6CbA8KJiO8tu3b4wxykponWJY8sjeru3ACnOh6ryURqU+44tDPXIav?=
+ =?us-ascii?Q?Jw2mtXoG9GFsMsJwqgnvqJKVXdWUmmSl6WPNkp+hvOGc64Lcz5B2aiOunP4g?=
+ =?us-ascii?Q?/hzpqWMbGRDd/WphMvyfzfxuku03Do5d1+nE4DzU3xw8cz0zfEgEfVaqw2iN?=
+ =?us-ascii?Q?2mu3DhZdm/8/4MkVOa1aEpNAD+zRzUZ12D9ExXfnKb6TIfmL7xFd5JnZSbro?=
+ =?us-ascii?Q?3UUa61/zyBVFai+TDGZPbydbOo3BtHPBjJbZxKWyxdAkR8mV9mdn?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ecefed3c-1cb0-4182-b832-08df4ec9c76b
+X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:07:45.5737
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: M0bJeMtbTEO3Kkh3MDBfPtDt6Z9b+04KtJQjMsZeQxYkjly7ZouQFGLfRTfFmYPizq+LNhL0a9utQbajAzOEbGt5Ev+oOXFbmZsPznxUN+rL1Os1ILwFqO7SIANfmWwT
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10327
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000004b329b0661856b1b
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Fri, Nov 27, 2026 at 03:22:23PM +0100, Miquel Raynal wrote:
+> The dummy phase does not transfer any data. Its buswidth only describes
+> the pin state during the dummy cycles, so it must not be validated
+> against the board's Tx/Rx wiring.
+> 
+> Drop that check (the sanity check in spi_mem_check_op() stays).
+> 
+> Suggested-by: Pratyush Yadav <pratyush@kernel.org>
+> Link: https://lore.kernel.org/linux-mtd/20241112075242.174010-1-linchengming884@gmail.com/T/#m7cc1a5055702f5a42a8f3949c968842d845914d7
+> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 
-On Sun, Nov 29, 2026 at 5:25=E2=80=AFPM Aditya Gupta <adi0x90@gmail.com> wr=
-ote:
+Reviewed-by: Haibo Chen <haibo.chen@nxp.com>
 
-> Hello,
->
-> I submitted a signed OpenBMC Individual CLA to manager@lfprojects.org on
-> 30 Oct with additional follow ups.
->
-> Could a maintainer help get it on file and approve my Gerrit account
-> (adi0x90, adi0x90@gmail.com) for CI?
->
-
- Hi Aditya,
-
-Please read over
-https://github.com/openbmc/docs/blob/master/CONTRIBUTING.md#starting-out.
-The high level summary is that due to a variety of issues we are being very
-strict on accepting ICLA's. If you feel you still qualify after reading
-this, please provide some background on yourself and your current job. I
-will need mechanisms to verify you are who you say you are (i.e. something
-that ties your email to a public account).
-
-
-
-You can respond just to me if you would like to keep it private. I'll also
-need your ICLA.
-
-Andrew
-
---0000000000004b329b0661856b1b
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Nov 29,=
- 2026 at 5:25=E2=80=AFPM Aditya Gupta &lt;<a href=3D"mailto:adi0x90@gmail.c=
-om">adi0x90@gmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_qu=
-ote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,20=
-4);padding-left:1ex"><div dir=3D"ltr"><div style=3D"font-family:arial,helve=
-tica,sans-serif">Hello,<br><br>I submitted a signed OpenBMC Individual CLA =
-to <a href=3D"mailto:manager@lfprojects.org" target=3D"_blank">manager@lfpr=
-ojects.org</a> on 30 Oct with additional follow ups.=C2=A0</div><div style=
-=3D"font-family:arial,helvetica,sans-serif"><br></div><div style=3D"font-fa=
-mily:arial,helvetica,sans-serif">Could a maintainer help get it on file and=
- approve my Gerrit account (adi0x90, <a href=3D"mailto:adi0x90@gmail.com" t=
-arget=3D"_blank">adi0x90@gmail.com</a>) for CI?=C2=A0</div></div></blockquo=
-te><div><br></div><div>=C2=A0Hi Aditya,</div><div><br></div><div>
-
-
-
-
-
-
-
-
-
-
-
-<p style=3D"margin:0in;font-family:Calibri;font-size:11pt">
-
-
-
-
-
-
-
-
-
-
-</p><p style=3D"margin:0in;font-family:Calibri;font-size:11pt">Please
-read over <a href=3D"https://github.com/openbmc/docs/blob/master/CONTRIBUTI=
-NG.md#starting-out">https://github.com/openbmc/docs/blob/master/CONTRIBUTIN=
-G.md#starting-out</a>.
-The high level summary is that due to a variety of issues we are being very
-strict on accepting ICLA&#39;s. If you feel you still qualify after reading=
- this,
-please provide some background on yourself and your current job. I will nee=
-d
-mechanisms to verify you are who you say you are (i.e. something that ties =
-your
-email to a public account).</p>
-
-
-
-
-<p style=3D"margin:0in;font-family:Calibri;font-size:11pt">=C2=A0</p>
-
-<p style=3D"margin:0in;font-family:Calibri;font-size:11pt">You can respond =
-just
-to me if you would like to keep it private. I&#39;ll also need your ICLA.</=
-p><br></div><div>Andrew</div><div>=C2=A0</div></div></div>
-
---0000000000004b329b0661856b1b--
+Regards
+Haibo Chen
+> ---
+> This is not really a fix, so no fixes/cc:stable is on purpose.
+> ---
+>  drivers/spi/spi-mem.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
+> index 8047b7508c8d..648982350863 100644
+> --- a/drivers/spi/spi-mem.c
+> +++ b/drivers/spi/spi-mem.c
+> @@ -152,9 +152,10 @@ static bool spi_mem_check_buswidth(struct spi_mem *mem,
+>  	    spi_check_buswidth_req(mem, op->addr.buswidth, true))
+>  		return false;
+>  
+> -	if (op->dummy.nbytes &&
+> -	    spi_check_buswidth_req(mem, op->dummy.buswidth, true))
+> -		return false;
+> +	/*
+> +	 * The dummy phase implies no actual transmission nor reception.
+> +	 * Its buswidth therefore does not matter much.
+> +	 */
+>  
+>  	if (op->data.dir != SPI_MEM_NO_DATA &&
+>  	    spi_check_buswidth_req(mem, op->data.buswidth,
+> 
+> -- 
+> 2.56.0
+> 
 
