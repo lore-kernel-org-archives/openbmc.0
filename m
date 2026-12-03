@@ -2,93 +2,78 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70893606A333
-	for <openbmc@archiver.kernel.org>; Thu,  3 Dec 2026 09:55:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD833606A32C
+	for <openbmc@archiver.kernel.org>; Thu,  3 Dec 2026 15:42:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTeMZvUr
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iBR2G92c
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jg9380Kf8z2xrC;
-	Thu, 03 Dec 2026 20:55:00 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::630" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796291699;
-	cv=pass; b=PVNHP5Uujkrcc4Wl7xaVoCptSJo3HEdXggfvn//WUof6YXXOKUecexTCCs9gV4EAvx3tBH6dd5vaX2d//HFtQQ/J6vpNBtmM2oxAvciymQTgo95G4beQ8AwExgi15lGrgye1HmEp+N/XNnPVWLCiUIW/dtFuQ/IG6Sn/wBXW5OAZ+hsrwKMaVMMLd/gwVh6WM3HtUTc6LNByCCUWEqtLMMlkDt3FXtEJmF9zbIwgGcaI9i/1iLzjXn9aeunIInOxl1m3ElYuNweaWHlYSLA26Y+/3zJlp6Y/h6KKnADL9bIlKDqIT6kRoP0l9+mbpY12lsqwkaRyPvxy8nkX4YbYhA==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796291699; c=relaxed/relaxed;
-	bh=a/ouanLBPejpiiDOSQJj7lROx21Um9Yivn+w07bhCNM=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=ZZ4GCyPGCnMn8andHMUzFHJ6LwjNUKmtOLwm4pSOCb/qM5LtphlydUMChkRKeznVOZtkiQDvzQybT7l3lLLXreLJzKiWuaX3wUsL9ZuXvux/jyfh3VuPlmKwEgDHFcxqBCh65N1kKxtTyQofQ+8bMxwjcuHrxpznGrDzM7tU4o/7vNClNeCxHKHq5dbNSI55iBOtdPQwzTA+VMDERegSDzLw1dXnXJ0FZHKdWDR/GZohi4P91WHJD2ya083TmG2OFG6o/pBt7RDNTGvxzCN5/qKF6pvBG9Yv1+pNz0g5I0qa5I4Q9qz0SZNcbQon1OJQJ/EzUCVFubitJCbzHOPprA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTeMZvUr; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::630; helo=mail-ej1-x630.google.com; envelope-from=tmaimon77@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgJmS16fXz2xSS;
+	Fri, 04 Dec 2026 02:42:48 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::330"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796312567;
+	cv=none; b=j5F0OxVOwdq0oxnM/TEIg+JrgKCzt4iHxKW+LL7B3vzWPT8QjObreAoHwJeegdQ+ZDVc87KLLpRB/8CCK9l9B7/7uEa1t5dvcLpXiHaPvSvLnqazrCJ9th7uWGsKcGZD09Rw4W9m15nF/cMOjQHdT1/Uy0MV7U+gY/Gj63Rblm/R0XKpC5lUgMCOBuxv6gAPeh9+Yq7W4IQY2zR4JWNm+V1549lYi1U5eks1i0nNDxE2GlQRocRr6kbb4Sy4zZXnWadTc5U0hlOrto8Csn9JQu6TBw/dyrbM7hkiscenGNp0ZIz5za8MnNCPDo4cePq0cc4zTWXspS3qN9jrDc/jNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796312567; c=relaxed/relaxed;
+	bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
+	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id; b=VFDKVLwbp6OEcjl5cwdnxF6027FzCXkmNrxFUao0IVmS4FdjAAXbUcC9fEpTo0ePO6pfspaauItidU3ij2ewA58eDoEtT+QTEy0aFRure7opu3vrS1BdtQ8EyCMbRsYhK5+lqUiC/87Dr6rmojGhK4HdBoqrq4xvbDadpf8f5t/0G5GZLEheuPYBzQs9LJ/rbWftNI2ksrlLMB5rFFdCSdz34fhDywp96vzwfeoCn9GlNBect7cnoe60GUz0AjEIrJFSfgYdEuurV0bxuix+zfwD2IymoA3g3Pb2idpvjXxOAF4eFJx4LVLf8JQMKbCbNynAWLa/cz7V/jV9VWTN7Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=baylibre.com; dkim=pass (2048-bit key; secure) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iBR2G92c; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com; envelope-from=jbrunet@baylibre.com; receiver=lists.ozlabs.org) smtp.mailfrom=baylibre.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTeMZvUr;
+	dkim=pass (2048-bit key; secure) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iBR2G92c;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::630; helo=mail-ej1-x630.google.com; envelope-from=tmaimon77@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-ej1-x630.google.com (mail-ej1-x630.google.com [IPv6:2a00:1450:4864:20::630])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=baylibre.com (client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com; envelope-from=jbrunet@baylibre.com; receiver=lists.ozlabs.org)
+Received: from mail-wm1-x330.google.com (mail-wm1-x330.google.com [IPv6:2a00:1450:4864:20::330])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg9362SVPz2xL4
-	for <openbmc@lists.ozlabs.org>; Thu, 03 Dec 2026 20:54:57 +1100 (AEDT)
-Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c51a14bd405so1158362166b.2
-        for <openbmc@lists.ozlabs.org>; Thu, 03 Dec 2026 01:54:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796291689; cv=none;
-        d=google.com; s=arc-20260327;
-        b=c7Ox1XUkm0dBVgg2H0zbZYZqAe604DApDjfONFkKWl+kIqMq/iGiRc617gpH2dFo3V
-         MJqCUQKK0n9QaNIBSfpFyGmWQoKbv8j6qvK6VKvgf/6uDUslKE8n/E6UkIE6iy323zkY
-         csPFTUUdhlJrj909IIpGa45lfUdyOkolG1TBvXFoQmj9Gow03V3/K2iXotLcWv7sQEci
-         qNPhljbJ/GE1isDIyTTiI0UEtfy3msqrMAQttfNFn9xbERCrEZocBhQAL9bu3pgJckfe
-         ggGN1aKchBLsvN0L6VDxJRAMJxjDsMiurKS4Toi4FbsvuwCh5jd+Vyg9bqIGN5DLahyE
-         BdSQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=a/ouanLBPejpiiDOSQJj7lROx21Um9Yivn+w07bhCNM=;
-        fh=l1Iq+G0oUxXUOuLvUnsPmuZAR23ovInd41UHA+P3l6U=;
-        b=cBst98IvRqe+mR8IZnER0tQ9IKXjv8w7G6nZa+5grtTdcCG+WFGSX2WUAM50C0Q+lM
-         3UUs1LzBWoVQYbd8tLQUbKSqdGB3npuQJZCs3HkO7q+XfJCTX/LqpbaK4OwqPmEg+r0+
-         HdUh1hbYRd6Y+lj+5+hx4Fw9Dny+Y9W0MtiOjG8IqY1bBoH0m0NDeAILLdwdDZYTYa3H
-         z95kt20Ruwf3lQiGUy55c+vURl5StvByVC3foitbU4U8ls2pV6fBNb8KeFpmAIvkrDAP
-         Fj4i45lE/RdDJ0pRF/Ke6BassJx7sgGxvisLuhSKdiKmhULltU7ry5Z2A5s2Ib1HBNaG
-         MEYw==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgJmN1hFZz2xLs
+	for <openbmc@lists.ozlabs.org>; Fri, 04 Dec 2026 02:42:42 +1100 (AEDT)
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so132907795e9.1
+        for <openbmc@lists.ozlabs.org>; Thu, 03 Dec 2026 07:42:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796291689; x=1796896489; darn=lists.ozlabs.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a/ouanLBPejpiiDOSQJj7lROx21Um9Yivn+w07bhCNM=;
-        b=JTeMZvUruiZFnT2vxfTvbx2gGOFrmsc2PwT0JYkiuzj9xLM5uDcKFvA4OGDjEtV2lA
-         EWiz+eo/l1/rJ1qZVXwRyJQx3RuDKIpjHy1S00909La/fjzWuaDyaw4bMqnhZ0ZA06Vj
-         NAau7v/A0BAcEe0iDHEnZyF+UfiTWhbrMeC49LQiMA6aSFbS7CGRle71+CqR6CEb3qFE
-         8s/vS5IFhdhnAwfrfzpAMNrq44RKQDHFzv2n2b/uNlx1RmNZRso87xeG1y/RABvBpWG3
-         MAFCEw9OTElsdUdJIpWLxcydo/qlDf/75k6YPgDoKeKnrD6xCrGOREuTqwDMd5Rtxu33
-         SKOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796291689; x=1796896489;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=baylibre.com; s=google; t=1796312558; x=1796917358; darn=lists.ozlabs.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=a/ouanLBPejpiiDOSQJj7lROx21Um9Yivn+w07bhCNM=;
-        b=Z0R0JsS6e1b/GKgji1AiercZXba82qZrSJiN2GO7FnFre8fMCVrkbsh1kcpSSJJqGF
-         wAwfxnIxuIO1PeZvnYhmIicMD3Ej1t3mKYA7NXr2vTAXFEZ8iLdU080JT7kMCOiyZ+uR
-         0kV/h1eSAMg8CHx4ja+mdLKjfjFA1AQv83nzeVnXP+LrDILBScCdPepBxiSZWkw5Cq05
-         Sj/+aDTr44/DgPPVYejnjr4r09r0vhYiKc6mtgp2jYRoOkcp+96uU99NRS2le+E3RAbA
-         qk6jbcPZlgw8kSYC19hsugbaWvIxkmcPjQ/XGCd+5GBwOnHBLUPTKw3YKru4uKfm7YYn
-         OdEg==
-X-Forwarded-Encrypted: i=1; AL+hErE/BBG8iU2Skwrk9Oy/UtFyOefoPPfrdFJGMCNnUi/MWLoczkwRGm12PBuUws+mDksE6uDrdqq+@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8ypc0q8JLHSdFZHSkxiVrccU1UDoGRHXBb7VUfBJZ8+oKygUZs
-	Kd5Nxcuif3C3t+BoPeXSsbPOlkxJKttJ1sTI3J5tBdCkGMTmQ2ketgx/yTRE1YBLdp2zApK6dcl
-	0H+lxMNCnA8HsFzsqBXRiymsb/nzjs1M=
-X-Gm-Gg: AZFdTZeckuWrO5/zkhQ58L2LRBIV4qIc/TyZkECmMNUrnh/LCxYM4Dh4xKI+PUjVsAH
-	n3ouA0BbnAjtOq8ThhiKFwW3liYneAgSreEzv1fxT8qkyMxtijviqNjux/KHKZGFvUZ4KgFVOgJ
-	Lin7awz+8p3fGJXzELY8hycEzNYbYwl24V0oHTOC6d+EzxmRQXU7TeNnGTvvXhVqMYZNQM4yTAL
-	PlRZHjunooXVhLPZVkscgppIj8k8sa9SqQvvY54jv783f+ny66EvULgyPliIL/ULr8G8/vkM/xF
-	mnbb/aJXRVNxFlGoj63RA/nl6I0wcu0Mrp/1auLS7WNm3StPX0UWRf3RSv1yqqJrf4LsOH09nXn
-	lIma1+h28q2rOQZCdAMYP4if7a+SOXPiTekXGYuH+ZUgvomlF0dqxr7gJL8s=
-X-Received: by 2002:a17:906:7d4d:b0:c40:80eb:c54e with SMTP id
- a640c23a62f3a-c513a47e0c1mr2731358266b.4.1796291688966; Thu, 03 Dec 2026
- 01:54:48 -0800 (PST)
+        bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
+        b=iBR2G92cgCrUuwWQlvrFGALZr2VuQB8p0FtoNx9NglKqEFIKCGQVtMcy4hCEZZWcRs
+         1uBG6ywPo4KeNJ0Te2OwFzA/Eyc0KX0HMgcFL9Hr5MYrMmiqN/2CXM3TCCESvnMkYTXr
+         n3rxULAThyfURjmAra5yqCOv2YMVaF505UoCC2/BZ1A/InB75e80Zauor3vUQsG8YL0x
+         jEokROOsw0G5Bwhf8CZg+cLJZJkf5Lpqf7kh9mo6fJqWB98WOnkxf60yqe4N7MjDCz8T
+         2xLv6V9SbqEBiLNVlCOAlivn0H2YEBgo/hVAImmrXcafjj2INFcyXa45weMa5sZkSoXo
+         Z5KQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796312558; x=1796917358;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
+        b=na9e0g/ft2fc1dCdIFxq6eOhEHrr3qRJi8rj4Lhix9QhNRoJTvRQ15p254hGuIVZU+
+         3a66b4mmubEz+/6jvTnkZQINPFKkg5U6kJGaIZ4eYQG9TafKSHUHOQON+MfOdPtrCeSC
+         0f9yI/qS1gbsBy6wGSEVBURSBSkrRWOELfi1ainhXkpDbyw+gYcFUhTl9vhXxT7DXyaF
+         JDbwO248715ZhQ8y1v0s9OvDS9l1H8vPS71zM7GVnnXPd0ZVhuoHESvFwL93I40e8Pl8
+         4VxOnxaif2yXpi4YLd4FtxR/jZvCPFVF23o41qmrwFtwk85twW9BlNlmwOJ2tbY/+MJu
+         Esfw==
+X-Forwarded-Encrypted: i=1; AL+hErEX3HOGcC8MAr2djQvxoYEU2/J8PDjtVn5YTvixnezlH1HqV9+iWQYGQ+mvQ44g2LYuIY0a8qis@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/HSPG9HgZAQ4C1hRG91jndU5GscOjLV1ktq1FX8rQlyXrCghDk
+	g2wUiuRsDL8LxbHcgneBM17J0cHTFca7Zu9ih8uNAdAzhHeVIguhivf50HLYpaw9SoU=
+X-Gm-Gg: AZFdTZcP5V7t3XrhZzs9q2vY3qO3THG8xUsCG3EDB6HLnNt04bi60G6afH3ERRwLXw8
+	r/XTVrL5axGcb8F+5jeEhSVezAt9xjxPrh8igJUGNy/QyqgJsMxNQaT8RK42tJ8skA8L3WEdYxC
+	a+U/C7eM++DFHYEojeR+HTNx4wCrwC4GwGLtYLtJaU7EZj9QyROMZdABT0uRzzznn6L1TEWrHo/
+	u24hhAB2bNV6ddJIZ8V+aCpLRX3JvOXgFh/kKbGFBvdKbEDfbXRy052fTgoa0WgkRa/4iDqNaKa
+	45ByNPCQuTlifv5XAkcSLXzVelYewHjCRA8GH5Ui0Tom/L3ptz1jV+YLlUeqU3pI2C6xKOoonC0
+	nfSf1Cy3hHzkI0wEFO0taEt1naIUb2MYKAgF4bJ5TeFvYb/OIIoZCgIucUttWEcL+uRSx93Ffeo
+	X6jg1or1Sm81EE9+99ZzOPD/CqF+e+wQH0hdQijboOp8WYw5rbeO1txzxeGYECbO7JBMAkZ1y5T
+	wioQiKlmE91A+RrVDZT/HYtDkJhP072a1hIfbRSnTquG3tM+SHY4zZGNU0LIJdLBA+tBiPPJSTV
+	8w27OSOI2qfDrwOG77ynk23MLo53AiySkGP63BscT05zosCA1g==
+X-Received: by 2002:a05:600c:5307:b0:4a7:9025:5c3b with SMTP id 5b1f17b1804b1-4bb88921468mr836466035e9.19.1796312558324;
+        Thu, 03 Dec 2026 07:42:38 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm81403225f8f.56.2026.12.03.07.42.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:42:37 -0800 (PST)
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -100,59 +85,74 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130090802.714600-1-william@wkennington.com>
- <179603344431.3767986.8615044740354238245.b4-reply@b4> <20261130214633.4152707-1-william@wkennington.com>
-In-Reply-To: <20261130214633.4152707-1-william@wkennington.com>
-From: Tomer Maimon <tmaimon77@gmail.com>
-Date: Thu, 3 Dec 2026 11:54:37 +0200
-X-Gm-Features: Aa3M54oyadDObp8UqO7d8IR_a2c3WQy_Z-iT7XkEm79T6vYGl27M4dABH8XUUlk
-Message-ID: <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 Subject: Re: [PATCH] clk: npcm7xx: Mark the dividers read-only
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
-	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
-	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, linux-clk@vger.kernel.org, 
-	openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Tomer Maimon <tmaimon77@gmail.com>
+Cc: "William A. Kennington III" <william@wkennington.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>, 
+ Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>, 
+ Benjamin Fair <benjaminfair@google.com>, linux-clk@vger.kernel.org, 
+ openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
+In-Reply-To: <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
+References: <20261130090802.714600-1-william@wkennington.com>
+ <179603344431.3767986.8615044740354238245.b4-reply@b4>
+ <20261130214633.4152707-1-william@wkennington.com>
+ <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
+Date: Thu, 03 Dec 2026 16:42:36 +0100
+Message-Id: <179631255656.3767986.10531041529023754732.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1149; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=vTLjW+JymY8c74ZJcKSVDIAtCxJUA5RHnYnucIXVp0g=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCvW/e3lh7v7Jba+0W5VWVk4SfzPhp1fUxpOTlK0Zhy
+ 7pXWvZGHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZjIin2MDI/EuMJ3p/gvkPJr
+ FanddKvAY433pgN7/C7/9ec2NNkaIc7IcK7vfn1I0tLVdl2Htsfd1RG1nim2PTrxr9ijRS8aT2n
+ OZAQA
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jerome and William.
-
-
-On Mon, 30 Nov 2026 at 23:46, William A. Kennington III
-<william@wkennington.com> wrote:
->
-> On Mon, Nov 30, 2026 at 11:10:44AM +0100, Jerome Brunet wrote:
-> > You are explaining what you are doing, not really why you are doing it.
-> > You've got a boot firmware that gives an initial state. This is fairly
-> > usual and we don't lock all the clock controllers down based ont that.
+On 2026-12-03 11:54:37+02:00, Tomer Maimon wrote:
+> Hi Jerome and William.
+> 
+> 
+> On Mon, 30 Nov 2026 at 23:46, William A. Kennington III
+> <william@wkennington.com> wrote:
+> 
+> > On Mon, Nov 30, 2026 at 11:10:44AM +0100, Jerome Brunet wrote:
 > >
-> > Why should the kernel be unable to to touch these clocks now ?
->
-> My bad, we have been carrying this a while and when I first glanced at it
-> I thought it would be a good idea to just send as-is. You are right, I
-> don't see a good reason to keep it.
->
-> Unless Tomer knows of a hardware constraint I missed, let's drop this
-> patch. Thanks for the review.
->
-> William
+> > My bad, we have been carrying this a while and when I first glanced at it
+> > I thought it would be a good idea to just send as-is. You are right, I
+> > don't see a good reason to keep it.
+> >
+> > Unless Tomer knows of a hardware constraint I missed, let's drop this
+> > patch. Thanks for the review.
+> >
+> > William
+> 
+> This is a platform design decision, not a hardware limitation.
+> On NPCM7xx, BootBlock is intended to own clock configuration,
+> including the SPI clocks that feed the FIU.
+> BootBlock selects rates that meet the board and flash requirements,
+> and Linux reads and uses those rates without reprogramming the
+> dividers.
 
-This is a platform design decision, not a hardware limitation.
-On NPCM7xx, BootBlock is intended to own clock configuration,
-including the SPI clocks that feed the FIU.
-BootBlock selects rates that meet the board and flash requirements,
-and Linux reads and uses those rates without reprogramming the
-dividers.
+Are you sure it applies to *ALL* the clocks in this series ?
 
-Thanks,
+I mean AHB I understand but SD, EMMC, SPI or even GFX are all stuff
+that tend to change rate at runtime. That is not ever needed on your platform ?
 
-Tomer
+-- 
+Jerome
+
 
