@@ -2,78 +2,82 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD833606A32C
-	for <openbmc@archiver.kernel.org>; Thu,  3 Dec 2026 15:42:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8E2606A335
+	for <openbmc@archiver.kernel.org>; Thu,  3 Dec 2026 17:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iBR2G92c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bq9mQFme
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgJmS16fXz2xSS;
-	Fri, 04 Dec 2026 02:42:48 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::330"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796312567;
-	cv=none; b=j5F0OxVOwdq0oxnM/TEIg+JrgKCzt4iHxKW+LL7B3vzWPT8QjObreAoHwJeegdQ+ZDVc87KLLpRB/8CCK9l9B7/7uEa1t5dvcLpXiHaPvSvLnqazrCJ9th7uWGsKcGZD09Rw4W9m15nF/cMOjQHdT1/Uy0MV7U+gY/Gj63Rblm/R0XKpC5lUgMCOBuxv6gAPeh9+Yq7W4IQY2zR4JWNm+V1549lYi1U5eks1i0nNDxE2GlQRocRr6kbb4Sy4zZXnWadTc5U0hlOrto8Csn9JQu6TBw/dyrbM7hkiscenGNp0ZIz5za8MnNCPDo4cePq0cc4zTWXspS3qN9jrDc/jNA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgM965Mv6z2xlq;
+	Fri, 04 Dec 2026 04:30:50 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796319050;
+	cv=none; b=marIdkvSTPZhaT+HLt+kGq1rZVHYSnzO2/ZzKeVIDBLlHywW6CsbXtjIgvCTgZ5AUYsIM2JQ+qvPlJxdBCALjaaDls2GdzWuVyZBnha8tUEDHTYGjgvnRtwYVsnXIazBzUow+FhLA0/bFgD6gw2oWO2Z5trduSnpGVhWolGyr6AltIA9iLjdDBVV8XC1/qDrT2/4UcyjfmDSJCbg76umHEDc3DJVxA/ooU1OCQ9gfyMaID4uvc9OGgk8j3GVo2d+5KA7bKLMPtAdCtzR0pcUXTiXP8ohNLBmiBEvEudf4GYXE6rFAv3O+/oC3FqLMt0/Yq+pzYHHJuUsMHzr3+fClg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796312567; c=relaxed/relaxed;
-	bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
-	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id; b=VFDKVLwbp6OEcjl5cwdnxF6027FzCXkmNrxFUao0IVmS4FdjAAXbUcC9fEpTo0ePO6pfspaauItidU3ij2ewA58eDoEtT+QTEy0aFRure7opu3vrS1BdtQ8EyCMbRsYhK5+lqUiC/87Dr6rmojGhK4HdBoqrq4xvbDadpf8f5t/0G5GZLEheuPYBzQs9LJ/rbWftNI2ksrlLMB5rFFdCSdz34fhDywp96vzwfeoCn9GlNBect7cnoe60GUz0AjEIrJFSfgYdEuurV0bxuix+zfwD2IymoA3g3Pb2idpvjXxOAF4eFJx4LVLf8JQMKbCbNynAWLa/cz7V/jV9VWTN7Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=baylibre.com; dkim=pass (2048-bit key; secure) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iBR2G92c; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com; envelope-from=jbrunet@baylibre.com; receiver=lists.ozlabs.org) smtp.mailfrom=baylibre.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+	t=1796319050; c=relaxed/relaxed;
+	bh=qJG/dMb0eKBtrpuWxVYcE/tLM3cIBa/RvuSsba7GmBo=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=bPihuyT3Gb3cGiGx/qUZojyE6eUSS8XSR7q8rBOvqsgm36OLzTFYJFYOl/aC9Mvc4m4K5VPxRZjWa0v0K+WNSGy0t35+Awr+4QIkcr+D/qR7UwOaMnnm5fSDRF86cMyxdobn+ZSZkYFEPcfauS478kJgvCkrPPjf7B7f971O4ElIqKO2SeinB/M+/6t4Dl1NvERLWQ0eU1XrnBc3sGuWftJnKxclm5mqOeKnfGm/cd7Eva8dkbUwFtfGtFd7YDHj9mfppWLChPYMxi9hDr6Tem1K7blYXLh3hXY5RTQ4XFr6xvl3zfHSbKUXovWxu7LObGLTYMFVfR2VL8GA+4EgZA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bq9mQFme; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=lee@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; secure) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iBR2G92c;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bq9mQFme;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=baylibre.com (client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com; envelope-from=jbrunet@baylibre.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x330.google.com (mail-wm1-x330.google.com [IPv6:2a00:1450:4864:20::330])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=lee@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgJmN1hFZz2xLs
-	for <openbmc@lists.ozlabs.org>; Fri, 04 Dec 2026 02:42:42 +1100 (AEDT)
-Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so132907795e9.1
-        for <openbmc@lists.ozlabs.org>; Thu, 03 Dec 2026 07:42:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796312558; x=1796917358; darn=lists.ozlabs.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
-        b=iBR2G92cgCrUuwWQlvrFGALZr2VuQB8p0FtoNx9NglKqEFIKCGQVtMcy4hCEZZWcRs
-         1uBG6ywPo4KeNJ0Te2OwFzA/Eyc0KX0HMgcFL9Hr5MYrMmiqN/2CXM3TCCESvnMkYTXr
-         n3rxULAThyfURjmAra5yqCOv2YMVaF505UoCC2/BZ1A/InB75e80Zauor3vUQsG8YL0x
-         jEokROOsw0G5Bwhf8CZg+cLJZJkf5Lpqf7kh9mo6fJqWB98WOnkxf60yqe4N7MjDCz8T
-         2xLv6V9SbqEBiLNVlCOAlivn0H2YEBgo/hVAImmrXcafjj2INFcyXa45weMa5sZkSoXo
-         Z5KQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312558; x=1796917358;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
-        b=na9e0g/ft2fc1dCdIFxq6eOhEHrr3qRJi8rj4Lhix9QhNRoJTvRQ15p254hGuIVZU+
-         3a66b4mmubEz+/6jvTnkZQINPFKkg5U6kJGaIZ4eYQG9TafKSHUHOQON+MfOdPtrCeSC
-         0f9yI/qS1gbsBy6wGSEVBURSBSkrRWOELfi1ainhXkpDbyw+gYcFUhTl9vhXxT7DXyaF
-         JDbwO248715ZhQ8y1v0s9OvDS9l1H8vPS71zM7GVnnXPd0ZVhuoHESvFwL93I40e8Pl8
-         4VxOnxaif2yXpi4YLd4FtxR/jZvCPFVF23o41qmrwFtwk85twW9BlNlmwOJ2tbY/+MJu
-         Esfw==
-X-Forwarded-Encrypted: i=1; AL+hErEX3HOGcC8MAr2djQvxoYEU2/J8PDjtVn5YTvixnezlH1HqV9+iWQYGQ+mvQ44g2LYuIY0a8qis@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/HSPG9HgZAQ4C1hRG91jndU5GscOjLV1ktq1FX8rQlyXrCghDk
-	g2wUiuRsDL8LxbHcgneBM17J0cHTFca7Zu9ih8uNAdAzhHeVIguhivf50HLYpaw9SoU=
-X-Gm-Gg: AZFdTZcP5V7t3XrhZzs9q2vY3qO3THG8xUsCG3EDB6HLnNt04bi60G6afH3ERRwLXw8
-	r/XTVrL5axGcb8F+5jeEhSVezAt9xjxPrh8igJUGNy/QyqgJsMxNQaT8RK42tJ8skA8L3WEdYxC
-	a+U/C7eM++DFHYEojeR+HTNx4wCrwC4GwGLtYLtJaU7EZj9QyROMZdABT0uRzzznn6L1TEWrHo/
-	u24hhAB2bNV6ddJIZ8V+aCpLRX3JvOXgFh/kKbGFBvdKbEDfbXRy052fTgoa0WgkRa/4iDqNaKa
-	45ByNPCQuTlifv5XAkcSLXzVelYewHjCRA8GH5Ui0Tom/L3ptz1jV+YLlUeqU3pI2C6xKOoonC0
-	nfSf1Cy3hHzkI0wEFO0taEt1naIUb2MYKAgF4bJ5TeFvYb/OIIoZCgIucUttWEcL+uRSx93Ffeo
-	X6jg1or1Sm81EE9+99ZzOPD/CqF+e+wQH0hdQijboOp8WYw5rbeO1txzxeGYECbO7JBMAkZ1y5T
-	wioQiKlmE91A+RrVDZT/HYtDkJhP072a1hIfbRSnTquG3tM+SHY4zZGNU0LIJdLBA+tBiPPJSTV
-	8w27OSOI2qfDrwOG77ynk23MLo53AiySkGP63BscT05zosCA1g==
-X-Received: by 2002:a05:600c:5307:b0:4a7:9025:5c3b with SMTP id 5b1f17b1804b1-4bb88921468mr836466035e9.19.1796312558324;
-        Thu, 03 Dec 2026 07:42:38 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm81403225f8f.56.2026.12.03.07.42.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:42:37 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgM953Mrsz2xKx
+	for <openbmc@lists.ozlabs.org>; Fri, 04 Dec 2026 04:30:49 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 091AA417DD;
+	Thu,  3 Dec 2026 17:30:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60D141F000C1;
+	Thu,  3 Dec 2026 17:30:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796319046;
+	bh=qJG/dMb0eKBtrpuWxVYcE/tLM3cIBa/RvuSsba7GmBo=;
+	h=From:To:Cc:Subject:Date;
+	b=Bq9mQFmeSWXyFfOvY15U1R+uSze7jHmY//qnq2LsGlKthIEJuz2rU5kZ08QRj6DYR
+	 ecAX/zi1LTQcS3qdaCiABZVADHpvWfAGCVv3+xCEjgjtOlJUPVDggB388n5Oiw4ol7
+	 IDcMG08ptWnwH2X//PfrMg7VxIteTLyYqbbrOcLwPcD0NT/3lTmkEd3f/yKENdBHRC
+	 ZXSJkhm+/1Qu/HJwFFrsnTpXywYXI3MKQ6GxKL5WY3HLrRE9cKBQ1nvSE2PZg7jzeN
+	 Opvf6DEZdvJ0MvQp6++aq0zOwi4aYHYU/BJKpGyPJT/HaV1L+h0LLqV0wVWwJHf0k/
+	 sccH6hOFX7Uxw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Jonathan=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Aaron Plattner <aplattner@nvidia.com>,
+	Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>,
+	Al Stone <al.stone@linaro.org>,
+	Alan Cox <alan@lxorguk.ukuu.org.uk>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Cavium Inc <support@cavium.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Fu Wei <fu.wei@linaro.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	linux-watchdog@vger.kernel.org,
+	Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>,
+	Nancy Yuen <yuenn@google.com>,
+	openbmc@lists.ozlabs.org,
+	Patrick Venture <venture@google.com>,
+	Primoz Fiser <primoz.fiser@norik.com>,
+	Serge Semin <Sergey.Semin@baikalelectronics.ru>,
+	Support Opensource <support.opensource@diasemi.com>,
+	Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Timur Tabi <timur@codeaurora.org>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: [PATCH 0/6] watchdog: Fix High issues reported by Sashiko
+Date: Thu,  3 Dec 2026 17:30:03 +0000
+Message-ID: <20261203173039.1142495-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -85,74 +89,66 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] clk: npcm7xx: Mark the dividers read-only
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Tomer Maimon <tmaimon77@gmail.com>
-Cc: "William A. Kennington III" <william@wkennington.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>, 
- Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>, 
- Benjamin Fair <benjaminfair@google.com>, linux-clk@vger.kernel.org, 
- openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
-In-Reply-To: <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
-References: <20261130090802.714600-1-william@wkennington.com>
- <179603344431.3767986.8615044740354238245.b4-reply@b4>
- <20261130214633.4152707-1-william@wkennington.com>
- <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
-Date: Thu, 03 Dec 2026 16:42:36 +0100
-Message-Id: <179631255656.3767986.10531041529023754732.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1149; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=vTLjW+JymY8c74ZJcKSVDIAtCxJUA5RHnYnucIXVp0g=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCvW/e3lh7v7Jba+0W5VWVk4SfzPhp1fUxpOTlK0Zhy
- 7pXWvZGHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZjIin2MDI/EuMJ3p/gvkPJr
- FanddKvAY433pgN7/C7/9ec2NNkaIc7IcK7vfn1I0tLVdl2Htsfd1RG1nim2PTrxr9ijRS8aT2n
- OZAQA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-03 11:54:37+02:00, Tomer Maimon wrote:
-> Hi Jerome and William.
-> 
-> 
-> On Mon, 30 Nov 2026 at 23:46, William A. Kennington III
-> <william@wkennington.com> wrote:
-> 
-> > On Mon, Nov 30, 2026 at 11:10:44AM +0100, Jerome Brunet wrote:
-> >
-> > My bad, we have been carrying this a while and when I first glanced at it
-> > I thought it would be a good idea to just send as-is. You are right, I
-> > don't see a good reason to keep it.
-> >
-> > Unless Tomer knows of a hardware constraint I missed, let's drop this
-> > patch. Thanks for the review.
-> >
-> > William
-> 
-> This is a platform design decision, not a hardware limitation.
-> On NPCM7xx, BootBlock is intended to own clock configuration,
-> including the SPI clocks that feed the FIU.
-> BootBlock selects rates that meet the board and flash requirements,
-> and Linux reads and uses those rates without reprogramming the
-> dividers.
+These issues were reported by Sashiko.
 
-Are you sure it applies to *ALL* the clocks in this series ?
+Cc: "Jonathan Neuschäfer" <j.neuschaefer@gmx.net>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
+Cc: Aaron Plattner <aplattner@nvidia.com>
+Cc: Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>
+Cc: Al Stone <al.stone@linaro.org>
+Cc: Alan Cox <alan@lxorguk.ukuu.org.uk>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Avi Fishman <avifishman70@gmail.com>
+Cc: Benjamin Fair <benjaminfair@google.com>
+Cc: Cavium Inc <support@cavium.com>
+Cc: David Daney <ddaney@caviumnetworks.com>
+Cc: Fu Wei <fu.wei@linaro.org>
+Cc: Guenter Roeck <linux@roeck-us.net>
+Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Cc: linux-watchdog@vger.kernel.org
+Cc: Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>
+Cc: Nancy Yuen <yuenn@google.com>
+Cc: openbmc@lists.ozlabs.org
+Cc: Patrick Venture <venture@google.com>
+Cc: Primoz Fiser <primoz.fiser@norik.com>
+Cc: Serge Semin <Sergey.Semin@baikalelectronics.ru>
+Cc: Support Opensource <support.opensource@diasemi.com>
+Cc: Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>
+Cc: Tali Perry <tali.perry1@gmail.com>
+Cc: Timur Tabi <timur@codeaurora.org>
+Cc: Tomer Maimon <tmaimon77@gmail.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-I mean AHB I understand but SD, EMMC, SPI or even GFX are all stuff
-that tend to change rate at runtime. That is not ever needed on your platform ?
+Lee Jones (6):
+  watchdog: da9063: Stop ping worker on system suspend
+  watchdog: dw_wdt: Guard shared IRQ handler during system suspend and
+    resume
+  watchdog: npcm: Enable clock before checking running state in probe
+  watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ fallback
+  watchdog: octeon-wdt: Serialise countdown and IRQ state with raw
+    spinlock
+  watchdog: rzv2h: Avoid 32-bit overflow in max_hw_heartbeat_ms
+    calculation
+
+ drivers/watchdog/da9063_wdt.c      |  2 ++
+ drivers/watchdog/dw_wdt.c          | 21 +++++++++++++--
+ drivers/watchdog/npcm_wdt.c        | 17 +++++++++---
+ drivers/watchdog/octeon-wdt-main.c | 43 ++++++++++++++++++++++++++----
+ drivers/watchdog/rzv2h_wdt.c       |  6 +++--
+ drivers/watchdog/sbsa_gwdt.c       | 30 +++++++++++----------
+ 6 files changed, 93 insertions(+), 26 deletions(-)
 
 -- 
-Jerome
+2.56.1.911.g883d8bcb20-goog
 
 
