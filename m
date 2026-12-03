@@ -2,71 +2,54 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E23606A32F
-	for <openbmc@archiver.kernel.org>; Wed,  2 Dec 2026 20:23:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C29D0606A32C
+	for <openbmc@archiver.kernel.org>; Thu,  3 Dec 2026 03:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOTkA+I5
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f9/pl0AN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfq2M6nTLz3cZb;
-	Thu, 03 Dec 2026 07:23:07 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796242987;
-	cv=none; b=NqR5HU1Of7OCEDJNSgXmR+NWPuUcJLdbfBaopk8XtEkRJ9pWJBadm3mX51bUAhDd4+7jd509N6kWF56t7rEqvV8XT1Lgm3Ay0s6tIYAMGU8uD6UK1E0vKeYsu62TjYuwZFzdM97uDjSS4gyXUGK1zprrdk/ajjHgLnJGWHjpEHjhnlSnWFRjlzcfnZMpfi/hy4jm7KjotdXpk1/BnLbpVaxYk8VRHUxtBTcSD7SUDVNHAihPnU8/96NkcGpZ7kUy80bi9ceqR9ga4HXLrf9ozVt+SCnz2enW3phZAWyjDQ/PXaZeZ1e33ArLMQs7CrwBLHA3rTaH0KWgkyH4vPCMnw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jg0gH6lC2z3cjX;
+	Thu, 03 Dec 2026 14:37:15 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=117.135.210.4
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796269035;
+	cv=none; b=iO8c0XpcdIQJRgdwGlHeOzU79EHVAlZotOFv6gLRTJOcXaYprAnLZJGdCq66LpteSNph8E7kpxoab1p+xR3/Rn34Lb7wfWXrRMhHQfYMr/si1+0A/jnuRDcThPC6xm1I26unydfxNa3vZW6891MT+mXwCgyXmdHivaozZmpnx42SKfNVUSV7t3R2UcmaHwZYnFvvhevfB7CCDo6qLUh3tW2TPTvHET3jm8ZeYTScpQkRta+CVMPoQj9uvflr5apnclOcGvJkQGqf5+PVmfYIxyadtIud7oS/m9fVJ1kf6Db/TMo+VRaa2RRcXeWGh7bcV0AL3fOAkW+za9uzdWTo0w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796242987; c=relaxed/relaxed;
-	bh=4EsEPpO6J2ZXXNLvE/fzciAM0u7i8SJ3Kn9N4+xDqUU=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=ZXlitYZEjwHDs7KnJ+6QluEDC7duu1Zm5CsWf44ChinLVJfi+jT5r0iH8pdTxQpGYw5J81N6zfWruMIYtvUxbXyr/crBkc/pFpEHdHyNw+/NcVoG3mRzkoyLfpDwh7yls2enaXbyqrgphE7Eh5t6/NGvB4n0pN2SSqTcK92EZ5VrnvjrcDfdxteVdp998kBjZRcpiAGbYrLXIGEdN/3NVMU6CsKDym8WefwcNZX+S3zUnxxwIKfYj8oDPCxeak4zEqkAtxu7QfXECTc76yv00+KrPnDitez7fyOvWNVAvSXFh6jQlk6Bo0W0i0x/gmjlfGpeXHqX1gzXmbXuyMHFvA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOTkA+I5; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=lee@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796269035; c=relaxed/relaxed;
+	bh=nhwAd2QT/Nh9Fwklkgdy/CBehO6Br7DAs7iM3xqzBsM=;
+	h=From:To:Cc:Subject:Date:Message-ID:Content-Type:MIME-Version; b=QvpEje8E60yZE/8CmpQRAclspqwETgqkh3zbdq+M0XJ6zkJ4aTvzXVbrUK+brgxoX0OlheVqnkGjX4zP8zOxu9tC/I7hUvbQPuDavU+BadQqWxs5ccMmcJK3Txp03O7Yy8IJ8oT7ljBmxd0vF9U8uUMzzCUXLv5tCafT/hkSujIphau61+rPQa1CJYcuTJVgDMEACuOnC4GYYEJDFW5qSqlUtmiXLfFY3b8Jdf9JsyuW5EXg5xRHEuUpCox09DylCU6dy0rXCjZaklKJCrgydkh01AbR7Ol+XkLEha+Uw4RXulzPLkI5Ddc+3/SmQxf96oPjvyHfNrCxrdjZfv6+Lg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f9/pl0AN; dkim-atps=neutral; spf=pass (client-ip=117.135.210.4; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOTkA+I5;
+	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f9/pl0AN;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=lee@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=117.135.210.4; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org)
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfq2L6R7Bz3cGt
-	for <openbmc@lists.ozlabs.org>; Thu, 03 Dec 2026 07:23:06 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6279561417;
-	Wed,  2 Dec 2026 20:23:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F771F00935;
-	Wed,  2 Dec 2026 20:23:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242983;
-	bh=4EsEPpO6J2ZXXNLvE/fzciAM0u7i8SJ3Kn9N4+xDqUU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IOTkA+I5VfsG6CUyZtj4Lwe6zZ7vTu6180bt+M5Xq4+1IbLCtCrnvRdZisuE6L8BF
-	 H06nUOyomhp4iL2TS3H+vp/SNNQeSUUs/ERRrzeBVw2vcdt6tM2420mia3R1QuVDky
-	 Y+bz/1hRUb/J82i6cRazSTUyuqo0+fq2hIdTVR/x5oRqlwn5Vd3nnQrS9oMR8Z8pIe
-	 grIUBwA2CQ0lYLAfDFJzjRNAVuKbeqCr4mFhRGpiw3hVdNyPWSyR+XGR8MufiOKK2Z
-	 ruWNxugoAXC6VTMniY3Ke6Go56KqrWpn0D6MRm6od6MNtbnqWALuV5U3p/I2vzhPE1
-	 veI/O46i9eLXg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Eric Liu <liuer@nvidia.com>,
-	linux-rtc@vger.kernel.org,
-	Medad CChien <ctcchien@nuvoton.com>,
-	Mia Lin <mimi05633@gmail.com>,
-	Nancy Yuen <yuenn@google.com>,
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg0gC3hy2z3cdZ
+	for <openbmc@lists.ozlabs.org>; Thu, 03 Dec 2026 14:37:08 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=nhwAd2QT/Nh9Fwklkgdy/CBehO6Br7DAs7iM3xqzBsM=;
+	b=f9/pl0ANvhcYyKQyCiU+k5q4e3T1FJC2M8rY5LXL4sne3h3qCNQLH9mi7AjMf8
+	gNiJeyoD61JVB/BVDl0QTJLrvT+QtbGMWh834joOHDmfYF96TmmuVTfFat1SDjFs
+	OfcyUKWYsFnHYdKPRhENRVlpJHd3Llgh0TTHaDUfQaBVQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD332PL4xBrRXMFLw--.3852S2;
+	Thu, 03 Dec 2026 11:36:44 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: kwliu@nuvoton.com
+Cc: Pengpeng Hou <hppiscas@163.com>,
+	kflin@nuvoton.com,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	openbmc@lists.ozlabs.org,
-	Patrick Venture <venture@google.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>
-Subject: [PATCH v2 06/10] rtc: nct3018y: fix clock provider use-after-free and leak on unbind
-Date: Wed,  2 Dec 2026 20:22:35 +0000
-Message-ID: <dbb030117caf109fc25f3e5bfcbaa92b360fe300.1796242916.git.lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796242916.git.lee@kernel.org>
-References: <cover.1796242916.git.lee@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] media: nuvoton: select REGMAP_MMIO
+Date: Thu,  3 Dec 2026 11:36:41 +0800
+Message-ID: <20261203033641.59276-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -78,67 +61,54 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-CM-TRANSID:_____wD332PL4xBrRXMFLw--.3852S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww1DuFykKrWrKF15trWfuFg_yoW8XF1DpF
+	W2ga4xAFyxWa1rta1UJa4xuFWrAws3JrW0qw1I9w4kuas3Zay2g39Fyay5t34qyrs7AFy2
+	9ryF9ryfGF4jvrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRwa9cUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gwL02sQ48zLPgAA3b
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nct3018y_clkout_register_clk() registers the CLKOUT clock via
-devm_clk_register() but adds the OF clock provider with unmanaged
-of_clk_add_provider() and never removes it.  When the driver unbinds or
-devm_rtc_register_device() fails, devres unregisters and frees struct
-clk and nct3018y state while leaving a dangling pointer on the global
-of_clk_providers list, leaking the provider entry and OF node reference
-and causing a use-after-free on subsequent clock lookups.
+The NPCM video driver initializes both the VCD register block and the
+optional ECE block with devm_regmap_init_mmio(). Select REGMAP_MMIO to
+make the backend available to both paths.
 
-Use devm_of_clk_add_hw_provider() so the OF clock provider is removed
-automatically before the clock and driver state are released.
+The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 5adbaed16cc6 ("rtc: Add NCT3018Y real time clock driver")
-Closes: https://sashiko.dev/#/bug/linux-9509654b-12c7-4bd1-b189-f52692af9457
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Fixes: 46c15a4ff1f4 ("media: nuvoton: Add driver for NPCM video capture and encoding engine")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
+Changes since v1:
+Rebase on the media fixes branch.
+Previous version: https://lore.kernel.org/r/20261130133733.86797-1-hppiscas@163.com
 
-v1 => v2:
- - No changes
+Codex assisted with patch preparation and the changelog.
+Current review: Codex (Assisted-by: gpt 5).
+Static review only; this revision was not built.
 
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Avi Fishman <avifishman70@gmail.com>
-Cc: Benjamin Fair <benjaminfair@google.com>
-Cc: Eric Liu <liuer@nvidia.com>
-Cc: linux-rtc@vger.kernel.org
-Cc: Medad CChien <ctcchien@nuvoton.com>
-Cc: Mia Lin <mimi05633@gmail.com>
-Cc: Nancy Yuen <yuenn@google.com>
-Cc: openbmc@lists.ozlabs.org
-Cc: Patrick Venture <venture@google.com>
-Cc: Tali Perry <tali.perry1@gmail.com>
-Cc: Tomer Maimon <tmaimon77@gmail.com>
+ drivers/media/platform/nuvoton/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
- drivers/rtc/rtc-nct3018y.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+diff --git a/drivers/media/platform/nuvoton/Kconfig b/drivers/media/platform/nuvoton/Kconfig
+index 40b36d1be8dc3d36c23f6645227be60bd707dda2..490e9d5515baec25fd76713560ccd0983bb4e264 100644
+--- a/drivers/media/platform/nuvoton/Kconfig
++++ b/drivers/media/platform/nuvoton/Kconfig
+@@ -7,6 +7,7 @@ config VIDEO_NPCM_VCD_ECE
+ 	depends on V4L_PLATFORM_DRIVERS && VIDEO_DEV
+ 	depends on ARCH_NPCM || COMPILE_TEST
+ 	select VIDEOBUF2_DMA_CONTIG
++	select REGMAP_MMIO
+ 	help
+ 	  Support for the Video Capture/Differentiation Engine (VCD) and
+ 	  Encoding Compression Engine (ECE) present on Nuvoton NPCM SoCs.
 
-diff --git a/drivers/rtc/rtc-nct3018y.c b/drivers/rtc/rtc-nct3018y.c
-index 194ba077363a..caa2b21f4002 100644
---- a/drivers/rtc/rtc-nct3018y.c
-+++ b/drivers/rtc/rtc-nct3018y.c
-@@ -479,7 +479,8 @@ static struct clk *nct3018y_clkout_register_clk(struct nct3018y *nct3018y)
- 	clk = devm_clk_register(&client->dev, &nct3018y->clkout_hw);
- 
- 	if (!IS_ERR(clk))
--		of_clk_add_provider(node, of_clk_src_simple_get, clk);
-+		devm_of_clk_add_hw_provider(&client->dev, of_clk_hw_simple_get,
-+					    &nct3018y->clkout_hw);
- 
- 	return clk;
- }
--- 
-2.56.1.911.g883d8bcb20-goog
+base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
 
 
