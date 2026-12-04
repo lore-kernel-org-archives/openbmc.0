@@ -1,90 +1,96 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD4D606A322
-	for <openbmc@archiver.kernel.org>; Fri,  4 Dec 2026 11:38:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67315606A322
+	for <openbmc@archiver.kernel.org>; Fri,  4 Dec 2026 23:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=jNA6sYBh
+	dkim=pass (2048-bit key) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hKM0+IYa
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgqJQ69gBz2yD3;
-	Fri, 04 Dec 2026 22:38:46 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c107::1" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796384326;
-	cv=pass; b=fzuYYcUUsPj3ty0ow3LNJuCc62JhUuwtxXXu/OTM0ZaSotmG8DkM5BabdV7w/zyGkqUmfPwxQRnbZ16qL8ALkK5zqqFlBwcxsH9wNt8MVfT5l0U8nlQibcqKnGwJxDuJ4UocI+va1uu1u7EOsddV4W2DsO983HtAF90pudVhgbI/6nTAiBmu48S4TvQIaOBFptGIQF2CQRGKBSl2afRopK7MiLrLgMWyXLkhJn2SlqB4CWP+JWPyt9mHiqrKuvIxEruNTYHysbTlzdz0vOUwad2C1BJG6pUJcZLXvw6sr9ZlxuMste4ySTl+CSpzkhXi+n41pxD9Ouy4aVkx0+DWgQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796384326; c=relaxed/relaxed;
-	bh=7N07NP62Jmg64N8ZCecMj8ot02z3ZaYpvMBwQp0F7JE=;
-	h=Message-ID:Date:Subject:To:Cc:References:From:In-Reply-To:
-	 Content-Type:MIME-Version; b=obSzkoUb0hzv/TxUvu2Lo4EYwfaXtr91Er51WJLbbJene/ZJFG9k/sC9XVCjmAOXJO9w1vW6ssDCuJNGSPJjELL/t0K5mbLTbxmw8PhZaYqB6lcLSIeycq0YZrxJoOy7J0Il+ANsKaOg6CWo/5uv+g8pO6XEPmlm3Xn2TYUgiG8L0j9EU6HddxAlLC2VX7Q8JXagdSF6Jsa01icHT0khI9wUQBt6PphAoq0uDOnQTYL6RN+j3+vzzk1Xf+evIMjv80eLxqhIpt2FXl5Q3UxmyRvfna/RxFjD2edL5XRDTIZm7/3v890CYoXCQkPrP5ZD0+J0qlgPjxAMT/jqJRrAVA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com; dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=jNA6sYBh; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c107::1; helo=ph8pr06cu001.outbound.protection.outlook.com; envelope-from=akavi@axiado.com; receiver=lists.ozlabs.org) smtp.mailfrom=axiado.com
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jh6kl1gqFz2yMl;
+	Sat, 05 Dec 2026 10:14:07 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::533"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796426046;
+	cv=none; b=KAwrKvPQS4HWHQrc996UFXsfPKEwLEt/+1eQ6PXzQeERow60t4qGeL8YnlAwmOgV+xDDXxw+Tlq/d5Cunxouk/mpEA0EMLfjIpfoRDzWSypODfN26yCNFrIKZbRByou5Zwan7uSDXKKVOZVdwDODstm9rf1a9irDl55OBNxG8brAEVMz76h8XrK2oWb7cX6iTnsZnlDbR/v2iFJS2Tx+S4/YRZjOpz2MQMDiTr/shSWjSNpm7mcur0XndiZ4FnS4/BL8LS3le14NKeIhmbhUTEpSSQP5+r91b6Q/MQ3TGsKG561KkaFs23qAa0f3YvQuBSWaelJ1vQ+RM3yQKNC8+Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796426046; c=relaxed/relaxed;
+	bh=wfgyGuVQpHXcE47L95b8LHmUgJ/zewdwiF+HexXSNDY=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=ef8mxDHy9KxfQ0jaE3iMRoVh6JlFAWYSuZBmUMVRo1zP6zbh6W6z70olzZ+4ozXnAa9Q17ccCYUjKjNom3I8nxrZOqYPuXhkY0jHBTZalT/XPLObO5+IFuDwEVmWGqylj/Y8FMFyUyw3WwJrYbnH/qtW7NgnOtWkJ+ttT95euTVeBs+MvJIgnyAek4/481UECt0BlvqyqVAVr+3u0JtbHs8bSCG2xjLBhkks0CceylTNbshFXUYhGAboAxan6of0ItazApKANKHGokMqkSZvjKC0oSPP81zo1lJK1/A3xek+CzTyf2lqtq2vdmcnqX7KoZFnlQK5nRnHOqam+rVdvA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hKM0+IYa; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::533; helo=mail-pg1-x533.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=jNA6sYBh;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hKM0+IYa;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=axiado.com (client-ip=2a01:111:f403:c107::1; helo=ph8pr06cu001.outbound.protection.outlook.com; envelope-from=akavi@axiado.com; receiver=lists.ozlabs.org)
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azlp170120001.outbound.protection.outlook.com [IPv6:2a01:111:f403:c107::1])
+Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::533; helo=mail-pg1-x533.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pg1-x533.google.com (mail-pg1-x533.google.com [IPv6:2607:f8b0:4864:20::533])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgqJN4B51z2xmV
-	for <openbmc@lists.ozlabs.org>; Fri, 04 Dec 2026 22:38:43 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=O9nbiFmZCthT6cgdrFGqlLVQjkQHxa8KyfwTIBsiM48/gcoaYoUKaolEISGC0cLG9LpcvpmRl9UUqFJIKztF5RGUXi9E2Dwa6+KfIxVrli8MZIfWCFE3O+rhg0WYTMpvbHwnIjHPqAhUVZb/GIEjJgn7HOJni4sd+4QC/8Vxw5z7uLaB2yBvy6ZktGGP5Vn3M+IPk9ZIxmZHHIFDk5YQ7j5xUdcksr1pcEf4JcCJ7o46uWSPgfPAIxsQtjxybknqV0PMaEY88XVzt5ozBcHc5nTFRQpX5kzE80MK/XBy2BO/e7PuMbrCLyMIUx3QqWupOLWyisJOSMv+rP0kpKX8yw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7N07NP62Jmg64N8ZCecMj8ot02z3ZaYpvMBwQp0F7JE=;
- b=rw/hxQ6sQ7YbhA+tOQ+0yjquVLvcoEobeZrRDtCMDRXZiqJl+UtWDafvrTcNT+LWyib7crNcPvBLceySWg6iMHWOQKY1TmYKuRZw1YZosw5SHn/o8vq1SqYlK6v3gCZH7fE4i84Wh4X5BISEv9o44vYv/XAp2b7VSFOuzGb8zucU4+mULl5z5rGL4su/teDWkbyHkTcGnAwXViyZO5go1c/dJLa0EsjC7MiacK1GgF+hyCQIGVrqCcrHGitr0qBNSzWGPgKpr3tCwvOhUwB0pq/plS/4ZXxLvbL7DzU9D9PIWXuoyLlo9DVnMBWGkdbfRovdlND7aOz+sAmV4wKXCg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=axiado.com; dmarc=pass action=none header.from=axiado.com;
- dkim=pass header.d=axiado.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7N07NP62Jmg64N8ZCecMj8ot02z3ZaYpvMBwQp0F7JE=;
- b=jNA6sYBh3Q6Tw+6kzRTf27DrHo6Wo1FRutN6OQQY9h7KFY7H988yfRYLcSSSyNlOB8eRc5m1PpjiZLsxWlLbh4K/cVDuXjNhBYFlDQMCMRG54aJOEr55AH3rWW6Bca8FUnEaDKC7rSN2Y2Tokuse3uir6aV0Pkm1Zm3hg+RlloC3oNKsAV3p9mABMkDYJEf88x4csgrDO8UlqNtHqf3fXvoZ2jcWjjnTWnuEJugygzcZ0MlvjrY7zBd8L7cqu9cNZc7ZEefIEwH/4ofsJluz/k6iGyborAU+8j8QE/51tYL4NVOthHqeNVKmGxBn0DYC7K8kNvqEKfc7ILRm0N5/OA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axiado.com;
-Received: from CH3PR18MB5671.namprd18.prod.outlook.com (2603:10b6:610:1a3::11)
- by SA0PR18MB3455.namprd18.prod.outlook.com (2603:10b6:806:94::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Fri, 4 Dec
- 2026 11:38:27 +0000
-Received: from CH3PR18MB5671.namprd18.prod.outlook.com
- ([fe80::d361:9d9c:4a15:4b84]) by CH3PR18MB5671.namprd18.prod.outlook.com
- ([fe80::d361:9d9c:4a15:4b84%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 11:38:26 +0000
-Message-ID: <38800531-df70-4c8f-bca6-b385e017cc52@axiado.com>
-Date: Fri, 4 Dec 2026 17:08:17 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/2] net: mctp: Add MCTP transport for the Axiado
- AX3005 IRoT
-To: Jeremy Kerr <jk@codeconstruct.com.au>,
- Sammai Chakravarthy <schakravarthy@axiado.com>,
- Prasad Bolisetty <pbolisetty@axiado.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Tzu-Hao Wei <twei@axiado.com>,
- Karthikeyan Mitran <kmitran@axiado.com>,
- Matt Johnston <matt@codeconstruct.com.au>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- openbmc@lists.ozlabs.org, Adam Young <admiyo@amperemail.onmicrosoft.com>
-References: <20261101-mctp-transport-irot-ax3005-v1-0-36ceb822f01e@axiado.com>
- <4102c20ece135c4d94e94af4441a01425ad159fc.camel@codeconstruct.com.au>
- <f752d203-8239-4203-aa04-884b4d7e5d80@axiado.com>
- <63b0ab24f2ec4f83ac87add03f2aa9517f7f73dd.camel@codeconstruct.com.au>
-Content-Language: en-US
-From: Akhila Kavi <akavi@axiado.com>
-In-Reply-To: <63b0ab24f2ec4f83ac87add03f2aa9517f7f73dd.camel@codeconstruct.com.au>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0197.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1aa::15) To CH3PR18MB5671.namprd18.prod.outlook.com
- (2603:10b6:610:1a3::11)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh6kh6YBdz2yHD
+	for <openbmc@lists.ozlabs.org>; Sat, 05 Dec 2026 10:14:03 +1100 (AEDT)
+Received: by mail-pg1-x533.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso675289a12.2
+        for <openbmc@lists.ozlabs.org>; Fri, 04 Dec 2026 15:14:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796426041; x=1797030841; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wfgyGuVQpHXcE47L95b8LHmUgJ/zewdwiF+HexXSNDY=;
+        b=hKM0+IYa0Y42gJzxGmDGbV/qMQKCfK6nrRIcH1JWeApCquXsG4MNTXfNo4ilueo1WK
+         B8oFYyjH9ybL0WAFKigfBpGtXSDP5HV0wp5sIoP9JxNs4wfMQ/0EaTFBp4302kKy52Re
+         UgqTY5ybPvNR2UzCospd0qdNzvJOho3O/ZcuMqwIEsxG+W6rhLEHIK0kv5iLLnz2Lwy3
+         SU4GNG+fafFNH3//TX5JFUAMCvvf/qEUEZVTFIRUcs7EWB/0iEUvWmuIua7jlXfQ5Kqk
+         JBHrmkR/YF3258hkdg5i3NNrToHm85iuvdgenr56j7oEOW9wREUsoZB73ap8j7Wg3nSA
+         r1ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796426041; x=1797030841;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wfgyGuVQpHXcE47L95b8LHmUgJ/zewdwiF+HexXSNDY=;
+        b=q9zDkA04opseF+PooLHmOi+wFPTZ0xwE3noyZPtXrq1POK6NAAk0xcm+I8GWHwy/Y+
+         OJplT8xJDBvRVg9191/UjiHUag9+M/oCf8ffzrqPo9Fbt//MLOIfZ+gqH8EcWk7JvALm
+         9iJcJB4IQvOaRnHuLInPKTMZAlUJsOVhnpppaesfJioz/WE+ys2wo0x/NFcAWZGQbRx+
+         qIByIZkInM0unJ1sunOD1uMRDQ+riHA2jjsWWNgIMnisaEba+kf1M9649vvewjor0S0p
+         xlmuIWvJoDntRAXE+QveJSv6LMrdP9SEaSII1XBGqkBxBG/8b63fvAYsGABBwryZR+2h
+         KkwQ==
+X-Forwarded-Encrypted: i=1; AL+hErHvbGYYpV8ROTFjA/CdHB7l/wS05H8939rVCphLPnoFiqJRbMfgD8NT96ZMejs9tT6LlTDILTzy@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHdWlykCNR9SzJODjJFHbbE+ayF+Z7Hq3SvpDCif1CsfKX6l4Bj
+	s1LayCWGrGKQPffPEtCnU2VK78K+SmPEc8B0Kd469ju+CEknZIwLihEZ1ggZUpAp+eg=
+X-Gm-Gg: AZFdTZcvnFdNyyS1GTebD1AD/5rS6yeOqnJluEV4rfdrK50j7dCaYpdg4nwReE/gqGs
+	/YsTbJjmYSuFfV7LB2IcBX7jQHfRdS5bfpG2333tpYYFiWgTBqTUwCTSYyFGH/oxwX1x8yZqFIt
+	A3BHDV9C8jzDkle8B3B+WvNyaksOXQEHTNxA3EDolf4BE0albUQCsTnSuAYXfQ7Wwptcoe8GrMH
+	+t0kcmVjoVWqF5sOOBTog1zqfEgzvmW3xsd4pfTuPO+i9ZF84wGa7skC/NeJJVLSZmrxwPSHzoM
+	veoHwIHL1hh7Kl1KrUKFWrbsFO8GV/GxqLPh1/d/fafUKcKfrxEfxI6rz/NEvT2q2NsO37eKe2h
+	h7pzTDeTZsv0orJJ9NfuvYmq9JMSveg6zp3M8tV9F8ISKC9woIcKx++GgwOeH9QdRtugzKhrUFF
+	EBufikNV2vfIdI8mHmFHPzpEHpCttgCwVsClZ/CATJJk07Bsbqe2LjDIH+V3qo9wyY0VMawTFNS
+	Iave/k0ezCYCa9pbpl5YeEjBkZvylCkNrG/GPH15yb9noZtpnPcRrGhuC14+k2QJ/uyBPYepO/o
+	W6rdoW8Tt+dfg3JQ4sEuhOpZc6T4tYepBYDf2nZIc6NUpZovIvwfL2IHtVnhUQJCgCSOQ2JEQtR
+	8m0BqL8o+Zy7o+w==
+X-Received: by 2002:a17:90b:5488:b0:3b1:64d3:f308 with SMTP id 98e67ed59e1d1-3b5e0626213mr3313446a91.43.1796426041271;
+        Fri, 04 Dec 2026 15:14:01 -0800 (PST)
+Received: from wak.c.googlers.com.com (246.21.127.34.bc.googleusercontent.com. [34.127.21.246])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm5872158a91.9.2026.12.04.15.14.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 15:14:00 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Tomer Maimon <tmaimon77@gmail.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	openbmc@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] ARM: npcm: Add CPU hotplug callbacks for kexec support
+Date: Fri,  4 Dec 2026 23:13:58 +0000
+Message-ID: <20261204231358.3790643-1-william@wkennington.com>
+In-Reply-To: <CAP6Zq1hd+6c+Nvn6jO25G+oarp=b0PFApcJi+fT3iLzWUVTiUg@mail.gmail.com>
+References: <20261128095254.358131-1-william@wkennington.com> <CAP6Zq1hd+6c+Nvn6jO25G+oarp=b0PFApcJi+fT3iLzWUVTiUg@mail.gmail.com>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -96,152 +102,49 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR18MB5671:EE_|SA0PR18MB3455:EE_
-X-MS-Office365-Filtering-Correlation-Id: c649bf08-3990-4821-b761-08df51fb1c53
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|5023799004|4143699003|18002099003|22082099003|3023799007|921020|261026140227099003|56012099006|261021123027099003|261026121527099003|261022105027099003|261021135927099003|261021121427099003|261028144727099003|10067099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	DUnxfzAeanQ8zeh4Cgob5nsuVD5hK9TbudYMteBC4Blbe+SCyy/soh1vVZcD7UWbu0LbaZR+HFqzJh93gFbc5fDEaT7q8toFE0C5VLQAvRTykky7rWM9Idoq8Ef5k2JfSgCDc6QCmsg4JO+8Xa9eydIECQzJOaYFJmwwKatV6DKe4qJirwXyj4CaHl2G4S6D3Jf45nrsh3umNSxdCvOn0lYe+rIrwM0xPKIBaAvp95arwK/OQAAGH6ZAeF8X+8gIEDDnaOdXEjXMTso/PcHkIaQcz9v4Fc85g8/XJL7turQhLpISV+AMnUEG/b8zzCAQyAfcIA0UL+v8oW117aPKvDZqTSvZqu/oHHmjJP78haYpDC5bP4PJYE39TBHv5oUVA5Eltf0xtDxM+dc2ZPKV05brk8f/NqglbKb9aykpeLjQ76AqlI5UxSJ61Y7DdoicLiXpC74H9t2zupY2uWVjfCzDWRPD2ZCZPuoowppp4N5VnDOL8jfq/DFbmzJkZ9w9qTr/m9LZiUuOpbICvVZYqR4TLLMRIS2+bfDhvzVhsY5T+OhCoJhcqF4y9viMEMspGdfDw4fLlVfNB5YJ90rZd+38qwN3SSOdcH1wrjTtI8wCaOUmH5bzhJu487v+Y/rOc4XPu90lUdrkbY5p3j9lD6BI7f0Y276x0jbr2J/nZXXX/B4im4RIeuqxk5u3BLGY7Doxvv7CkWK+Sqfg7cYcNg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR18MB5671.namprd18.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(4143699003)(18002099003)(22082099003)(3023799007)(921020)(261026140227099003)(56012099006)(261021123027099003)(261026121527099003)(261022105027099003)(261021135927099003)(261021121427099003)(261028144727099003)(10067099003)(261102123227099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ME84M0FaU0F1cnpkQS9OaGJ4VUIxcSttc3NFcDdLUS9CdERTb1M1WGVwa2th?=
- =?utf-8?B?R3RCMlQySmhucEFGdlBxTVJVYmRYU09pNmRZV29JR2Z2YWhTWk1yUzdRSDhJ?=
- =?utf-8?B?MWlWN2FObVlpY3ZxOGdhNEFyeGxNVUlGWlI0U29qU3J3WGR5WmZZeE0rMWUr?=
- =?utf-8?B?dTJQcVJyQmVYNDhPVVQ0emloKzVoSUFmd2VQaDc0cThSRkczK20xS0hrakJS?=
- =?utf-8?B?UW8wdkVDS2FOdWF1VXJBb3hGQ2d3QUZta0ZnOG5FcnY0TGwvNE95VUVRRVFy?=
- =?utf-8?B?MFhiSVZrU2x1em1UM05nTUI1YW9OODR2eXB0MmxRTmZVWTNBWU0ydFhNbjdF?=
- =?utf-8?B?U0h4RjFsNG5SNHhSMk9VeldxdThPemhCc1hmY1QyS0tlL252cm5OdGo4d2Js?=
- =?utf-8?B?ajluWUVqM1hUbW83Ym1qR0dUcmpsblh1cTNZREtOdHFQZW4yb1dlaDFDWUc4?=
- =?utf-8?B?V1ZEU3Bua3NqSVRZVXMzb0ZoU0dteVFtTzNyZkRlcUJwZms3aXFrZGJpMDVF?=
- =?utf-8?B?cFRNSWxobm5PVTAvR2UwVUhzcHk4ZE9NVnEvTmJHSGxuM0NxTFljcFF5OElR?=
- =?utf-8?B?cEhpS1F6b25YZThJYklIZTcrOGRodWV1ajNGZEYyeGdURXc3VVlXUytSaGlR?=
- =?utf-8?B?VmZHbEMxOXUycFhkbmZKeCtxWWdTdnJKYWxXSjJQdE1DdmwzVmxqaVl5Z1Qw?=
- =?utf-8?B?UUxGZzBzM0grSXNVUEpQNUhCUHhZaTV3MFdKbE80NmNQU3JxN0lHVXozOGE0?=
- =?utf-8?B?blBHT0lzeHQxNVU0U0tGZUxCdlhBNElDRnlCWlNPV1NhWTRSQVBEKzFkaVQ3?=
- =?utf-8?B?b1BrbjNMdVJac0RpWml0R1Z1bDFMK1JadXdzSmNsVm9Ycm1LcWxkQ3R6QnVa?=
- =?utf-8?B?YkJJM1lOaHd2UDdrRU9OdS9CZGtuQThONGZWVndsYmdPSnp5R1lndUFTR1Ev?=
- =?utf-8?B?TWpTZFE0WnVrYThvWEgwZ2pSakNoNTVaQ3NoV1lKSlpGbHZ3ajFtd3FDV0xp?=
- =?utf-8?B?Nm9nWDhSQktHU3FOZFF1WGN0TTJOVHZTUkFSZU81Z0hmaW5LVDlQRkZQNXRi?=
- =?utf-8?B?YmRKVjhTUXFQbUQxR1BKWkRwMStHdXNMallXZ3Y2dDRHL2xmWXJSQW1wditE?=
- =?utf-8?B?dXNmRFgza0ZDK1lSblJuSU1hVlpwZjZvcnNSM0E2TkRGb08rZ2l3NlpnWU9m?=
- =?utf-8?B?aGJxeDFtTXZNcHd2bmdwRmdRbjlSRTFzT2dRZ2Vsay9QaGZQeUxtbEJ3L0dD?=
- =?utf-8?B?YlpMUXJTUU5jZEdIVk1pQUJoR3VQR3RpelZNaEtWNTE1OGpUL1NhWjM2VVkr?=
- =?utf-8?B?b2U2M1p1SlhuV2xoR1AyQkp5VDBwT041VndLbGRKalVERFc4UE5hTVhWOFc0?=
- =?utf-8?B?UHkydXFtWEFxZzYvMW13ZVpjVlpQTjNSK05IYzBDS0JNZUE3a0kwR3NPUlNs?=
- =?utf-8?B?UGlIUnNLRHh1Zlk5N0hydEZPM092ZVdKejVyS3VPd2FxdzFkOUpKVG83SDBG?=
- =?utf-8?B?QjlYV1JCZmh6RUFYVlZQUU9xVG0zUXRwVjdDZUdWWjBqQTJ4eFFESkZpZXNW?=
- =?utf-8?B?SWlmZmhUamtNS2JLeGpMWXNwTGJ4WW9RSWs3b09tOGlXcUpHQVdidHF2azNk?=
- =?utf-8?B?QStBejVOb3hNNGJya09HeTdreGwyNnpsTzRRam5kbndFaUJDMDFkRHVDQjZq?=
- =?utf-8?B?RU94Tyt0WVA2dFdmMWxoV29BNXlxVEtSTzNEejBGdEVRTklzdDJ4OVlSbmwy?=
- =?utf-8?B?aUVMbkdCR2taUFZIWG0yQzhpbHJRU2pMWDdQcnhjNEQvb3d2L2NLOU8zRUJN?=
- =?utf-8?B?bTVZN3JIRklxUnNoRDBQQkdEZ1E0OG9ScklMZWliWE5aYWs0VlZVYkhZZkVE?=
- =?utf-8?B?SUJuNVl5dFBoT1ZHYTJEbzdjekpEbWVjZVlrT0xSTkw2S29GaDAvQVpNSFhI?=
- =?utf-8?B?VFhUK2l3RzU4V29Kd0FQQSsrWm54K2VUeVVzSzFoOVlzME02anlxOWVSWlVq?=
- =?utf-8?B?ZEhuNlU1Qk5yak8yYW1CNk0xVEtxMkNRcEE5aHNVb2llemhlZ1piRnVKYkJP?=
- =?utf-8?B?NUo5Nlhpem05OWJBdTZ3LzI3N0JNMUNQY1N2dmtTaDFVNWNxSUIxTERZT3E2?=
- =?utf-8?B?VWJDNjJPNFpINnRLSHM4b08rRS9seHZrN0lzWHBXcUdJV0ZVUHhiY2RiVms3?=
- =?utf-8?B?N010UWwxa3RKbGtZQytUdzE1VURmbmZ6cUZKcTdPemlxaktUOGRCYllmenMw?=
- =?utf-8?B?ZkxpZGdvcFZVdStNQmFkd3o3cjRFWjdzYzhKMWpLR2xUeTB6ZDFuQUdZNlUz?=
- =?utf-8?B?ZGpuZUV0OTlrUGpkS0JIb1FwYzJxQ2NRb2oxNExOTGYxVlVLUndZZz09?=
-X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c649bf08-3990-4821-b761-08df51fb1c53
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR18MB5671.namprd18.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:38:26.5871
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9NM9ZRuC0a7WHpt/CC9M4i7Nyjqp4Ga6HWMsPE26hGXBJjK8CMc4m+AJCjmUeENh5+Np4P+X1fSwnc+FfUQHVg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR18MB3455
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On 16-11-2026 19:38, Jeremy Kerr wrote:
-> CAUTION: This email originated from outside of the organization. Do not click links or open attachments unless you recognize the sender and know the content is safe.
+On Thu, Dec 03, 2026 at 08:17:31PM +0200, Tomer Maimon wrote:
+> Hi William,
 >
->
-> Hi Akhila,
->
->> Thanks for the review. To give some context first: this link is
->> entirely internal to the AX3005, and not for host communication. The
->> IRoT's MCTP endpoint is only reachable from the application subsystem
->> on the same die, through the mailbox and the shared-memory carve-out.
-> Yep, understood.
->
->> Both ends are fixed on the same die, and no third-party MCTP device
->> can ever be on the other end of this link, so carrying it as MMBI
->> would add nothing.
-> It would mean that the driver doesn't need to be entirely custom.
->
-> I'm mainly curious as to why you went with a brand-new interface rather
-> than implement MMBI.
+> Sorry for the late reply, and thanks for updating the patch.
+> What workflow are you looking to enable with kexec on NPCM7xx? It
+> would help to understand where a normal reboot isn't sufficient.
 
-That's fair. The short answer is that this is the IPC the iRoT
-firmware implements today. The driver has to speak the protocol
-the iRoT firmware supports. The link is only for on-die traffic
-to the iRoT, not for host communication. Other on-die subsystems
-may get the same kind of link to the iRoT later.
+The primary use case is kdump. Even for crash dumps, kexec -p goes
+through machine_kexec_prepare(), which fails with -EINVAL on SMP ARM
+platforms that do not implement CPU hotplug callbacks. A normal reboot
+loses the crashed kernel's memory state instead of letting a crash
+kernel boot and save a vmcore.
 
-Compared with MMBI, there are two differences that matter to us:
-   - The iRoT is a normal EID-addressed endpoint, while DSP0284
-     requires null source and destination EIDs.
-   - Each packet is ACKed and resent on timeout. DSP0282 leaves
-     delivery confirmation to the upper layers.
+We don't need regular kexec over a normal reboot in production; kdump is
+the real motivation. Rather than resending the old v2 WFI stub (which
+leaves CPU1 stuck in kernel text and breaks CPU hotplug and full kexec),
+it turned out to be straightforward to hand CPU1 back to the boot ROM
+and make full kexec and CPU hotplug work properly.
 
->> The IRoT can't bridge anything to this link. As above, nothing outside
->> the chip has a hardware path to the IRoT's MCTP endpoint, so the
->> application processor is its only MCTP peer.
-> OK, makes sense. Be aware that you may have the other direction too, in
-> which case the iRoT may need to fragment (and reassemble) packets that
-> are bridged through this host, to other peers via links with a smaller
-> MTU.
->
-> I assume that's not in your current designs, but will crop up if those
-> change.
+> Have you tested repeated CPU1 offline/online cycles and a kexec into a
+> second kernel that successfully brings CPU1 online?
 
-Understood, thanks. That's not in our current design. If that changes, we
-will look at fragmentation and reassembly on the iRoT, and revisit
-the MTU default on this link.
+Yes, I tested this v3 patch on an NPCM730 board running Linux 7.3.6:
 
->
->> If you would prefer, v2 can default mtu to the 68-byte baseline and
->> leave max_mtu at the negotiated limit, so the platform config raises
->> it explicitly. I'm fine with either option.
-> Your call really. It's generally safer to start at the BTU and then
-> increase, but if your platform design means that the max MTU will always
-> be safe, then may as well set that.
+- CPU1 offline/online: 20 cycles before kexec and 50 cycles after kexec,
+  with 0 failures. On each offline, SCRPAD transitioned to the boot ROM
+  parking address (0xffff0218) and CPU1 came back online cleanly. (An
+  earlier revision of the ROM-parking path also passed 200 cycles under
+  load.)
+- SMP kexec: loaded the same 7.3.6 kernel with live /sys/firmware/fdt
+  and initrd via kexec -l and ran kexec -e. The second kernel booted
+  cleanly with both CPUs online ("smp: Brought up 1 node, 2 CPUs") and
+  then passed the 50 post-kexec CPU1 hotplug cycles.
+- kdump: loaded a crash kernel with kexec -p, triggered a panic via
+  sysrq, and captured a vmcore cleanly.
 
-The iRoT reports an MTU limit together with its windows, and the
-driver uses that, clamped to the window sizes, as the link MTU. In
-the current design the application processor is the iRoT's only MCTP
-peer. I'll keep the negotiated MTU and reword the probe comment to
-say that.
-
->
->> Please send the implementation comments when you're ready; I'll fold
->> them into v2.
-> OK, shall do.
-
-Thank you, will wait.
-
->
-> Cheers,
->
->
-> Jeremy
-
-Regards,
-Akhila Kavi
-
+Thanks,
+William
 
