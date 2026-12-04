@@ -2,63 +2,76 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15731606A322
-	for <openbmc@archiver.kernel.org>; Fri,  4 Dec 2026 01:10:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFAEE606A330
+	for <openbmc@archiver.kernel.org>; Fri,  4 Dec 2026 01:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jry19GDi
+	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=dTUDzg0a
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgYM93D9Hz2yKn;
-	Fri, 04 Dec 2026 12:10:13 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=35.89.44.39
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796346613;
-	cv=none; b=LDPBESTkdN/3Av4FvscC7pYayYs0l9sdKPjAn+KOWkQK5Qlz4wgRQTGGAdvHBCexltMGHTt4eYZ9UzR646Ng285zzImp5GopVQK0VZHHYMC3bqu+3y6q/WQ+QvLxJHDCPB8/QVcE/6xzsIqHUjs+wFJA27YE+ee19RSfno3Sr49WHHocAYngiD6vlUg9eFjBsI1LSmSAoc+HzExgkBSAP/PTK26A1W3BOwIMA8RlYQBGb3GU6EvfvXZWI+gyzEUzbz8/NpcU2DcVeRTfa6QF1xAirK0uCI/lbrt1hJHkcwcb2TdcjJU8iDFFYc8ssxR0lNBfwovd+e7xSgSuZwg5cQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796346613; c=relaxed/relaxed;
-	bh=BSaj5AaTu0WLAORTqicTYdi3M8cvvHzCA6RvZLwjDF4=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=jYi9mlwClV/YZuOeCfug2rhr4mSeVj/HCLYMkg0gR369EFn5/sJrve4r1eV1wvp0pmHljeUEQ28M3mVwB4mVzDwZtDgeDGhZ+uI9mMfY8kVfatE6xTdUr718ANiGB5YBAIM8uRwBEYF7SM4tSo5j6e/0OiRIM2cWCfXtrXJsiQue+56VYTKZW3yPRgqB1ACoSXagUTMdPBKXzg6ZnoiMO8oobDCLR/4ceSt9My9DWKRwpJZHNJW9nLLMSFlg7WL34jeBgCMAs4vtEXETcWPE0eQEXHjA0Jx3F9Tfo2ukDEsHC60eytgXxZ4oO5wfof1g2K2V7oMMJm4iwcP0XR36Mg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=roeck-us.net; dkim=pass (2048-bit key; unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jry19GDi; dkim-atps=neutral; spf=softfail (client-ip=35.89.44.39; helo=omta40.uswest2.a.cloudfilter.net; envelope-from=linux@roeck-us.net; receiver=lists.ozlabs.org) smtp.mailfrom=roeck-us.net
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgYrm0rzSz2yKn;
+	Fri, 04 Dec 2026 12:32:24 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c10d::3" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796347943;
+	cv=pass; b=Bdek0ukeO2cY1Hy1FuIryRKAHuFPiqreVGGMPjHNK2R1/OsIH7vBtlk+Foq0a6VSUYVSlh/Z4TYJbTbDkDXfTpEcKusS4lstkoVc0PfCoT9Eakm1rbgn1xApXy8IoFiTfiKbRQ9qdXYLUnBR6yOlvbEKFIql5OwFcc3AQzliGDpFQlYaPrAdNTumFCPXWAPJF8Ov6MfXcbjUS2+U4q+FL+WUFumL2t9Zj0cPpl0xzFF4Xd7UMpV1Q8NCpQQKrOktqXTqkqMOcDXzkscEnnriNiQ2gFtnh/cEmSRy/qhR6NgqxeK7uyikoN1bmOJtVMt19EbQXw8i+wgYBBaC2Af9Nw==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796347943; c=relaxed/relaxed;
+	bh=+uINOcsW5WCnGXX2CRHDumBtDL5wSJVeDLZG+RF5CJw=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
+	 In-Reply-To:To:Cc; b=GCJjO4A/vEiiuz1k7rOShi310rfajc2D9GTt7zPHIv+I3rmai+hFdJEhJgk1YZqWnHygZWHV/kZKJICh+XcixE5Sc0VkIS4/SxC7ldSF9QacWr9fR+PWdORgPUNAYfCeGT5/8I70tLjOFjAByFEVcEWJJ407+g/179yiFlD6CBaevo5Bc0oZJVWQ4jaJrYrxX88X397sf8mVpsGOv+vbo5dZ7qW3Ydd6j5B4xQVQbBuvoqfSCWt61bFGifxb0VAb7Pr0cLpliRMdYTL9JiUme7xxsWjDvIawQ/XXvY6bbYuQjEryh9cI/VDgZq+A1mpBbzFyjTdhLTDWw7gM0L8E+g==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com; dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=dTUDzg0a; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c10d::3; helo=sn4pr0501cu005.outbound.protection.outlook.com; envelope-from=pstepanovic@axiado.com; receiver=lists.ozlabs.org) smtp.mailfrom=axiado.com
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jry19GDi;
+	dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=dTUDzg0a;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=softfail (domain owner discourages use of this host) smtp.mailfrom=roeck-us.net (client-ip=35.89.44.39; helo=omta40.uswest2.a.cloudfilter.net; envelope-from=linux@roeck-us.net; receiver=lists.ozlabs.org)
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=axiado.com (client-ip=2a01:111:f403:c10d::3; helo=sn4pr0501cu005.outbound.protection.outlook.com; envelope-from=pstepanovic@axiado.com; receiver=lists.ozlabs.org)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazlp170110003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c10d::3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgYM80l7kz2xns
-	for <openbmc@lists.ozlabs.org>; Fri, 04 Dec 2026 12:10:11 +1100 (AEDT)
-Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
-	by cmsmtp with ESMTPS
-	id ZHLGxAzjgyb4YZHmxxNAC3; Fri, 04 Dec 2026 01:08:39 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ZHmwxLE1tI1BWZHmwxgfDb; Fri, 04 Dec 2026 01:08:38 +0000
-X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b121296
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=qWU8erkOVkHgsGIoxtoA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
- a=zZCYzV9kfG8A:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=BSaj5AaTu0WLAORTqicTYdi3M8cvvHzCA6RvZLwjDF4=; b=jry19GDi1z2e
-	PYJ4UNQlTl46qZ1eIyHoK5TQS8nWL/9fvmkYmY+dHZiJKp2esCG/TSmF6qvwo/0VvON49gb8iWEtV
-	kd9PG+H2b8qiPddLN5VFTUVNGVdHUSBZ8muAmNnmca7Op2rCU4fwynBZfKmzotGa7pzc2jZdf4+iq
-	36mUjgOjvqwXiXfMRH9hcddwqPmp39tX2DLSVfnUWI9scF9hJAg+jugZXTJBpynYFt5JMizVTaP/w
-	4bfNGwvQrv5Jh/F1HY//OEzBYIurCc8X6662noUHY7/ivF+3E/SLxy86O44khtToh2yVMiDLJTBET
-	frMt3BjipYXXNiS6kOyqyQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55800)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZHms-00000003Euu-3rFs;
-	Fri, 04 Dec 2026 06:38:34 +0530
-Message-ID: <e6d3eee3-dca0-4927-80ab-065c9cbb614b@roeck-us.net>
-Date: Thu, 3 Dec 2026 17:08:31 -0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgYrj1GTZz2xjM
+	for <openbmc@lists.ozlabs.org>; Fri, 04 Dec 2026 12:32:20 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ys2YKfyCV/Xnn3XImEwJTBrEzBbb/xr0cWNdK5W/v85cO5Be5ZiBHFCapMu8AcgG4ds8thgWBJUGIoAqxeWFMODm1xEXHG5bhslf+bKww/S8oZZHwlGIL1dDT2KKodvikjORHHomaC4cxX//2TCXLpLGV15TBGYgsm1A+hitpJNprF5HeKkBU6rirKixtfjzoem7z+4qqo97FQBo//Fb9QzELq7L87YEwNSP+pn+81y+FL/YzSsrgCfzefkKVfTrdhoi03xmftiP/qH7YuyD1OsgIw6JUjZsNggeh6yXdpbsj4rNYGggIWDr3TIslBoNccsWTpmJKoNbo+l85a0dXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+uINOcsW5WCnGXX2CRHDumBtDL5wSJVeDLZG+RF5CJw=;
+ b=ZCHWswwCBLCWtKgtGf1BoNzjoxWrw3TqArzQYeOxX/bGQVgn0KQwPtzAamryouluo0cEV+cKeBb2m/3WvXFK2MOKFJ+u/G0EqAg5Rn1lAPH56e4lc7Zq9YmbuChEQGAxMqAczYmj5EqJaoHDuSK7XQa+k80vpXVZd7d7LG0dM9fmmSVM/vOFFIaavffrQc+vlOT3BCQtTXtGeHB/UeenVPooK8Ybyyrq845tgZGiyo/dMYCB1kNcsvsRjQ3qAGCQ0SWHbdD13BjCKpmH+/VUyJNSt/Lfr+Y55z8Kk1H7evU9b+01MXJFdXUt8AOC3qoTx3giQleG34U8ePvu7gbzAg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 64.62.143.114) smtp.rcpttodomain=axiado.com smtp.mailfrom=axiado.com;
+ dmarc=none action=none header.from=axiado.com; dkim=none (message not
+ signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+uINOcsW5WCnGXX2CRHDumBtDL5wSJVeDLZG+RF5CJw=;
+ b=dTUDzg0aXfPSFSFZhzBrREEFf8FzsgeAmbq2Zz0LYMg2XiLr/8CF3RkfJAWSlXnok/22H5Ld9dsgI7xbZFDu0x4bWyuzKT2rjE9dIoMcl1Tbzp1bfmSS9qSAoBfSA4qa9b4pRnMyUibhqKnPKnbfwPtH9EU0i3GPyxhlMGcl0SdzhvNmSeDZkbeizJhRrhBh/GzzH8T+I6KITt3CJSB9yrgQofvOgD9u2IeWSlHOH+teTleKW67515JYfRsS9ogW4R5ZYAmk2U2mjacfgZrYkXJztmCJ8qmOAB/bQUq27w59dgZfmT6yC38OqSITvf5jo+yocGOfMx8zQk1QWq757g==
+Received: from BL1PR13CA0178.namprd13.prod.outlook.com (2603:10b6:208:2bd::33)
+ by IA0PPFF9101BBB5.namprd18.prod.outlook.com (2603:10b6:20f:fc04::c51) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 01:32:02 +0000
+Received: from BN2PEPF0000A990.namprd04.prod.outlook.com
+ (2603:10b6:208:2bd:cafe::1a) by BL1PR13CA0178.outlook.office365.com
+ (2603:10b6:208:2bd::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6 via Frontend Transport; Fri, 4
+ Dec 2026 01:32:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 64.62.143.114) smtp.mailfrom=axiado.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=axiado.com;
+Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
+ designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com;
+ client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
+Received: from smtp.corp.axiado.com (64.62.143.114) by
+ BN2PEPF0000A990.mail.protection.outlook.com (10.167.248.137) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 4 Dec 2026 01:32:02 +0000
+Received: from axz-uw1-build-vm02.corp.axiado.com (unknown [10.14.1.22])
+	by smtp.corp.axiado.com (Postfix) with ESMTP id 52E804186B58;
+	Thu,  3 Dec 2026 17:32:01 -0800 (PST)
+From: Petar Stepanovic <pstepanovic@axiado.com>
+Date: Thu, 03 Dec 2026 17:31:54 -0800
+Subject: [PATCH v8 1/6] dt-bindings: usb: gadget: udc: add Axiado AX3000
+ and AX3005 UDC
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -70,134 +83,183 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] watchdog: Fix High issues reported by Sashiko
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, =?UTF-8?Q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- Aaron Plattner <aplattner@nvidia.com>,
- Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>,
- Al Stone <al.stone@linaro.org>, Alan Cox <alan@lxorguk.ukuu.org.uk>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Benjamin Fair
- <benjaminfair@google.com>, Cavium Inc <support@cavium.com>,
- David Daney <ddaney@caviumnetworks.com>, Fu Wei <fu.wei@linaro.org>,
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
- linux-watchdog@vger.kernel.org,
- Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>,
- Nancy Yuen <yuenn@google.com>, openbmc@lists.ozlabs.org,
- Patrick Venture <venture@google.com>, Primoz Fiser <primoz.fiser@norik.com>,
- Serge Semin <Sergey.Semin@baikalelectronics.ru>,
- Support Opensource <support.opensource@diasemi.com>,
- Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>,
- Tali Perry <tali.perry1@gmail.com>, Timur Tabi <timur@codeaurora.org>,
- Tomer Maimon <tmaimon77@gmail.com>, Wim Van Sebroeck
- <wim@linux-watchdog.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>
-References: <20261203173039.1142495-1-lee@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261203173039.1142495-1-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.ozlabs.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZHms-00000003Euu-3rFs
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:55800
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 44
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDh8DtLVVErgJkUWlUPwUEKyKKajx9GCwr7taAH5C53QUTgDfo0R9BcOIuEqCxDKzg1cf2Y4kZCroWMtbuJqq5brnDhlr8ehoMMOAvrCL6zuCwUe0xjh
- 0mq8W2f8gGAXD2qXEoIdiJxjYxecDznWbGm2hbAb5sPhmAfXTNXRTiADRJiPpmX7X1NVfk1dU33U8MpfKIVuOdf1NG59lFHi1CxjDVkK16DvcUlkBHYmMwXB
-X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+Message-Id: <20261203-axiado-ax3000-usb-device-controller-v8-1-d5ff04febd4d@axiado.com>
+References: <20261203-axiado-ax3000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com>
+In-Reply-To: <20261203-axiado-ax3000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com>
+To: Prasad Bolisetty <pbolisetty@axiado.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Tzu-Hao Wei <twei@axiado.com>, 
+ Karthikeyan Mitran <kmitran@axiado.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Neill Kapron <nkapron@google.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ openbmc@lists.ozlabs.org, Petar Stepanovic <pstepanovic@axiado.com>, 
+ Krutik Shah <krutikshah@axiado.com>, 
+ Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796347921; l=3700;
+ i=pstepanovic@axiado.com; s=20250916; h=from:subject:message-id;
+ bh=lnpyi6Q9RChYj2JDAeYW2gpvVeqZMNM8VW6oE8Bd6JI=;
+ b=RWJ2DKI/WlOae9LSqea395raQazC/mKZNbxITVjvXpI9/z0odzLAldQoNFUJeIkBT5oWr9PZj
+ ht0WaA1EAV2BXVV4ifeDO0xTxiF/kgFOr6yU1u5YfzANJFpei0NjjjA
+X-Developer-Key: i=pstepanovic@axiado.com; a=ed25519;
+ pk=70f1UJOGT9U11ZK6o+ENXtv0I5wBE3e+Y9YWODzRsdI=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN2PEPF0000A990:EE_|IA0PPFF9101BBB5:EE_
+X-MS-Office365-Filtering-Correlation-Id: a648842d-2788-41d6-597a-08df51a665c2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|376014|7416014|23010399003|5023799004|6133799003|261009223027099003|3023799007|13003099007|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	HP0wipkSLPE7+feSdVxXUqtlgQbSPgAHrwE+VHbLYcNQSORgJckrBxh7/jffXWksM2LgasE/51uHaGcdlP8Alxm9IJzJ4K8xa0PpzbLvjL0XEyLtCLHOl9ydqeA2vre2hFN78wO0rPmvsVM46Yv1dq1Vpw/cJp3OFx3D0C62fWZ7WvCDYa1s1NsKr1i2yBUf1ECh8gtx7FMNDfiOYFNDZcpRnLDrX+G3YgXvHdabLVjhJBTyDb+TdyaAvsxmqouIi2CR7wtN/DWz0llUmTg8elpJ0rQ4ICnIfUkMx7k0sDumQhxwioHUcCLNEDNwHJ46rpIBdyiJYaCY3N02og8gEcC72yUrugWU41qYKLjox6nvEyuA4utaDYYdLx7EJ59OYFsrnSyhzT5l0oMrOKqX6+FIFHBEMbLt0k8Ml1EGB/ODGvXRP96uDAIC9kCIBHUDJV5NjyNppLH1dV27mP6HOQqnyRxQolji1ZLGm+/pYnvNhZwn9Ntj5dR+L2Rbh2evtRoiqzMKKl8zpqEtFehM0ZJWp3xMtU8hDZEKgxJeWDBnPy+tpc8M+O8bxMDUaS7vpfMV4H5GO/caOKEyqqdYbQRbUZOBaID9V96kF7YwHA25Ysesjc2XLmNdT6+LXmlVUSFn4oR8DOmkZC7dcFIbLw==
+X-Forefront-Antispam-Report:
+	CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(376014)(7416014)(23010399003)(5023799004)(6133799003)(261009223027099003)(3023799007)(13003099007)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	110xomIkmdGPPmVcpA68N9s9xOqXTkYSvXEf12VFBlm6W3l8609JcAKMh0Bq6bDpIRRLB5xIevwS9tmzgSye0uWQ+5Qf/qb6e63OZF13jG0kRqAubriTg7yLtFymtdPLvCpF+vDmJHfTEivEnUgHY/oVr9rV3oWZoZdzAplqsfQArDsWumoqS1W/ykEISxsUA2AIQxyvp9hory6c08X4UL+8PCzs6PI9zglp1jRMSuFVb6QIuoqmHdSPq7UiLpaDDYlSRZHoJ6mSwqMkpw24QIZuCTnCFTfOttxCBBezKNjrAq/oCrqpJFD5JJSGauklaCn+UARlz9j75V6sRV6v5pa0Lws6gSwG9H932jSF6Lba0WhhINLOOH/e7lMH+arhVmwx9LA5J2TofQZoVOnSqthka0NTzi5ygiJNuZplQ7SunJFqaCzYascGkxYBIdv4
+X-OriginatorOrg: axiado.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 01:32:02.0634
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a648842d-2788-41d6-597a-08df51a665c2
+X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7;Ip=[64.62.143.114];Helo=[smtp.corp.axiado.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN2PEPF0000A990.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPFF9101BBB5
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Lee,
+Add a Devicetree binding for the USB device controller integrated into
+the Axiado AX3000 and AX3005 SoCs.
 
-On 12/3/26 09:30, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-...
-> Lee Jones (6):
->    watchdog: da9063: Stop ping worker on system suspend
->    watchdog: dw_wdt: Guard shared IRQ handler during system suspend and
->      resume
->    watchdog: npcm: Enable clock before checking running state in probe
+The controller is based on a Corigine USB 3.1 IP core that is
+dual-role capable (device and host), used here in device role. It
+provides SuperSpeed (5 Gb/s) or High-Speed (480 Mb/s) operation, and
+supports control, bulk, interrupt, and isochronous transfer types
+across multiple configurable endpoints.
 
-Applied
+Co-developed-by: Krutik Shah <krutikshah@axiado.com>
+Signed-off-by: Krutik Shah <krutikshah@axiado.com>
+Co-developed-by: Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
+Signed-off-by: Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
+Co-developed-by: Tzu-Hao Wei <twei@axiado.com>
+Signed-off-by: Tzu-Hao Wei <twei@axiado.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Petar Stepanovic <pstepanovic@axiado.com>
+---
+ .../devicetree/bindings/usb/axiado,ax3000-udc.yaml | 69 ++++++++++++++++++++++
+ MAINTAINERS                                        |  8 +++
+ 2 files changed, 77 insertions(+)
 
->    watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ fallback
+diff --git a/Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml b/Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml
+new file mode 100644
+index 000000000000..e119013ade75
+--- /dev/null
++++ b/Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml
+@@ -0,0 +1,69 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/usb/axiado,ax3000-udc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Axiado AX3000/AX3005 USB Device Controller
++
++maintainers:
++  - Petar Stepanovic <pstepanovic@axiado.com>
++  - Tzu-Hao Wei <twei@axiado.com>
++  - Prasad Bolisetty <pbolisetty@axiado.com>
++
++description:
++  Axiado USB dual-role controller based on the Corigine USB 3.1 IP core.
++  Supports USB 3.1 SuperSpeed and USB 2.0 High-Speed device operation
++  with control, bulk, interrupt, and isochronous transfers.
++
++allOf:
++  - $ref: usb.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - const: axiado,ax3000-udc
++      - items:
++          - const: axiado,ax3005-udc
++          - const: axiado,ax3000-udc
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  phys:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - interrupts
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        usb@81200000 {
++            compatible = "axiado,ax3000-udc";
++            reg = <0x0 0x81200000 0x0 0x100000>;
++            interrupt-parent = <&gic500>;
++            interrupts = <GIC_SPI 21 IRQ_TYPE_LEVEL_HIGH>;
++            resets = <&reset 0>;
++            phys = <&usb_phy>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 222b7fc2c3aa..1bf0408e00f3 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4662,6 +4662,14 @@ F:	Documentation/devicetree/bindings/hwmon/axiado,ax3000-tsadc.yaml
+ F:	Documentation/hwmon/axiado-tsadc.rst
+ F:	drivers/hwmon/axiado-tsadc.c
+ 
++AXIADO USB UDC DRIVER
++M:	Petar Stepanovic <pstepanovic@axiado.com>
++M:	Tzu-Hao Wei <twei@axiado.com>
++M:	Prasad Bolisetty <pbolisetty@axiado.com>
++L:	linux-usb@vger.kernel.org
++S:	Supported
++F:	Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml
++
+ AYANEO PLATFORM EC DRIVER
+ M:	Antheas Kapenekakis <lkml@antheas.dev>
+ L:	platform-driver-x86@vger.kernel.org
 
-Applied
-
->    watchdog: octeon-wdt: Serialise countdown and IRQ state with raw
->      spinlock
->    watchdog: rzv2h: Avoid 32-bit overflow in max_hw_heartbeat_ms
- >      calculation
-
-Applied
-
-The others (#1, #2, and #5) have Sashiko review feedback which we'll either
-have to address or declare to be inconsequential.
-
-Thanks,
-Guenter
+-- 
+2.34.1
 
 
