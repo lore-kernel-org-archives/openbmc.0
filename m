@@ -2,79 +2,63 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A99E2606A33D
-	for <openbmc@archiver.kernel.org>; Fri,  4 Dec 2026 01:04:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15731606A322
+	for <openbmc@archiver.kernel.org>; Fri,  4 Dec 2026 01:10:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=tR8ymNLc
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jry19GDi
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgYDL5Jftz2yD3;
-	Fri, 04 Dec 2026 12:04:18 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=44.202.169.39
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796346258;
-	cv=none; b=Gv9m6LkJlcL11cmxD55eqs71IpQfR9Eeev5xaJVQWn4yLFIfsNSHDOKIRtbVWvrVtZwWE4K1Bxlx+j0pkPUqa8FokZSs5gR0/9S1EgZ7NbLPnVJNqTyrWL2CrZYnHnqote7DPdDyMuWPS/Ul8/MimlUKXdA+ANJL2VAdy7eyFOtkoNilQ8RM9hCwueehkXQkXRSzTYQnbHZ2VED75di2ovRJDLdQz7EUKwVV7ChVRc+3E9wK+rxmHic7d+igvSyUxsTg25oS0Ofvu8Ntp8DkzTsCiEbj8EK8ERbk495Chys4Ks/dtZTWhDhMuWhSFfqd2IrlatZSDJwX08MnlAAR8A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgYM93D9Hz2yKn;
+	Fri, 04 Dec 2026 12:10:13 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=35.89.44.39
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796346613;
+	cv=none; b=LDPBESTkdN/3Av4FvscC7pYayYs0l9sdKPjAn+KOWkQK5Qlz4wgRQTGGAdvHBCexltMGHTt4eYZ9UzR646Ng285zzImp5GopVQK0VZHHYMC3bqu+3y6q/WQ+QvLxJHDCPB8/QVcE/6xzsIqHUjs+wFJA27YE+ee19RSfno3Sr49WHHocAYngiD6vlUg9eFjBsI1LSmSAoc+HzExgkBSAP/PTK26A1W3BOwIMA8RlYQBGb3GU6EvfvXZWI+gyzEUzbz8/NpcU2DcVeRTfa6QF1xAirK0uCI/lbrt1hJHkcwcb2TdcjJU8iDFFYc8ssxR0lNBfwovd+e7xSgSuZwg5cQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796346258; c=relaxed/relaxed;
-	bh=7slszynAARywQ2T1mlWxHo3SCVYiUdippxGXB9hSwsk=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=dyBABjC1tsh1qvmj2we/WQuXLsWzt2WSl9X0neumWEPejsJ8bru+eifBPFpo/LTWuM59xSTLxFpyrIDYiaEFyCx80cVRboTHkSjTN7Tw/skq4j0jOZ9SkgXZUQuKli+vPXjlaryB4VkZ6jB3G3OBS6WE+b4kEkVVBYsfRJYuzPTTuO+O/qaPc+1j0n0xMX3W6VX1JeAH6DTEIwHVAkbPG6SuWfdg8DYgdpC51mA8IKlHmXnCYQWDnVZneMpNFi4iYxg0vcRs0FfLhWkMbMvtFuZgsF/M74MQQODIUsCCV7aSZ31iJf3hRu4y/HpA6WsN/fnr/qnfhEnhUtQuUqCcYQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=roeck-us.net; dkim=pass (2048-bit key; unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=tR8ymNLc; dkim-atps=neutral; spf=softfail (client-ip=44.202.169.39; helo=omta040.useast.a.cloudfilter.net; envelope-from=linux@roeck-us.net; receiver=lists.ozlabs.org) smtp.mailfrom=roeck-us.net
+	t=1796346613; c=relaxed/relaxed;
+	bh=BSaj5AaTu0WLAORTqicTYdi3M8cvvHzCA6RvZLwjDF4=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=jYi9mlwClV/YZuOeCfug2rhr4mSeVj/HCLYMkg0gR369EFn5/sJrve4r1eV1wvp0pmHljeUEQ28M3mVwB4mVzDwZtDgeDGhZ+uI9mMfY8kVfatE6xTdUr718ANiGB5YBAIM8uRwBEYF7SM4tSo5j6e/0OiRIM2cWCfXtrXJsiQue+56VYTKZW3yPRgqB1ACoSXagUTMdPBKXzg6ZnoiMO8oobDCLR/4ceSt9My9DWKRwpJZHNJW9nLLMSFlg7WL34jeBgCMAs4vtEXETcWPE0eQEXHjA0Jx3F9Tfo2ukDEsHC60eytgXxZ4oO5wfof1g2K2V7oMMJm4iwcP0XR36Mg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=roeck-us.net; dkim=pass (2048-bit key; unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jry19GDi; dkim-atps=neutral; spf=softfail (client-ip=35.89.44.39; helo=omta40.uswest2.a.cloudfilter.net; envelope-from=linux@roeck-us.net; receiver=lists.ozlabs.org) smtp.mailfrom=roeck-us.net
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=tR8ymNLc;
+	dkim=pass (2048-bit key; unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jry19GDi;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=softfail (domain owner discourages use of this host) smtp.mailfrom=roeck-us.net (client-ip=44.202.169.39; helo=omta040.useast.a.cloudfilter.net; envelope-from=linux@roeck-us.net; receiver=lists.ozlabs.org)
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+Authentication-Results: lists.ozlabs.org; spf=softfail (domain owner discourages use of this host) smtp.mailfrom=roeck-us.net (client-ip=35.89.44.39; helo=omta40.uswest2.a.cloudfilter.net; envelope-from=linux@roeck-us.net; receiver=lists.ozlabs.org)
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgYDJ20cmz2xjM
-	for <openbmc@lists.ozlabs.org>; Fri, 04 Dec 2026 12:04:15 +1100 (AEDT)
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgYM80l7kz2xns
+	for <openbmc@lists.ozlabs.org>; Fri, 04 Dec 2026 12:10:11 +1100 (AEDT)
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
 	by cmsmtp with ESMTPS
-	id ZCFExD65dOOJnZHhCxc1K4; Fri, 04 Dec 2026 01:02:42 +0000
+	id ZHLGxAzjgyb4YZHmxxNAC3; Fri, 04 Dec 2026 01:08:39 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id ZHhAxTzHcXduOZHhBxyAzL; Fri, 04 Dec 2026 01:02:41 +0000
-X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b121131
+	id ZHmwxLE1tI1BWZHmwxgfDb; Fri, 04 Dec 2026 01:08:38 +0000
+X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b121296
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
- a=VwQbUJbxAAAA:8 a=mYXO3P6C8shg424outsA:9 a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
- a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=qWU8erkOVkHgsGIoxtoA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=zZCYzV9kfG8A:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=7slszynAARywQ2T1mlWxHo3SCVYiUdippxGXB9hSwsk=; b=tR8ymNLc1g8W3IPCZDD47bfPoz
-	GpGlkllq6jVdQQ1yx4z28GM7U+uw66GhBOJzF8Zj4AwfjfyA5RHc50B1ZR+yi+XXSsdcWvVMaowSl
-	4Epmtf+TFIWjTsrzsxSkZhilPp4RoE1XQ1PnWzSLZiBMkFokaPTcBnweZfYCcbiejkmxEMfnUmKXg
-	OxhciNchQ1zjSiZKj8IgEvmf3sBmKvJg4Wgi2A6Frozy24MgtQaTSIeH/5Fm7qCpOcYNfBKVFgmIm
-	OAjKJIeicvLte8XtgVOLQ+3BWqjTc9W92h6J0ApcrGe5F6WqUUJgafuqd6wu3hiFwS9Ugpbm1Gnue
-	Ev7O4ukQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47484 helo=server.roeck-us.net)
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=BSaj5AaTu0WLAORTqicTYdi3M8cvvHzCA6RvZLwjDF4=; b=jry19GDi1z2e
+	PYJ4UNQlTl46qZ1eIyHoK5TQS8nWL/9fvmkYmY+dHZiJKp2esCG/TSmF6qvwo/0VvON49gb8iWEtV
+	kd9PG+H2b8qiPddLN5VFTUVNGVdHUSBZ8muAmNnmca7Op2rCU4fwynBZfKmzotGa7pzc2jZdf4+iq
+	36mUjgOjvqwXiXfMRH9hcddwqPmp39tX2DLSVfnUWI9scF9hJAg+jugZXTJBpynYFt5JMizVTaP/w
+	4bfNGwvQrv5Jh/F1HY//OEzBYIurCc8X6662noUHY7/ivF+3E/SLxy86O44khtToh2yVMiDLJTBET
+	frMt3BjipYXXNiS6kOyqyQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55800)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xZHhA-000000036xQ-0d5U;
-	Fri, 04 Dec 2026 06:32:40 +0530
-Date: Thu, 3 Dec 2026 17:02:39 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Lee Jones <lee@kernel.org>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>,
-	openbmc@lists.ozlabs.org, linux-watchdog@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 3/6] watchdog: npcm: Enable clock before checking running
- state in probe
-Message-ID: <7111e190-b308-4480-9aa3-e8fff91e9fef@roeck-us.net>
-References: <20261203173039.1142495-1-lee@kernel.org>
- <20261203173039.1142495-4-lee@kernel.org>
+	id 1xZHms-00000003Euu-3rFs;
+	Fri, 04 Dec 2026 06:38:34 +0530
+Message-ID: <e6d3eee3-dca0-4927-80ab-065c9cbb614b@roeck-us.net>
+Date: Thu, 3 Dec 2026 17:08:31 -0800
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -86,9 +70,78 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203173039.1142495-4-lee@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] watchdog: Fix High issues reported by Sashiko
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, =?UTF-8?Q?Jonathan_Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Aaron Plattner <aplattner@nvidia.com>,
+ Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>,
+ Al Stone <al.stone@linaro.org>, Alan Cox <alan@lxorguk.ukuu.org.uk>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Avi Fishman <avifishman70@gmail.com>, Benjamin Fair
+ <benjaminfair@google.com>, Cavium Inc <support@cavium.com>,
+ David Daney <ddaney@caviumnetworks.com>, Fu Wei <fu.wei@linaro.org>,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+ linux-watchdog@vger.kernel.org,
+ Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>,
+ Nancy Yuen <yuenn@google.com>, openbmc@lists.ozlabs.org,
+ Patrick Venture <venture@google.com>, Primoz Fiser <primoz.fiser@norik.com>,
+ Serge Semin <Sergey.Semin@baikalelectronics.ru>,
+ Support Opensource <support.opensource@diasemi.com>,
+ Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>,
+ Tali Perry <tali.perry1@gmail.com>, Timur Tabi <timur@codeaurora.org>,
+ Tomer Maimon <tmaimon77@gmail.com>, Wim Van Sebroeck
+ <wim@linux-watchdog.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>
+References: <20261203173039.1142495-1-lee@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261203173039.1142495-1-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - lists.ozlabs.org
@@ -97,44 +150,54 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xZHhA-000000036xQ-0d5U
+X-Exim-ID: 1xZHms-00000003Euu-3rFs
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:47484
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:55800
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
+X-Email-Count: 44
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfGm6CBEFk8o+kr/2Bo3kFw8VQo8rLPwQqLu2xrsIkOi0SuA6XSgjIOJsEUW8r4goJXPV2/YnbOeQi3RNldtvnLPnQLI++ULRcbzQeJJu/jpELOeygAQi
- CpI1Eec0OsVCzxbHnaMUW6UFjjNJiKtCfnyq6moOrAZ/76O5yHpMZ3cq1S1Wk/UFW6lNROB4w2EQKzojRI1PupYaMDl5/BktDEPim2VOZstpQ9gJtXVw1wjT
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-CMAE-Envelope: MS4xfDh8DtLVVErgJkUWlUPwUEKyKKajx9GCwr7taAH5C53QUTgDfo0R9BcOIuEqCxDKzg1cf2Y4kZCroWMtbuJqq5brnDhlr8ehoMMOAvrCL6zuCwUe0xjh
+ 0mq8W2f8gGAXD2qXEoIdiJxjYxecDznWbGm2hbAb5sPhmAfXTNXRTiADRJiPpmX7X1NVfk1dU33U8MpfKIVuOdf1NG59lFHi1CxjDVkK16DvcUlkBHYmMwXB
+X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 05:30:06PM +0000, Lee Jones wrote:
-> npcm_wdt_probe() obtains the watchdog clock via
-> devm_clk_get_optional_prepared() and immediately calls
-> npcm_is_running(), reading the watchdog register before clk_enable() has
-> been invoked.  On platforms with a gated peripheral clock, this causes
-> an unclocked MMIO access during probe.
-> 
-> Enable the clock before calling npcm_is_running(), start the watchdog
-> via __npcm_wdt_start() if it is already running (disabling the clock
-> otherwise), and disable the clock on subsequent probe error paths if it
-> was left enabled.
-> 
-> Fixes: af084fdccfaf ("watchdog: npcm: Enable clock if provided")
-> Closes: https://sashiko.dev/#/bug/linux-119dbba3-5231-4944-9d7e-e954378626c9
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Hi Lee,
 
-Applied.
+On 12/3/26 09:30, Lee Jones wrote:
+> These issues were reported by Sashiko.
+> 
+...
+> Lee Jones (6):
+>    watchdog: da9063: Stop ping worker on system suspend
+>    watchdog: dw_wdt: Guard shared IRQ handler during system suspend and
+>      resume
+>    watchdog: npcm: Enable clock before checking running state in probe
+
+Applied
+
+>    watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ fallback
+
+Applied
+
+>    watchdog: octeon-wdt: Serialise countdown and IRQ state with raw
+>      spinlock
+>    watchdog: rzv2h: Avoid 32-bit overflow in max_hw_heartbeat_ms
+ >      calculation
+
+Applied
+
+The others (#1, #2, and #5) have Sashiko review feedback which we'll either
+have to address or declare to be inconsequential.
 
 Thanks,
 Guenter
+
 
