@@ -2,60 +2,98 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C706606A32D
-	for <openbmc@archiver.kernel.org>; Tue,  8 Dec 2026 07:58:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACECD606A31D
+	for <openbmc@archiver.kernel.org>; Tue,  8 Dec 2026 12:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Iy9ahHLN
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkBCw5Sz1z2yR1;
-	Tue, 08 Dec 2026 18:58:04 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.29.241.158
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796716684;
-	cv=none; b=D6LpW53nlAriYxTfiUiGGe9WdbUQBCTRoWX0chNuWlu1XVH3pxPMDcCVmGFbegNfGgPiKSu1qq8HLuTBA0wXgan4ex9dlWPqsjdA7dD7MVIzhWYNxcINHwuEYAcjLP/mcFTdY9f/AZlPMehm7OPtDICN2BqLx81mVA6/9eDFLrXsZwPp0gYEK66JLivoDRVSc3Wzmx1C/0KwechMWgUMRQ+Fj5BXOrApS2vH0CvyTYPvY3daesf9tEE4OfkK4jgphT4pZcBC88DvgufBLTmIMk6+nTwo6pqSHR7iozF9t98wW9Qh48PP1/aPbSfkz+Otdmje+2LbWLoyX2Q9L2A7pA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkJPk3JKkz2yYs;
+	Tue, 08 Dec 2026 23:36:58 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.11.138.130
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796733418;
+	cv=none; b=mCz5D0eYbpnbjdwSH0AxASgfr15+kwRS17dJuNsMRkyJjiCNzuJ2YRxuW3wO8avQDFylNpqYw5XAFk5l2udNvpWQSNJwzyEHyvgkFrKoLnl57LsXn9PE1UxsoKgUKVn+DpJV3Io7DF4XN+mF9FNHgG52bVNZMEkml3h89I8KpFaLRL6OqooTS9hJffIkvJT1/FNAcpcKGVcPS0wNPooInVKwweZvdh/fDg0up2StCyaMJzudQfU9rdMC2x7Mt/HDjuTZjEd1A+zVhKr2Ge+TzmlKmIgNuDnG0FrMmuIhafU8SxqGDyktadwuHl7TYCvKl8fKCSIU2jDRPcn407KACQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796716684; c=relaxed/relaxed;
-	bh=qGftWPkq12HH136El3FQ6UHk46l/eq/JWsFLxCvyw5U=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type; b=nFmAyh7LPWVu97jFdVr1T80vAL8J8arUFBxPGdUnxNqr5bgFlNdq7mnI4kN2RGcFWfD0EwHSCvX+elVXTOrj/1Gv7fHu51K+b3sEq+O0pQFJ27Pscl3b/nUNurfKSyEV3tb6P3rPfkg9mXNCqwwk+SZnpR+A+rMWJ1JWpwTv0Cd3h72PzoTe9B9qAJY5KLdVbgz8f570BEDSXpyxsQcb9NKgi66asYRhj7+07z9K/HQrZyDBU/ziyv9VZY1YcDbkKlss35zu7d8RlqHMlGJoRFUILhrDTSixP3jDDoAVSzOhC0dUBBpJU7sOYVtda/XjiHmM6xP6lKxqVuwVnCFcBQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Iy9ahHLN; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+	t=1796733418; c=relaxed/relaxed;
+	bh=TRSjlG5wKIeoQQqkCigwaFEPApszjByfCFNBshv0H/0=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=eS2UJe8T6Z1lVBiJN0+UDZkkkrKcuLA/zUey4vWnNnQvacQqQDKVHqaQ1ke3ikfUyiTLQlLlkjwa/wJxyaErJ7/3X7UJdrEBN7OLNSvAYV6R0ra/NIpqwwewD52cg5RpuA+i+Uqb9jzbVuiHOYuRRD/zI6X3mr5KVMlwwmQqPByzbB/A4SW4czSULho/Z1BTQu/Qynh/KY7wtnV7p62UjQiSxHOumgTPx2YTBpP64Eo1BiZ/a5+2f3L4jnW9gc0qCdwgM/N9tD0PQ/R8rcO3iaJBTfkxbZzGL5iOP8S4uvP68V0Is+S+n6Au/gxmRnOK3qVCxtD9bUp5PKkPQjffLw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de; dkim=pass (2048-bit key; secure) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2; dkim-atps=neutral; spf=pass (client-ip=185.11.138.130; helo=gloria.sntech.de; envelope-from=heiko@sntech.de; receiver=lists.ozlabs.org) smtp.mailfrom=sntech.de
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Iy9ahHLN;
+	dkim=pass (2048-bit key; secure) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=codeconstruct.com.au (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org)
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=sntech.de (client-ip=185.11.138.130; helo=gloria.sntech.de; envelope-from=heiko@sntech.de; receiver=lists.ozlabs.org)
+X-Greylist: delayed 2407 seconds by postgrey-1.37 at boromir; Tue, 08 Dec 2026 23:36:55 AEDT
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkBCv6wymz2xqv;
-	Tue, 08 Dec 2026 18:58:03 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796716681;
-	bh=qGftWPkq12HH136El3FQ6UHk46l/eq/JWsFLxCvyw5U=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Iy9ahHLNZ7G1wi01vh2A/Mp+6A3LXONfTL7H2KBXNLMETGobRHGAvc5c5/TU8J/3T
-	 Qm/+6YEw9wqX9O5wgiM339qYdyJ8dzzXc5F0G7ZsGcx5G9HKbqHrUwJ94mApgWwyqx
-	 wrMkSaAXIf2PEaflt2oUm9muE6AZ8hhV+32VEcJFwHXB5pGtBbrRoVWToPqrZPaCUl
-	 faaeE8tjgnqcH3Ky2iuJyYc/zrRVRZq2qZh9scnzQhfypI6UGLrIxGVvoyKpPPfGi/
-	 ARzn7pKk3cVm+/uVitglWqeqXW4FiKgsE2Gh7A6HXfpnDJAYBw9V5txIweZBHyY4Tt
-	 6o90tUB70I7cQ==
-Received: from [127.0.1.1] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 4666D6062C;
-	Tue,  8 Dec 2026 15:58:00 +0800 (AWST)
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Joel Stanley <joel@jms.id.au>, Jacky Huang <jackyhuang@nvidia.com>
-Cc: devicetree@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- openbmc@lists.ozlabs.org, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>
-In-Reply-To: <cover.1793179064.git.jackyhuang@nvidia.com>
-References: <cover.1793179064.git.jackyhuang@nvidia.com>
-Subject: Re: [PATCH v2 0/8] ARM: dts: aspeed: Move flash nodes out of
- aspeed-g6.dtsi
-Message-Id: <179671668022.4095464.2128926326109610838.b4-ty@b4>
-Date: Tue, 08 Dec 2026 18:28:00 +1030
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkJPg5ggVz2xfK;
+	Tue, 08 Dec 2026 23:36:52 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=TRSjlG5wKIeoQQqkCigwaFEPApszjByfCFNBshv0H/0=; b=z4v7Rbc2MgJwbnSo2P1uIF2lal
+	pMyAlGAKdnmE6+eX9kFBYkvoOmrqUIfi1scIIAUBHmnmWHaxNIJmMJLXM3hFfxvsFxs1VEbswFf0k
+	cXE/BQZI0laem9aXPAck/6dKg1FGBWox7Lbu6RJ34a+FvV4Eu5v0ahB1M1phcbdCpyFOgAdntgn/u
+	iqueGvQFSFhXn5Zcb1bdY7oFeWwhLDVWkXBAjlxia6KfFPxEkOau9IS4HqwrdiBHH8ffwMEGc0bPT
+	pmkvG3br1diUv8r4+U1iIyDh+ZR20d6kCRW48TAHFuzCnTIw7VLJJOCwIF+jwC/o2S5Cw9AYAtLAx
+	N3/SXgCw==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Ajay Neeli <ajay.neeli@amd.com>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZyAoVGhlIENhcGFibGUgSHViKQ==?=
+ <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>,
+ Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>,
+ Andi Shyti <andi.shyti@kernel.org>,
+ Abdurrahman Hussain <abdurrahman@nexthop.ai>, linux-i2c@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, imx@lists.linux.dev,
+ openbmc@lists.ozlabs.org, linux-omap@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+ Michal Simek <michal.simek@amd.com>,
+ Thomas Richard <thomas.richard@bootlin.com>,
+ Jochen Friedrich <jochen@scram.de>, Bartosz Golaszewski <brgl@kernel.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>,
+ Paul Cercueil <paul@crapouillou.net>, Stefan Roese <sr@denx.de>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
+ Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
+ Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
+ Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>,
+ Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+ Alain Volmat <alain.volmat@foss.st.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Ard Biesheuvel <ardb@kernel.org>
+Subject:
+ Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in the
+ drivers
+Date: Tue, 08 Dec 2026 12:56:25 +0100
+Message-ID: <QRLNOIAkTvWMsW6lBlVBew@sntech.de>
+In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -67,29 +105,29 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 29 Oct 2026 02:36:07 +0900, Jacky Huang wrote:
-> Move SPI NOR flash descriptions out of aspeed-g6.dtsi. The disabled
-> flash@* stubs there describe board population, not SoC IP.
-> 
-> Patches #1..#7 make each board or vendor common DTSI declare the
-> flashes it uses, and keep status = "okay" so intermediate commits stay
-> bisect-safe while the stubs still exist. Patch #8 removes the stubs.
-> 
-> [...]
+Am Montag, 7. Dezember 2026, 18:46:35 Mitteleurop=C3=A4ische Normalzeit sch=
+rieb Andy Shevchenko:
+> The drivers may use predefined constants where it is appropriate.
+> Some of them are already using these under slightly different names.
+> We will convert them later to use newly introduced defines.
+>=20
+> While at it, replace the kernel.h with units.h.
+>=20
+> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> ---
+>  drivers/i2c/busses/i2c-rk3x.c              | 18 ++++++++---------
 
-Thanks, I've applied this to the BMC tree.
+Reviewed-by: Heiko Stuebner <heiko@sntech.de> #busses/i2c-rk3x.c=20
 
--- 
-Andrew Jeffery <andrew@codeconstruct.com.au>
+
 
 
