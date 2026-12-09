@@ -2,53 +2,54 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60ACE606A31D
-	for <openbmc@archiver.kernel.org>; Wed,  9 Dec 2026 13:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72408606A31D
+	for <openbmc@archiver.kernel.org>; Wed,  9 Dec 2026 13:56:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i6Hri0Bz
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OR1usAD3
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jky6F1bkLz30P3;
-	Thu, 10 Dec 2026 00:55:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796824548;
-	cv=none; b=ajQQ6KuSCN9b+EX2r2JNTKk+49JkeWWohMwFSpbb3pP1XcJpIfTDvZl+L0XASRo7r5OTtxgYUoYX6ceOHc4TqpvQ0m74GktdSnFbJk0mdHq0RDhxHIkgZTDDrY8gR4oiyObgpw3fHXSYJEL+FqxQNbDWlcDCZoK2/nnJgj3NpAJ6jVk1jtAFixLjVJa4guF7Py/mBXDsPWcUluD7fEs5rxq/RL2TDqp9+3qHp1OIQfrSSUixj/Hyrhvr2zHuwArnX2X8N8joXU50fEzEgEdc70qg4EjMkadVU9u3Aso5lA5lwE9HRNYI5zu3cXWtGD6k2Y1u9Bg3GUNMa3GE+9zuqA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jky6K2dyGz30T2;
+	Thu, 10 Dec 2026 00:55:53 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796824553;
+	cv=none; b=irtfPlMQTpRKXDqoX9HvsHnUV708uJagS0ur3sh+rrDyYV6ol7idJ/2+AwLPv5lp+vNm4BbHJrWHFomzIRAcUwPl5FORzD/zTqv8Pw07gW/ySXNtda3MMV+aQsJB4dWTegKPLmckgoSd4yvmfjgLBCrZWoNIKnBjuibNSdRZBKbfbCtg00xMRf+4mEFAeypbMyF1iln3vmZhTp2QA/82Iv9DNmqQitBJkvjBqYN73O0Nkdd0FNc3QkWhuAorQ0cVabXak3jp3Yr4WW+MuKX1iiIPyFBO96OM+JqNQnKwGWXEcJ9oaRvyl0K3RrRAM5DVSZMsVuNeQnKw6v1SxOEfzQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796824548; c=relaxed/relaxed;
-	bh=+cac5/HVCRV1A0eAWY6CypXnszFXOcTyN2+SX/Q6KNM=;
+	t=1796824553; c=relaxed/relaxed;
+	bh=GWHhFbmOq+qr9AL7BatzEEMndsx1EqZ2O+2E4mT+hAM=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=kUjh9xnkL7YvxtE6tIGqrjVCzu5fGEbYlmEkAsKn7w9QZ1Uau+b+iZPC2/yLTVJPkLOtSQp0oi67b08UHcqIyB69eXmVtONme2K+Gpy+zSP1ZjKjZ2oPqDhGEzuhVOABRM2JjmlBwv4Cg7nUW8IfUJMrIDB1M1KSH5706NFTOduf/aKCNfk3JUhz3qFXXAAD/P2nUnP722gFBXIoeUMWVE7+Be/GpBsb4xXLqZWd/EgPFjhBoyC/o+QBgxiLDBsbYkv7nU4H8G2mtIy15B3cdYRVdyRfVDrZDqVb4L0vnshaq90ySYYrtxHMSluxGDfoWQ2Ptd6cU8VCQxGMpM196Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com; dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i6Hri0Bz; dkim-atps=neutral; spf=pass (client-ip=185.246.84.56; helo=smtpout-02.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org) smtp.mailfrom=bootlin.com
+	 In-Reply-To:To:Cc; b=P+MAne0WT3DwwtcL+D5wi0waYPySVIY6Brq4jTGeFW68bZhKBhUzwE4vnRr9drSoR4eCdku6r3aaF4EAkRdEyDBENOVVGQ38Wuhym74NDvCp2UKziyWKQ8yxU27hxJTxq3wmIo23sQGsOXfCr6LQsGI9u1CEVd0pGUzyNTHgvDdzGd2CguYdx5LBjIBCyLWRihEGdHIzqJDO/OzjvyfnAosCFbkQRiOs8cnuuvRtVwLhHg/j9eQDUKq1MuOAqYyX0Tj+55F4RPdyMPlc99KvXWQsYHjiPJnIpB2dO8ec+0jF5WuOFshFU8F8WVocAsyKbslEZmP1hyuEHotOuB+5gA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com; dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OR1usAD3; dkim-atps=neutral; spf=pass (client-ip=185.246.85.4; helo=smtpout-03.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org) smtp.mailfrom=bootlin.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i6Hri0Bz;
+	dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OR1usAD3;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bootlin.com (client-ip=185.246.84.56; helo=smtpout-02.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bootlin.com (client-ip=185.246.85.4; helo=smtpout-03.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jky6D2kyMz2xwd
-	for <openbmc@lists.ozlabs.org>; Thu, 10 Dec 2026 00:55:48 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jky6J2qzXz2xwd
+	for <openbmc@lists.ozlabs.org>; Thu, 10 Dec 2026 00:55:52 +1100 (AEDT)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id F2CB31A19E0;
-	Wed,  9 Dec 2026 13:55:45 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id DF0EA4E4192C;
+	Wed,  9 Dec 2026 13:55:49 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BFCDC601DE;
-	Wed,  9 Dec 2026 13:55:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E0A4011ED1832;
-	Wed, 09 Dec 2026 14:55:36 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AE573601DE;
+	Wed,  9 Dec 2026 13:55:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5567111ED185D;
+	Wed, 09 Dec 2026 14:55:44 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796824539; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796824548; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=+cac5/HVCRV1A0eAWY6CypXnszFXOcTyN2+SX/Q6KNM=;
-	b=i6Hri0Bz4i7teZlp7HvNqOFqJMGsmsgXWY1Y9evla4+TpToKWFy5qLx/P5IPzRmg1pkV+G
-	cVjTtd4akNm1w2MWDGxrKw4uJNWHxdYs2JCR95LWAqYmP6qK52lnEOY4dmTUTP1Ae9X7WI
-	s4INzPdPmlT397hTnO0qF4U8UmX83dKjoV+4xx8k+YBrq2JKa4gBjufNpsj+eD8NPsMRZ9
-	uCs97ZwwOPqPbM4CZ+WNURlgQoswn4kuU9qass1Aqpp77yqb6DWs+wOi6u78dhjS8kVACT
-	ecmbtLNkb3ezSa/Y8+8kiqNvtVBO5L5yAAqUSPHGv36Gam5x+iUcmRZ2hY6Huw==
+	bh=GWHhFbmOq+qr9AL7BatzEEMndsx1EqZ2O+2E4mT+hAM=;
+	b=OR1usAD3v2FrkTuD1nEDSa/ruGHBSXoShigcNUtbrp1iTKzR1epFew5APPUye9pRXTP50+
+	1SqoEDyrR6dHCHiH20tPr22q8rLrZJrbATlJbWE4v7cB42PQaxqQqMF7tKahl3MAWiygFp
+	qJexN85VZROSRY5RUf8pSIa+gIHBKsAxZJef2j0ORRmFUzLM+BYCFqcfIQiihvL6cysVtj
+	I1pK3AOxh15JsUI+qLY4MatFiAVZELHJReZUmaLqwiFGbXbPWWuzrn6p8OfkhX6Tx+kzZV
+	+tx57UWW+3HAdOHGgZmJdcOvAftLL9nERM/jTo4YeF7Dh/1W8jeh8XseFsndyw==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Wed, 09 Dec 2026 14:55:11 +0100
-Subject: [PATCH v3 3/5] arm64: dts: nuvoton: Add NuMaker board
+Date: Wed, 09 Dec 2026 14:55:12 +0100
+Subject: [PATCH v3 4/5] arm64: dts: nuvoton: ma35d1: Drop HXT clock output
+ name
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -62,7 +63,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-3-ea3af72cf809@bootlin.com>
+Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-4-ea3af72cf809@bootlin.com>
 References: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
 In-Reply-To: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
 To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
@@ -87,76 +88,49 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Nuvoton MA35D SoC is used on the NuMaker SoM, itself plugged onto a
-carrier board labelled NuMaker. Create a DTS including the SoM
-description. As a first external component, mention the SPI NAND
-connected to the Quad SPI controller.
+The clock-output-names property is not useful since there is only one
+output clock, and the naming of that clock would already be clock-hxt
+after the node name if we were not providing that property (so very
+similar). Just drop it.
 
-Reviewed-by: Jacky Huang <ychuang3@nuvoton.com>
+I want to clean this name before introducing another very similar fixed
+clock in the DT: LXT
+
+Another solution could have been to rename it "hxt", which would have
+been more aligned with the other clock names. Sashiko complained that
+this could break DT compatibility with an -EEXIST error because of
+the colliding names.
+
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- arch/arm64/boot/dts/nuvoton/Makefile           |  1 +
- arch/arm64/boot/dts/nuvoton/ma35d1-numaker.dts | 42 ++++++++++++++++++++++++++
- 2 files changed, 43 insertions(+)
+ arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 1 -
+ arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 1 -
+ 2 files changed, 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/nuvoton/Makefile b/arch/arm64/boot/dts/nuvoton/Makefile
-index 3bc9787801a5..4c82109c885a 100644
---- a/arch/arm64/boot/dts/nuvoton/Makefile
-+++ b/arch/arm64/boot/dts/nuvoton/Makefile
-@@ -1,4 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0
- dtb-$(CONFIG_ARCH_MA35) += ma35d1-iot-512m.dtb
-+dtb-$(CONFIG_ARCH_MA35) += ma35d1-numaker.dtb
- dtb-$(CONFIG_ARCH_MA35) += ma35d1-som-256m.dtb
- dtb-$(CONFIG_ARCH_NPCM) += nuvoton-npcm845-evb.dtb
-diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-numaker.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-numaker.dts
-new file mode 100644
-index 000000000000..16c003998d3b
---- /dev/null
-+++ b/arch/arm64/boot/dts/nuvoton/ma35d1-numaker.dts
-@@ -0,0 +1,42 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Copyright (C) 2025 Bootlin
-+ * Author: Miquel Raynal <miquel.raynal@bootlin.com>
-+ */
-+
-+/dts-v1/;
-+#include "ma35d1-som-256m.dts"
-+
-+/ {
-+	model = "Nuvoton MA35D1 NuMaker";
-+	compatible = "nuvoton,ma35d1-numaker", "nuvoton,ma35d1-som", "nuvoton,ma35d1";
-+};
-+
-+&pinctrl {
-+	spi-grp {
-+		pinctrl_qspi0: qspi0-pins {
-+			nuvoton,pins = <3 0 5>,
-+				       <3 1 5>,
-+				       <3 2 5>,
-+				       <3 3 5>,
-+				       <3 4 5>,
-+				       <3 5 5>;
-+			bias-disable;
-+			power-source = <1>;
-+		};
-+	};
-+};
-+
-+&qspi0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_qspi0>;
-+	status = "okay";
-+
-+	flash: flash@0 {
-+		compatible = "spi-nand";
-+		reg = <0>;
-+		spi-max-frequency = <30000000>;
-+		spi-rx-bus-width = <4>;
-+		spi-tx-bus-width = <4>;
-+	};
-+};
+diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
+index 78534d613486..d7670afb0a63 100644
+--- a/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
++++ b/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
+@@ -35,7 +35,6 @@ clk_hxt: clock-hxt {
+ 		compatible = "fixed-clock";
+ 		#clock-cells = <0>;
+ 		clock-frequency = <24000000>;
+-		clock-output-names = "clk_hxt";
+ 	};
+ };
+ 
+diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
+index a029b660e8dc..8f3cb18d39b6 100644
+--- a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
++++ b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
+@@ -35,7 +35,6 @@ clk_hxt: clock-hxt {
+ 		compatible = "fixed-clock";
+ 		#clock-cells = <0>;
+ 		clock-frequency = <24000000>;
+-		clock-output-names = "clk_hxt";
+ 	};
+ };
+ 
 
 -- 
 2.56.0
