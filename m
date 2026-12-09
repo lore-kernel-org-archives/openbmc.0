@@ -2,76 +2,86 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BF9606A32D
-	for <openbmc@archiver.kernel.org>; Wed,  9 Dec 2026 06:57:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5521606A32D
+	for <openbmc@archiver.kernel.org>; Wed,  9 Dec 2026 07:13:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=gmLWD1kY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkmpg1t92z2y7W;
-	Wed, 09 Dec 2026 17:56:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c105::5" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796795900;
-	cv=pass; b=idROG+1ouvxbb3aYDFsmVDpAClT7TY2ouGBuuqDiDQ2tAgzgm6BjHWUuc94kZMtaplpXz1Q8ZW8cngrDC/NZYODRUMR4Br5i4U3w8Jd+wKwP2cY1eM/JAH1mErj92BLqa0Gmxqis+VTDOGNfJStnkM8tNUwp5+m4dGbXlRvIyrqcAVUwrHfFQMWPLbSikBv8OAw89Gw8ry4azyj5yomINkLZLDkcJmFi2hox8HclO2IpfqCilaQhgS1Kk1BhF1z4mEk/dqoUgRZhUeJD91QR8nxUjOvfmnnNe4r30F97DBfJdl2bk7ISFhk4G64ozRJs4CWyQKUvAqvFeDbpd6qKSg==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796795900; c=relaxed/relaxed;
-	bh=HJwpUlfsvLzzv07byXV1cDFLzpC+Al5KEYkzwPLKU4k=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=AeHd61BO4p1H3UBtkpxfwD/NPRYgWq4kAvX/oALQGiYdA0yR3cKDaA9M5gUsaCz+Maoh0VuZjtJHPI/qARI7BC2QEobTaxq5zdBsX7x8djoQY7ShZUeMEHvIRxnr5Fb1noMBoabSRteTGAqhYySE85OLw2hK9kUSHh+/D5V0jcbuF+7cxORTDvT3zpkeeRYDYmQ643ctwahImamL0aYSMWNqbqbYOanmsM6exW35EckbnmghWanjJhca3S48rrxj9nssKqjlGk5RPc3mh6gXrFPmOELXhF+/MCGDPrVHj/z9wRoVfUy/SPx+b9FUzNSJ4kdUU6reUB6nBy/KDXMorg==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com; dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=gmLWD1kY; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c105::5; helo=ch5pr02cu005.outbound.protection.outlook.com; envelope-from=syang@axiado.com; receiver=lists.ozlabs.org) smtp.mailfrom=axiado.com
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jknB247vWz2yk6;
+	Wed, 09 Dec 2026 18:13:30 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796800410;
+	cv=none; b=Um9BDiGsnEi0yKMMNXtnn1NcnRyIXjETOFYdffqDG7+lDrjCkr19hxGctCpF1hZkdpG3Ivuc/buuUZXwPjeKT7x96qkdZ0mnMW9vIhT/DOMIfWmmnWpwFAysFui8TPL5H4BgrnYWjzNgta0Mnmkvdd94V2pbGakpsA/MlMZU+q8VVw1wuuI3um/QqGjNVhNPe8tOicP4pLdl4NC9Tc+Q4pABK2W06i+Zgkr1MC1Lzr9G/dgPNiiMHCfFx+PqwSMInyCDTcgAH5Da28O0qkN2h/e0MZoQSj59uVqTU9ZdmZw3XRu6HgNoYpcty/0WFGswr7rBJmqB9jNSyvJu741MMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796800410; c=relaxed/relaxed;
+	bh=b2Szok9+yzhXBRZtTfSNzRveboTkFueb0JJ6Qhi7A+E=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=U4yEjMZWu9RcVnbfke2hFSZSYdtVd3/yUUnwI3G8NfUFps5+FuUxP+IQZ5ilCEANKvwwp/uEU7xpI/bXTTVuIrDkQiWpG26TlOX8/sei8GorXEFseNO+sWkZ7NQe7eHtX97FQmmITMf0tQJB3J462/VpCpMJOmHy4e1x+/qlhv5P1mqmY4uIoMaWeB26kb2rAlVuk4h4hONWo8odRs68w7oV5XeChavkERWbmcacG7em01kzQATUl/zyhX2mniRatBGKizIK3f4UPVZkWr3g/49fUVSkkPMI4lccxWDWVrTBN6IzTd79VeLouhlFqL1tVuTnUTlb22bjU6xuUZ3t1A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=gmLWD1kY;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=axiado.com (client-ip=2a01:111:f403:c105::5; helo=ch5pr02cu005.outbound.protection.outlook.com; envelope-from=syang@axiado.com; receiver=lists.ozlabs.org)
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazlp170120005.outbound.protection.outlook.com [IPv6:2a01:111:f403:c105::5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jklWG6SPLz2y7W
-	for <openbmc@lists.ozlabs.org>; Wed, 09 Dec 2026 16:58:18 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fH2ETrwYGofyDyWs1aoaoDznKl2F3DiO3aH6uu5wdGG6xF5lAXj7Yb3B5gr8sVpN6Aal+Z/Rq5HXQexq6iEA/8qi8K8AuhelA/nKIeF/5VjeDCq9VcbSmyfqV5Qnen1Iu+liGudvB43NZ24EoAlGLvX/2AfngTuLLjllJwXc6l+65cQv3F63G6US5Sp2/19s/wEOMVYCyexrMHmrSa6v3ZbQyY30cTANuY1gELL25ZgzLBJbW7qJQGQFU6DgTTnd+EN+f7j6GjFRNW+GLCCQeMEZ/ucW0Yhz4qGNY28lfFsKe/8jFy67BXXxTghnP/u7UrA7QI0jMU7errOASOYIJw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HJwpUlfsvLzzv07byXV1cDFLzpC+Al5KEYkzwPLKU4k=;
- b=NJAtRxA70sHzBfj88U/EZOK2u+Yis8Gv7ucNd5yinHZ1p0tyydHs7ZGKyMD1u6oCHNfn9CDgbnST5+t52eqnIMX0PabdBMPmnrCenEzQv+8J1IrXj5cl4ZiMLVjmx8v1tmSppp9YN2FT2WlxDyaHqjtkiAbnr3gbonx2/NToX1nwiiug4U4eiy8hWK/nQhfAapUAHquZRBCvuZCtEumqZxStBfEjxH+qAP3B5K+8oYfXl2fRxAB9lyUrMg36hEOKGy7Jj1RxhYbVxZ1kpDUe1x19uOkmOT+LfYuiLpG+6owdt0CYVu8XaX9Hg/v3+P6KL2CxLtrt2w77W92yFqFtnQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 64.62.143.114) smtp.rcpttodomain=amd.com smtp.mailfrom=axiado.com; dmarc=none
- action=none header.from=axiado.com; dkim=none (message not signed); arc=none
- (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HJwpUlfsvLzzv07byXV1cDFLzpC+Al5KEYkzwPLKU4k=;
- b=gmLWD1kYpIHFmf/tLzA200zNgUCnG9jmLc4RPuGyO+B8LYsGCA3u8L0OGC/w0T337igi/UFoHh11LgUIoRA89jcz2sapUApWe2Vwf9AqEWcFxEt5Wu+vuX5n7LJEEQtoXGZprLFTMqnD6TQIOUryVCDgfDQrGcoa8+yyR/8DSO6+fqS74tDwOs8c8vpX4h1nftoRSAfjhiZtSkOQoVBPJvRwJ9FANS7J/sLpPCKZyIpb2bee58kOHIqmXGWyYc6zWbu20PXKesjJ7Ela9B6DWMNW3SuxNhaLW3Hu9nu/fZCIoQ0FqAM28SXR4N/J3VwAnk3/PCu3WFUO46oRC+hKsA==
-Received: from BN1PR10CA0028.namprd10.prod.outlook.com (2603:10b6:408:e0::33)
- by LV0PR18MB927530.namprd18.prod.outlook.com (2603:10b6:408:343::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 05:58:01 +0000
-Received: from MN1PEPF000793FA.namprd05.prod.outlook.com
- (2603:10b6:408:e0:cafe::8b) by BN1PR10CA0028.outlook.office365.com
- (2603:10b6:408:e0::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 05:58:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 64.62.143.114) smtp.mailfrom=axiado.com; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axiado.com;
-Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
- designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com;
- client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
-Received: from smtp.corp.axiado.com (64.62.143.114) by
- MN1PEPF000793FA.mail.protection.outlook.com (10.167.249.196) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Wed, 9 Dec 2026 05:58:00 +0000
-Received: from axz-uw1-build-vm02.corp.axiado.com (unknown [10.14.1.22])
-	by smtp.corp.axiado.com (Postfix) with ESMTPS id 0BA724186B59;
-	Tue,  8 Dec 2026 21:58:00 -0800 (PST)
-From: Swark Yang <syang@axiado.com>
-Date: Tue, 08 Dec 2026 21:57:58 -0800
-Subject: [PATCH v4 2/2] i2c: cadence: Add support for Axiado AX3000 and
- AX3005
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jknB117WJz2xLf;
+	Wed, 09 Dec 2026 18:13:29 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2B59A6061F;
+	Wed,  9 Dec 2026 07:13:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C09021F00936;
+	Wed,  9 Dec 2026 07:13:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796800405;
+	bh=b2Szok9+yzhXBRZtTfSNzRveboTkFueb0JJ6Qhi7A+E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nr3wbQwWzLkEOBUwoYHeDCrYgFR/HS/ba5uHhQmNZc1zumNfrTQhlf9qkgDoyCbSh
+	 UvgVu8Rw7evRxq+WXLjitWLRv0vl4CtjwNpZ6Y/1j9SUDKJXf3sdGMtdjxCIhhrNSZ
+	 64/4B4JCb2fuG+bCGm5yNJHZ76hZ+LLHSDY856IsQyuOMl3NJq1vrXfeEHeQe3OMAh
+	 lGfOsOJ+IHn2tHljvhJX7yFpCOLd2/Mt8LBBZLjbFq8ziMPjfTJtqPj287nH6CRTQo
+	 mX4z9Nsii/HdyZCk3Pyz1cAg0qyykaaArhSxMI6XU/LT2RGaBqHxILrli3Jm+ffIc3
+	 rCwTg6EKjfUzA==
+Date: Wed, 9 Dec 2026 08:13:22 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Ajay Neeli <ajay.neeli@amd.com>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>, 
+	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, 
+	Andi Shyti <andi.shyti@kernel.org>, Abdurrahman Hussain <abdurrahman@nexthop.ai>, 
+	linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, imx@lists.linux.dev, openbmc@lists.ozlabs.org, 
+	linux-omap@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
+	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>, Michal Simek <michal.simek@amd.com>, 
+	Thomas Richard <thomas.richard@bootlin.com>, Jochen Friedrich <jochen@scram.de>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Stefan Roese <sr@denx.de>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
+	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
+	Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, 
+	Tony Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, 
+	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, Alain Volmat <alain.volmat@foss.st.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Ard Biesheuvel <ardb@kernel.org>
+Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
+ the drivers
+Message-ID: <20261209-great-bald-dugong-2e9cdb@quoll>
+References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -83,147 +93,28 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-axiado-ax3000-cadence-i2c-support-v4-2-88e9e6f020f3@axiado.com>
-References: <20261208-axiado-ax3000-cadence-i2c-support-v4-0-88e9e6f020f3@axiado.com>
-In-Reply-To: <20261208-axiado-ax3000-cadence-i2c-support-v4-0-88e9e6f020f3@axiado.com>
-To: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- openbmc@lists.ozlabs.org, Swark Yang <syang@axiado.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3319; i=syang@axiado.com;
- h=from:subject:message-id; bh=Pn4oOb91Iz99einIRGMX2Wn/xpQUSF0f5qkvWHhPUqg=;
- b=owGbwMvMwCHWlWK8+EozbyzjabUkhmyJt8/XmCpwf1in2JS4z3FtZEWSQuyaW61svFfsQtj/n
- Exnv5LRUcrCIMbBICumyPJV51v+yVzte517V5bCzGFlAhnCwMUpABMRM2FkWPSynItpqobaxAPP
- tA2tnuwQv1b+gWtVv222iJz879W58YwMM0o2f/X6zrppdZxp1I36CwkyU6c57n7ud6fzZX71vAs
- rWQE=
-X-Developer-Key: i=syang@axiado.com; a=openpgp;
- fpr=F52CF66FC96D2BDE89BDA9758A6433A3D4830D5D
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN1PEPF000793FA:EE_|LV0PR18MB927530:EE_
-X-MS-Office365-Filtering-Correlation-Id: af85016c-6cd6-4e5a-3747-08df55b961df
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|7416014|376014|82310400026|22082099003|18002099003|10067099003|261021121427099003|56012099006|261022075727099003|261102123227099003|261026121527099003|261009221227099003|261009223027099003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	4GC9vAjpoYdwXVqCy+ne8tGLr79g0tV6QcPFdnUJhwz3O4g953LhxD2jGvCHGBJE0/lJ8S4y8uBHZAhuSk33AMxTBIuxl/QYCFq7ZIQEzaJBFvAdfRqbc/2iJY6bjTM7XUMxW3rgD8/UeZ7O26rXMHQhZJmrv+Cofa/ZYSXsTJCyFeFMIuee5C3qstmTlvGxlhWh+cS9pROdIvu6l/mjG/3msf5QGZTZ2p5DuTDdaj1yhd87opHMZU2uibrdaXesXzOLzhHznB+e1qJ6j3511mPImWhMkZSBZVHYI1Kx5IxPkV7haJHIYkT1urDYCLU8It0CyjuGIK06I0piQeZX6gtO8UL1H3yYPS5SRhYetFpXTT8IuLwPq9YngFuT7lTXwh8BoKZOINlw//VAk9KHfqUSd2/HAELopFMhmbfJLVrVhu9ZrQ7htUx8RnbYxIk3iyqHkoq7XvMPLRUNqYqEdujs1sUaq4SprjtXC50Dmu+CGgk+LoCisSkwHs8FouLzHAxjqFJBLLVtPYDnSEpLn+HrEfGBPBDZnOSeWM6bLJ2XAeEKoJP4cBljY/nJWozK9DDUM2rR3theB0mKLU6swWpktFQ2C0IzribvnDWkgMI4dt2RkZA3Y14+N4Te4awbwE/aQ5nvLO83JixxgFpo+eyuuQ5DkJl49SCnAAMYyadK1wJZoPb561HeeStdh333qVNyldj1ANS5nvk6+PPENg==
-X-Forefront-Antispam-Report:
-	CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(7416014)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(261021121427099003)(56012099006)(261022075727099003)(261102123227099003)(261026121527099003)(261009221227099003)(261009223027099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	CJT5nXv7FGiUeKcaoH9kaao54seykysjmaRWMgw1mWMz8z+joQpdpjjKxI02TNzPWaaGOpGD/nyqdweek0wywpYC/0Tvkeb5+DO9nyQh4tpH1aU5bg90ur45nVOA5OOZYiez5jHk86m4LuVK5wLEKq8/CRRDWIPRLFAm+9ckm/lnLAOrmIFAchi1WM2cm4Q+41+9gf6TnPHY3YpKcyd5Cgm/ZrQkpR1jFtoYf3WBhtAx3VxMro4BOIGV+2+7SDXX/ycOggNF22wnIZhfjfyYAvClYI8q7SO0Ux4hRTyH9SBezXVYJv0vz/eXZEIc5yS+N3m7YhP5pMOgwlKpEasGBZbZrFCZPJz9AwOAQhfLY5f4blw3duSLjtHnBLSxSDEF67+eRjW0cp8CQYDLAdi1YDfu4zjeY1pAPJ+jPThnRgeWfscFS5yeAjMZenxkRA+u
-X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:58:00.7567
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: af85016c-6cd6-4e5a-3747-08df55b961df
-X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7;Ip=[64.62.143.114];Helo=[smtp.corp.axiado.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MN1PEPF000793FA.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR18MB927530
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Axiado AX3000 and AX3005 SoCs integrate a Cadence I2C controller
-that supports SMBus Quick Write.
+On Mon, Dec 07, 2026 at 06:46:35PM +0100, Andy Shevchenko wrote:
+> The drivers may use predefined constants where it is appropriate.
+> Some of them are already using these under slightly different names.
+> We will convert them later to use newly introduced defines.
+> 
+> While at it, replace the kernel.h with units.h.
+> 
+> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-Match the "axiado,ax3000-i2c" and "axiado,ax3005-i2c" compatibles and
-add a new quirk CDNS_I2C_ENABLE_SMBUS_QUICK to enable this
-functionality. This allows the controller to support
-I2C_FUNC_SMBUS_QUICK, enabling features such as bus scanning
-via SMBus Quick Write.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com> # s3c2410
 
-Additionally, enabling SMBus Quick emulation in the I2C core exposes
-the controller to potential 0-length reads. Because the Cadence IP
-does not natively support 0-length reads (writing 0 to the transfer
-size register leaves the hardware in an unsupported state), also
-populate the adapter quirks with I2C_AQ_NO_ZERO_LEN_READ.
-This ensures 0-length reads are safely rejected by the core, preventing
-potential bus hangs.
-
-Signed-off-by: Swark Yang <syang@axiado.com>
----
- drivers/i2c/busses/i2c-cadence.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
-index 0c6887da47d1..8c595d155e81 100644
---- a/drivers/i2c/busses/i2c-cadence.c
-+++ b/drivers/i2c/busses/i2c-cadence.c
-@@ -128,6 +128,7 @@
- #define CDNS_I2C_TIMEOUT_MAX	0xFF
- 
- #define CDNS_I2C_BROKEN_HOLD_BIT	BIT(0)
-+#define CDNS_I2C_ENABLE_SMBUS_QUICK	BIT(1)
- #define CDNS_I2C_POLL_US	100000
- #define CDNS_I2C_POLL_US_ATOMIC	10
- #define CDNS_I2C_TIMEOUT_US	500000
-@@ -1175,10 +1176,14 @@ static int cdns_i2c_master_xfer_atomic(struct i2c_adapter *adap, struct i2c_msg
-  */
- static u32 cdns_i2c_func(struct i2c_adapter *adap)
- {
-+	struct cdns_i2c *id = adap->algo_data;
- 	u32 func = I2C_FUNC_I2C | I2C_FUNC_10BIT_ADDR |
- 			(I2C_FUNC_SMBUS_EMUL & ~I2C_FUNC_SMBUS_QUICK) |
- 			I2C_FUNC_SMBUS_BLOCK_DATA;
- 
-+	if (id->quirks & CDNS_I2C_ENABLE_SMBUS_QUICK)
-+		func |= I2C_FUNC_SMBUS_QUICK;
-+
- #if IS_ENABLED(CONFIG_I2C_SLAVE)
- 	func |= I2C_FUNC_SLAVE;
- #endif
-@@ -1442,9 +1447,25 @@ static const struct cdns_platform_data r1p10_i2c_def = {
- 	.quirks = CDNS_I2C_BROKEN_HOLD_BIT,
- };
- 
-+static const struct cdns_platform_data ax3000_i2c_def = {
-+	.quirks = CDNS_I2C_ENABLE_SMBUS_QUICK,
-+};
-+
-+/*
-+ * The controller does not support zero-length reads. Enabling SMBus Quick
-+ * commands would otherwise let the core emulate a Quick read as a zero-length
-+ * read message, which writes 0 to the transfer size register and leaves the
-+ * hardware in an unsupported state. Reject such transfers in the core.
-+ */
-+static const struct i2c_adapter_quirks cdns_i2c_quirks = {
-+	.flags = I2C_AQ_NO_ZERO_LEN_READ,
-+};
-+
- static const struct of_device_id cdns_i2c_of_match[] = {
- 	{ .compatible = "cdns,i2c-r1p10", .data = &r1p10_i2c_def },
- 	{ .compatible = "cdns,i2c-r1p14",},
-+	{ .compatible = "axiado,ax3000-i2c", .data = &ax3000_i2c_def },
-+	{ .compatible = "axiado,ax3005-i2c", .data = &ax3000_i2c_def },
- 	{ /* end of table */ }
- };
- MODULE_DEVICE_TABLE(of, cdns_i2c_of_match);
-@@ -1510,6 +1531,9 @@ static int cdns_i2c_probe(struct platform_device *pdev)
- 		id->quirks = data->quirks;
- 	}
- 
-+	if (id->quirks & CDNS_I2C_ENABLE_SMBUS_QUICK)
-+		id->adap.quirks = &cdns_i2c_quirks;
-+
- 	id->rinfo.pinctrl = devm_pinctrl_get(&pdev->dev);
- 	if (IS_ERR(id->rinfo.pinctrl)) {
- 		int err = PTR_ERR(id->rinfo.pinctrl);
-
--- 
-2.34.1
+Best regards,
+Krzysztof
 
 
