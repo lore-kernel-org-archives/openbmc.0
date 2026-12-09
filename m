@@ -2,80 +2,81 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7628F606A31A
-	for <openbmc@archiver.kernel.org>; Wed,  9 Dec 2026 22:16:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4D8606A31A
+	for <openbmc@archiver.kernel.org>; Wed,  9 Dec 2026 22:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=L+Fnha2m
+	dkim=pass (2048-bit key) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=RmaAuWZS
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jl9DK4DF8z30NF;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jl9DK7150z30Tf;
 	Thu, 10 Dec 2026 09:16:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:4860:4864:20::30"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796820969;
-	cv=none; b=DqVeCsPTq5Zxwsp/CyB2kBXCh0IlTY/BtosDnd2lNh3I7oTz+WyoduLTjx+ecAvIHDg4jko9xxEF6sIyRD/FMZMRwbBVOY0pOI9uiMdKRRdCGb4730djMgjC1ffAWQnguxsvkVZGivtT0mbg79RlzDSXGYon0k05Ak6C4Rzt5FLZkeA9gwt/S3VNHJo8mdVtd/vqVDBSvzcFijQST7vlY+bIidH+ePDjHmBtI2/dKVCpQe5dWQ7IYWHo+dohQ6pTFIumFcD4u4qFLSgjmM3YXzaEaegrK34vU1GRId/w6/XSw6LkfUn9JjOrB5cRfXMUnx4CtS2lkPPzxZfoPDFxvA==
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::22b"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796821657;
+	cv=none; b=PWrUowr2RzMHgxa4DY+R+TUAFBhgashgz6c74a7T5PjET7hcCNOVJGVlegYJ5Kh/WhIRHuASlOycR+butYEobc16/8EEew8xnHHLl+fi/d88iE2EZ/7sjoGQ/GzFpPNZ/WZB1RWFlmJ1IxQ4AGRy21vRMYGtAPmhlOy6kClQ3bM4FggzTvU5comS7BNys7uQ+1I+d7rIraT3uaRuh1fVA498QGAG8Rt3YASvNmoH7Abk9CHO33z7gSn2tFq8acxv0lxBT/E/RtHvEKHbsz2lqT0tL1AQp+ntCzKwrb6Nb6G+n/0L7RB/JHcKM6Bxjtd5dUCUF4NB4h8Cmw10W6jKiA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796820969; c=relaxed/relaxed;
-	bh=+jaU65r1GqCUded19RwbUjhlJEoceJP8ozSjrGnZZ9M=;
+	t=1796821657; c=relaxed/relaxed;
+	bh=7DqVj5otsZISfRTbhvi1R7W3tgjCmMfXVFpyPbo+oyo=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=HA09+/G//Y7vm289YxRsl/K38HrPx4E+p0Imdn4YBsbDe6PQGf63tl3hye9HQ2QVGxdDg+se0QsvRc5irGLGEBjC1E+0Ji8oD7XCCtB3+axjegS/xaG1zudiSrty9mu7PJT5jLVD56ts8oR3Ux0b2b8whvNYZU+Aka01lm95Y7WjkiXUf287kILwagPz38zKF2DltbeWLrz5vlsx0kLBqK4Tbu7G50QLLMkA0jwzAhEwaocdetpVTjTnlm1a45JEbdkHaEJk4VNCfDfWicAo7hi5VeN1QoltLn8IZVUTEIxipD6so0gw53D49J/xMvzmXyxtUHVMewODXNAKMXTouA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=minyard.net; dkim=pass (2048-bit key; unprotected) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=L+Fnha2m; dkim-atps=neutral; spf=pass (client-ip=2001:4860:4864:20::30; helo=mail-oa1-x30.google.com; envelope-from=corey@minyard.net; receiver=lists.ozlabs.org) smtp.mailfrom=minyard.net
+	 Content-Type:Content-Disposition:In-Reply-To; b=AKllnvHE8wMLMsswFt5jey9xOnxnUmoDrornZjY99mCDMthCcpnmIHB2V3TMGHCP/o8ioxIuH/Ku3wMpBmMqyifcM9GdBfz0EXM9zoSia/Yb7n6Mx+2+UtvhvYFSkGtm49TQ+Ho3Mz6VHB00fhNuGVOR/Pvmlxil88FGkXdnnI3098wmQOMlX/Hu7MlcRWgAKE6lsxFjHlk2lXOX692CnT08hNJen0+FAricuHfQOUehAhtuNhTHUjU3JEwarlnnuPaVKffMx3ouVWQ5ZW2prvZgYs9rLGIwpL5C6Oke8HXvscBrzM1Db8GU1iay2UEADpsuJVTjVOnOh+jAPlCJsA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=minyard.net; dkim=pass (2048-bit key; unprotected) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=RmaAuWZS; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::22b; helo=mail-oi1-x22b.google.com; envelope-from=corey@minyard.net; receiver=lists.ozlabs.org) smtp.mailfrom=minyard.net
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=minyard.net
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=L+Fnha2m;
+	dkim=pass (2048-bit key; unprotected) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=RmaAuWZS;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=minyard.net (client-ip=2001:4860:4864:20::30; helo=mail-oa1-x30.google.com; envelope-from=corey@minyard.net; receiver=lists.ozlabs.org)
-Received: from mail-oa1-x30.google.com (mail-oa1-x30.google.com [IPv6:2001:4860:4864:20::30])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=minyard.net (client-ip=2607:f8b0:4864:20::22b; helo=mail-oi1-x22b.google.com; envelope-from=corey@minyard.net; receiver=lists.ozlabs.org)
+Received: from mail-oi1-x22b.google.com (mail-oi1-x22b.google.com [IPv6:2607:f8b0:4864:20::22b])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkwnM3D6hz2yjs
-	for <openbmc@lists.ozlabs.org>; Wed, 09 Dec 2026 23:56:06 +1100 (AEDT)
-Received: by mail-oa1-x30.google.com with SMTP id 586e51a60fabf-4bd734cf350so489912fac.1
-        for <openbmc@lists.ozlabs.org>; Wed, 09 Dec 2026 04:56:06 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkx2c1QYLz2xLf
+	for <openbmc@lists.ozlabs.org>; Thu, 10 Dec 2026 00:07:35 +1100 (AEDT)
+Received: by mail-oi1-x22b.google.com with SMTP id 5614622812f47-4b28d7c729fso445968b6e.0
+        for <openbmc@lists.ozlabs.org>; Wed, 09 Dec 2026 05:07:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=minyard.net; s=google; t=1796820962; x=1797425762; darn=lists.ozlabs.org;
+        d=minyard.net; s=google; t=1796821653; x=1797426453; darn=lists.ozlabs.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:reply-to:message-id:subject:cc:to:from:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=+jaU65r1GqCUded19RwbUjhlJEoceJP8ozSjrGnZZ9M=;
-        b=L+Fnha2m0+C9imku2ZCh4K0CtYwtlW/c6YEhj3Ht1ajWB+H2Tj2wogBdmC/wk6v/Lb
-         gIdBLrna4zRz3pJI0Ni5culo6QJh3e+agBB+Rjd2pKW4jcgXmaOiXYTYE53rbesLHrI1
-         AM5muIi6qJNvz2wEVxm7Oj7vJ2lp55nDHdJm2JxRozTEbKZjXwpNhxgdux/als7AI0Ay
-         Zb7QYGoB+M6mT38vsJZfaZo0jHrp2eIL3YwCFnWCttHhFA12U7ED/X1Y1QhWUTxxURE1
-         FIgysyG9NE6zT5ZYQ8GN3BtEAaIh3FlL0c5L8SDkp51ZUjLDGsrI83DCVsLRbFbwC0k/
-         XvKg==
+        bh=7DqVj5otsZISfRTbhvi1R7W3tgjCmMfXVFpyPbo+oyo=;
+        b=RmaAuWZSPAHye99AbEHwdbbUzOcXYzXEY+dBfHi4fESyuQIIc7XsZPxP4O4AtBRzaA
+         Une/YENjritWOQ3G5njktEkutjiMYF2PlarGEzNXPJ0qyzzf5sZkvy9LH6JWAMn8+iuO
+         gnqPtNsxUWTGATgWsHG0dhwTW0sRp8XEROcr+uITmZevlu1PDrGBOEna2OgRwd8Nh8eI
+         u2/Dj+Ri9lUBwybPGDdwzAkkMkPn1uE4JY0qR92MzZwHG2qZGDVnRSmYfa7Nm6VXgFIt
+         fFuEqo7fgYwv8YsmfKA3F/c+YPUngPRzLvQV2sR1mjxYFPRQhIAH31U1p2SrN+8csIDF
+         cPXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820962; x=1797425762;
+        d=1e100.net; s=20260707; t=1796821653; x=1797426453;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+jaU65r1GqCUded19RwbUjhlJEoceJP8ozSjrGnZZ9M=;
-        b=cOooztSLMuuY/ILUMRBL6PW0haQirOsOUOShzHNzz3i0Grq3OMd2Nm7jZP0nnfMAQW
-         MnBLHEkqecJV9hxC+Iui/Pbk+RPiBE3SjKtJW42rxEcT1ggUsOP+koh+17lqAU/e6EO1
-         RJBK2pwh3wGMUNUQCWa5g/CP9edu+mtcTTXRPoXwJji2DuAGU7fjGNR7cpgy6ilMHgpz
-         uLeX92JnzGpRkOTEVrbo6JKnsjJ8Qrp6m1EDBdK635zrC6J0FH01lKPveUWeYjoTKduB
-         pghZWh/ESF//lDdS84KkosEa6XXDk3scVm5cuBSrI/JyrNF1/uRf9cGOVhtCWiRUSBLi
-         Uz9A==
-X-Forwarded-Encrypted: i=1; AL+hErFLThpYbSC3UIZedRVHuf1WlPtJqRFUPQH2eLk/yQXaXuTs2mulCwWmC241j7JC/pq7nKeV7BZZ@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEtdhuolZf8rtI/w5RVTM9+k/HAzkyFajzK4gxbPfuftBezO+lu
-	NFiOztYJ+JBL9s9Dzu9oUSzHOhSA2+cWVgOeKY0S6fOVnrJYvjTXUAQ6iNmYY9Vu3NQ=
-X-Gm-Gg: AZFdTZfvlsiqxG7X0WBqPXlAc3ez/lYUeTNEypziwyrKm1pd51HKZhnyza0Rrgj73m7
-	sUL8d+KRnqFAhK5abbn6YHPzPVXXd47jZ4CoPzX+vs5yCmyyx85UYlSp+j21iC0Pt4W0SDY04LY
-	QsuhThKPuP1qvCxf7NuGQLLpyuibj40C/xIrL2VAbMXnoe6GHCZ9XpIWaQaBFEszHHE7DqS8Hzl
-	iOxfVtxeXFKoofgXvU1xkuY6+aDCTjE0TGe3ZKzHLD8oNTpDi4DW5RDuHpYCe+R7ydOuAba+v35
-	JWC2izRFIBSP3rCWNLqfIwaxiSMvkCxLAz7Q6GfsDIIiWGaWsOsJ4cgdYOAObZZ6Z5y0F2zPIT7
-	SOc3HcD8GZQuzxz2XVDU164aZbulZZPDpNDd//JYzI+VQs0Sl7g2o1Z3rLD7jJK8kGAl2nhL69Q
-	19zT5D5VlfHwirvuOHfxR5MwreYQ8pPcH880dTPJd1RTSgjrF3G2AiTq+wt7xAXqvckYPaqhphk
-	TSFlL9VxDntdPTcwaKyf5KqQ2aFZch0fhykQeOKvfCDSVNz4fP6kxXEO4DLlFpDrmv+7BjE457c
-	lGaANh+iH5SkdKYQHzc9l8WSDeULv7sUbDbt4W7tuaoys22Dy/xEExJhsrVaV9x/WT5BOU8uAI4
-	yEu1pVjsMnxOz01g/cN97FpVxnUpMSWsVGq99iP3EhwoGzuhl
-X-Received: by 2002:a05:6870:e85:b0:4e3:a4e9:be85 with SMTP id 586e51a60fabf-4f514197ab7mr1596054fac.38.1796820961782;
-        Wed, 09 Dec 2026 04:56:01 -0800 (PST)
+        bh=7DqVj5otsZISfRTbhvi1R7W3tgjCmMfXVFpyPbo+oyo=;
+        b=wrdHbrvas7OGU6fUTTW5GdGok2zpe/K4g8/J7SKhFtwam8OKh1v9ZltbT2eDNXkQxb
+         Qqdz10gl0sKiwIoK7KT/Rbq7jvR/WnRa1GkSSQMNAKZnO+O4kDEKaX5algBtERTxH4I/
+         G4wzOqHX06ACbMfmmjIE9y/J1MUV7fvaHp8R5GnEXm7AKgkv2Wo0Mpxtu93U1VOQX8IW
+         JcBuXYGpOVdD0ppnfIdY4EL/N4x9w4yjCyocxRpq0qYguoHgLTfDczhtdwGXn8STMh2E
+         +tmT1eEdRR9zbI9aKbBQFhcRqVztREH7w6cxGayrOmkp8s2jQnZ6+AV0y8JFdJqNpxo+
+         9dXA==
+X-Forwarded-Encrypted: i=1; AL+hErHr1vS8wxO4JaymVd5yhY2zd4rhtIOWbEd69xXRjEm13RevA8VsWFu+RxQj4dxNpNTLzzmYANOU@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z8pBzioSqF5GftRGkFWBRwNKS+WFkaat9NcvP8Xnd0Egj4jtz7O
+	Fe8BHnFZ7z8UCwIXX4CnxizRHy430qEgQx+3/beBu7cn0cC92gZkVZmkMgPa+2BRFAXu0HCUlEp
+	IOJIZge7JcA==
+X-Gm-Gg: AZFdTZcH0QQjykYX9sh3MJc6u2/atUmKOFUaoiKmeURYCipN9gc77UoPI9Xkcpx3tLS
+	xR5f173M5yktVgwhhIoQ2OoJTykq883OW0tE7h+ko02lB419NcJCovWEYG+T8EN4xLwveMlDFnu
+	9lqDlhi+pjJXHxsLbSaYBW4/avRryJv5uhiAADJvAyypmV2XIbQvyE1lqujWS5cENp12xNW3MqL
+	C7sGuWCo0fEH+drVX13a1H9Sst13o29pDx49j5r2IvahAMRZQ9z7MWietFPMsUGrp4ZYUEJBdO5
+	2E4KC3XoQbu60HKGrxyFB5wrKxqB9eEhiBnRQDliWK+moS5RXFBxEjvKzcMLEA0PiC5E/F6raoB
+	+GwI63fsdjiGbW1Nh3/BcF1kZXev5sd6bqdj3iZEo6M3th5E/3eTLA+akHd1rnjGEVh1zVj1CYv
+	cNX2U0sg25uYyPo36h+7l30R/fINAzxwcREvQ4X8p6BMhfGN+XPl7lPTuspZximHmkAmPwAsJRu
+	9MGiXljOtXb4cNVplJSmvpcPNwmdz57c5U/xyySqfEK9fxWi/Xt3rkGZENNvIeJxQJXHeJs5t9h
+	bO5I3pXldgRWB2MuoNRS16PAMrH2rHZxA5z95mGfl6hj5gxjbGI8q3SyrQuR9PR24Z08ccHwSDy
+	CzyqKrRjesU1ODXJlxfDpuDG74GEXzsKJRVteyo/gKZfiYNBDhPLdEkrn8EDYyeSnP33Nnw==
+X-Received: by 2002:a05:6808:4f5f:b0:53d:55e9:246e with SMTP id 5614622812f47-57f93f3e89amr2282732b6e.61.1796821652921;
+        Wed, 09 Dec 2026 05:07:32 -0800 (PST)
 Received: from mail.minyard.net ([2001:470:b8f6:1b:57d3:3838:9e09:fdde])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1e1214esm1892040fac.15.2026.12.09.04.55.58
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f95dc185esm1638367b6e.2.2026.12.09.05.07.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:56:00 -0800 (PST)
-Date: Wed, 9 Dec 2026 06:55:55 -0600
+        Wed, 09 Dec 2026 05:07:32 -0800 (PST)
+Date: Wed, 9 Dec 2026 07:07:27 -0600
 From: Corey Minyard <corey@minyard.net>
 To: "William A. Kennington III" <william@wkennington.com>
 Cc: Joel Stanley <joel@jms.id.au>,
@@ -90,12 +91,12 @@ Cc: Joel Stanley <joel@jms.id.au>,
 	openipmi-developer@lists.sourceforge.net,
 	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
 	openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/5] ipmi: kcs_bmc_npcm7xx: Quiesce hardware fully on
- probe and remove
-Message-ID: <axlP2-sQbThun6WQ@mail.minyard.net>
+Subject: Re: [PATCH 5/5] ipmi: kcs_bmc_cdev_ipmi: Refcount state across open
+ files on remove
+Message-ID: <axlSj8mIi4w2cTBb@mail.minyard.net>
 Reply-To: corey@minyard.net
 References: <cover.1796754196.git.william@wkennington.com>
- <211cdf480838c074d8a885d14988e6e3e5523a8a.1796754196.git.william@wkennington.com>
+ <e1c268bcf82e2f12dfa9994609fb1a45c5eda4f5.1796754196.git.william@wkennington.com>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -109,7 +110,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <211cdf480838c074d8a885d14988e6e3e5523a8a.1796754196.git.william@wkennington.com>
+In-Reply-To: <e1c268bcf82e2f12dfa9994609fb1a45c5eda4f5.1796754196.git.william@wkennington.com>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -117,76 +118,74 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 06:24:03PM +0000, William A. Kennington III wrote:
-> npcm7xx_kcs_probe() currently requests the shared IRQ before masking
-> core IBF/OBE interrupts, leaves the channel enabled if
-> kcs_bmc_add_device() fails, and defers shared IRQ release to devres
-> after npcm7xx_kcs_remove() returns. In addition, both probe and remove
-> only clear IBFIE/OBEIE in KCSnCTL and IRQE/HIRQE in KCSnIE, leaving host
-> SMI/SCI enables, HSTA, direct interrupt control latches in KCSnIC,
-> KCSnST state flags, and any buffered byte in KCSnDI behind from the
-> bootloader or prior binding.
+On Tue, Dec 08, 2026 at 06:24:04PM +0000, William A. Kennington III wrote:
+> kcs_bmc_ipmi_remove_device() calls misc_deregister() and immediately
+> frees priv and its buffers via devm_kfree(), even if userspace still
+> holds an open file descriptor. misc_deregister() does not wait for open
+> files, so subsequent read(), write(), poll(), ioctl(), or release()
+> calls use freed priv memory and a dangling kcs_bmc_device pointer.
+> kcs_bmc_ipmi_release() also calls kcs_bmc_ipmi_force_abort() without
+> priv->lock, racing with IRQ handling.
 > 
-> Add npcm7xx_kcs_hw_quiesce() to mask IBFIE/OBEIE while preserving
-> SCIPOL, clear SMIE/SCIE/IRQE before zeroing KCSnIE (per the NPCM
-> programming notes for HSMIE/HSCIE), write KCS_IC_SMIPOL directly to
-> KCSnIC without RMW because reading SCIB/SMIB/IRQB returns live signal
-> levels, place KCSnST into ERROR_STATE with SMS_ATN cleared, and drain a
-> pending input byte from KCSnDI when IBF is set. Call it before
-> requesting the shared IRQ on probe, and after kcs_bmc_add_device()
-> failure or kcs_bmc_remove_device() (before devm_free_irq()) on teardown.
-> 
-> Fixes: 28651e6c4237 ("ipmi: kcs_bmc: Allow clients to control KCS IRQ state")
-> Signed-off-by: William A. Kennington III <william@wkennington.com>
-> ---
->  drivers/char/ipmi/kcs_bmc_npcm7xx.c | 72 +++++++++++++++++++++++++----
->  1 file changed, 62 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/char/ipmi/kcs_bmc_npcm7xx.c b/drivers/char/ipmi/kcs_bmc_npcm7xx.c
-> index 7f8c8b09f..23f83832e 100644
-> --- a/drivers/char/ipmi/kcs_bmc_npcm7xx.c
-> +++ b/drivers/char/ipmi/kcs_bmc_npcm7xx.c
-> @@ -199,16 +249,19 @@ static int npcm7xx_kcs_probe(struct platform_device *pdev)
->  
->  	platform_set_drvdata(pdev, priv);
->  
-> +	npcm7xx_kcs_hw_quiesce(priv);
-> +
->  	rc = npcm7xx_kcs_config_irq(kcs_bmc, pdev);
->  	if (rc)
->  		return rc;
->  
-> -	npcm7xx_kcs_irq_mask_update(kcs_bmc, (KCS_BMC_EVENT_TYPE_IBF | KCS_BMC_EVENT_TYPE_OBE), 0);
-> -	npcm7xx_kcs_enable_channel(kcs_bmc, true);
-> +	npcm7xx_kcs_enable_channel(kcs_bmc);
->  
->  	rc = kcs_bmc_add_device(kcs_bmc);
->  	if (rc) {
->  		dev_warn(&pdev->dev, "Failed to register channel %d: %d\n", kcs_bmc->channel, rc);
-> +		npcm7xx_kcs_hw_quiesce(priv);
-> +		devm_free_irq(&pdev->dev, priv->irq, kcs_bmc);
+> Move priv, its buffers, and miscdev.name off devres onto a struct kref
+> acquired in open() (serialized against misc_deregister() by misc_mtx)
+> and released in release(), add_device() error paths, and
+> remove_device(). Serialize open(), release(), and remove_device()
+> hardware teardown with a dedicated dev_mutex, and gate IRQ event
+> processing on priv->active under priv->lock so release() aborts under
+> priv->lock and remove_device() clears priv->active and priv->client.dev
+> under priv->lock before kcs_bmc_disable_device() releases exclusive
+> kcs_bmc->client ownership to peer clients such as kcs_bmc_serio. On
+> removal, wake blocked readers and pollers, return -ENODEV from read(),
+> write(), and ioctl(), and report EPOLLHUP | EPOLLERR from poll().
 
-devm allocated resources are automatically freed if probe fails or on
-remove.  So this isn't strictly necessary.
+On a cursory review I didn't see anything wrong, but this change makes
+me a little uncomfortable.  I'll let those who use this code comment,
+and I'll do a more in-depth review later if necessary.
+
+One comment inline below.
 
 -corey
 
->  		return rc;
+> 
+> Fixes: d4e7ac68f771 ("ipmi: kcs_bmc: Strip private client data from struct kcs_bmc")
+> Signed-off-by: William A. Kennington III <william@wkennington.com>
+> ---
+>  drivers/char/ipmi/kcs_bmc_cdev_ipmi.c | 157 +++++++++++++++++++++-----
+>  1 file changed, 130 insertions(+), 27 deletions(-)
+> 
+> diff --git a/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c b/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
+> index b303d5929..345c8099a 100644
+> --- a/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
+> +++ b/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
+> @@ -345,14 +409,22 @@ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
 >  	}
 >  
-> @@ -225,9 +278,8 @@ static void npcm7xx_kcs_remove(struct platform_device *pdev)
->  	struct kcs_bmc_device *kcs_bmc = &priv->kcs_bmc;
+>  	if (count < data_len) {
+> -		pr_err("channel=%u with too large data : %zu\n",
+> -			priv->client.dev->channel, data_len);
+> +		u32 channel = 0;
 >  
->  	kcs_bmc_remove_device(kcs_bmc);
-> -
-> -	npcm7xx_kcs_enable_channel(kcs_bmc, false);
-> -	npcm7xx_kcs_irq_mask_update(kcs_bmc, (KCS_BMC_EVENT_TYPE_IBF | KCS_BMC_EVENT_TYPE_OBE), 0);
-> +	npcm7xx_kcs_hw_quiesce(priv);
-> +	devm_free_irq(&pdev->dev, priv->irq, kcs_bmc);
->  }
+>  		spin_lock_irq(&priv->lock);
+> -		kcs_bmc_ipmi_force_abort(priv);
+> +		if (priv->client.dev) {
+> +			channel = priv->client.dev->channel;
+> +			kcs_bmc_ipmi_force_abort(priv);
+> +			ret = -EOVERFLOW;
+> +		} else {
+> +			ret = -ENODEV;
+> +		}
+>  		spin_unlock_irq(&priv->lock);
 >  
->  static const struct of_device_id npcm_kcs_bmc_match[] = {
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
-> 
+> -		ret = -EOVERFLOW;
+> +		if (ret == -EOVERFLOW)
+> +			pr_err("channel=%u with too large data : %zu\n",
+> +			       channel, data_len);
+
+This should probably be rate limited.
+
+> +
+>  		goto out_unlock;
+>  	}
+>  
 
