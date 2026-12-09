@@ -2,38 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1DA606A339
-	for <openbmc@archiver.kernel.org>; Wed,  9 Dec 2026 11:02:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C54606A32D
+	for <openbmc@archiver.kernel.org>; Wed,  9 Dec 2026 13:55:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I7mTVVM0
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jktFw4WRWz30M6;
-	Wed, 09 Dec 2026 22:02:12 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=211.20.114.72
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796814132;
-	cv=none; b=WTmfjW5sLMZbGasAT4Fjs9IwEN0ceinCGoDYM80ozrwm38JBAEMF5ekmdEf52+hHPMtBjOJWhHZTcbJbYFiCwfyG+JG9mIIvgXYE0Qv5HJYZm5u9CcyICjutjEGqNYwqSLAr6H2OsgM92rYnjTnOcc7Q+Dj8dMmUkEjycsDl4lBow4Wrq3MhjSA10ODxCNS7K43Tp7SocqIimctU5j9YrZhxbjctsPi2+7F7j26wD8eHN9e1Ae3MiOoTXsgpzqHnFKmw7Ea8i7faIOaF4FMNnvcJAZFkMsUF/we//fKdW0LldBFa0PGIi0prUYXf5RXPF2+F06D60GILhjkHGF9ygw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jky5v373Bz2yMK;
+	Thu, 10 Dec 2026 00:55:31 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.171.202.116
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796824531;
+	cv=none; b=nbt7QO02K8AGCSh4sXRgpKizaZYbGbleHe+6vkbXmRfObQBc26wyZWCMPD6WuOsysvJ2HtoOVyLWBSWqFWJuuYEqGxkTHLo5y7UUtJ/aW5TQT8NgTJzc3kgiIcOP7kEjqad21OXnTfYjQxoA4QlFkIB+GG1mmVjtJeqdNmj2HFLZNZx0mBniucIjHJz8WEnPqwGUu28r+xyBAEnYaPuU+IVXsDQZeONFZWHox0NC/6uvY2IWL8z3Dy8Z3XbJaS3QHgyg1qvHWYWAg2KOXCtA79Prwxiq9Mv7sBi2cvFzhq48g+G4tmXlB8nd0R9XvohTNCFUhbc3gVt7408sa+p9Yw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796814132; c=relaxed/relaxed;
-	bh=G7L2YFQf3tsfo+o92LdCKeY/ezkvpn/onHm84Hhf0Ks=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-ID:References:
-	 In-Reply-To:To; b=Zq56vhgaICKGNS6lj90kqN2gQrZWVeyU8lww66VQ+tMgAfREGJrNzHRQU999Q8dORxf6TEupY5TBvdhK1+mDs0vWMz/TJDSzjIHpFgPXFIstdXnrW7W8WeRBIjCOkF7NC3aYrrsNJyp53VePY4jajasCimb5tXwuqVujQcVMYH98SdxBliQf2Kh41SPl9YN+3GTRZBlSYS4ZVDR4dioLS+ODKnRE8ZSda3j5VNtcN5Sa8/DqaBa7XToR9AqGjeOJWTUy7Pqs0o3tR9nnSOEdiHz45IY3myyFNrQMnlIsaRDYO+Ky6JSHWkc/HMDaK1REgJYaB0MjLsvY581xRxhxAQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; spf=pass (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=billy_tsai@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=billy_tsai@aspeedtech.com; receiver=lists.ozlabs.org)
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	t=1796824531; c=relaxed/relaxed;
+	bh=GXZuIO54sDHmAR38hPhUKxQcYpHdeFEipzWPrFK3FYY=;
+	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:Cc; b=DVxdiMlS3LeZAvvZR4Wa/67V/s3GAIuAUDKmJPBacL2HOV0WEr/oJrxShsI9QdlhjqTEgpp9PkW+MTh2Z64rT1rET/MpsT06OBnPTo+7MdEf2YKXudD6WBGZ9Fa2NF/Z0mORxxdTJSmSwH3CGb8DSGl6zlx+mvc/tLi6Ucmg9ZfxkeyjtuziqenZLb0M7cmofRiNDgG2SvLXk7xfwPORRNMitVmS+b+MmLLSgTrStqfJSBGtVAejcoxIAHVEK+hh9g812A2VoAXTVn5Z9I+VX0ert4IpdEAGQoLw1erwG4vOip0gOKLPEo8l9bzF3iUcWuvTS7kM6vhw+2E5VKFAyw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com; dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I7mTVVM0; dkim-atps=neutral; spf=pass (client-ip=185.171.202.116; helo=smtpout-04.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org) smtp.mailfrom=bootlin.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I7mTVVM0;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bootlin.com (client-ip=185.171.202.116; helo=smtpout-04.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jktFv300Tz30Cj
-	for <openbmc@lists.ozlabs.org>; Wed, 09 Dec 2026 22:02:11 +1100 (AEDT)
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Wed, 9 Dec
- 2026 19:01:53 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Wed, 9 Dec 2026 19:01:53 +0800
-From: Billy Tsai <billy_tsai@aspeedtech.com>
-Date: Wed, 9 Dec 2026 19:01:12 +0800
-Subject: [PATCH linux dev-6.18 3/3] iio: adc: aspeed: Use syscon phandle
- for trimming data when available
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jky5s6rXKz2xsW
+	for <openbmc@lists.ozlabs.org>; Thu, 10 Dec 2026 00:55:28 +1100 (AEDT)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 29697C08CA2;
+	Wed,  9 Dec 2026 13:55:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 103DF601DE;
+	Wed,  9 Dec 2026 13:55:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B632011ED1862;
+	Wed, 09 Dec 2026 14:55:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796824522; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=GXZuIO54sDHmAR38hPhUKxQcYpHdeFEipzWPrFK3FYY=;
+	b=I7mTVVM0uMZoRq8AOUmdvmtJxSAkz/Q9qzeDQe70MySOYmUgHD+jgrX9tWsq6s0yU7oYu9
+	UzzgOMqk6FAo7/FyLi7amnuLtLe9N6lKP+7Ya50bslXdmycCvIRlWnikjB4Ygd+zm4W7xG
+	35rhChM6bMXQmvuPHno3c8nd6T4HQV0P4hGngV3miSYXQvVCXI2xRGjsohk60GQtAu9qZk
+	Bb9FLQahljKRHLhsAiTCS+r+66eMNb5yNewDZ599vLXo8RNrD3uYYybCmUxaQ75aGa3ef8
+	iWFA0gJkzJfJAdghOH+voGMI7AUrKLCCg4tanPJm9VdCwVimO28UnwEkF9cOkQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Subject: [PATCH v3 0/5] arm64: dts: nuvoton: Improve MA35D1 support
+Date: Wed, 09 Dec 2026 14:55:08 +0100
+Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -47,94 +61,77 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261209-b4-adc-ast2700-dev-6-18-v1-3-cd52c6a2b76c@aspeedtech.com>
-References: <20261209-b4-adc-ast2700-dev-6-18-v1-0-cd52c6a2b76c@aspeedtech.com>
-In-Reply-To: <20261209-b4-adc-ast2700-dev-6-18-v1-0-cd52c6a2b76c@aspeedtech.com>
-To: <openbmc@lists.ozlabs.org>, <andrew@codeconstruct.com.au>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NTQ7CIBCG4asY1o6BoT/WlfcwLihMLYktDSDRN
+ L27tBvjxrh8v2SemVkgbymw025mnpIN1o055H7HdK/GG4E1uRlyrPhRSJjIBweDkqUR8JhC9KQ
+ GMDFA03SVMISaC83y/eSps8/Nvlxz9zZE51/bqyTW9R81CeDQtijrztRaajy3zsW7HQ/aDWx1E
+ 36shhe/LMyW5JqwLFXBRfdtLcvyBq08F0cQAQAA
+X-Change-ID: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
+To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
+ Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+ Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
+ openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796814112; l=2702;
- i=billy_tsai@aspeedtech.com; s=20251118; h=from:subject:message-id;
- bh=cbvIjG+vUumNx6vuZBvNp7sCDaxAbrP+MzFnh7rX0Ko=;
- b=yQsw3rHqfXY3NbPQfnknIZlwVwoYWR5jdEuK56a219yDM/KJrm+qB/2olspS3ZO/VzSp2hZwX
- 3dtznQfisPCDpl9nggUsF1VT/yfhW7wobOXFHxbwY0Y2lNPfrKsHJ8L
-X-Developer-Key: i=billy_tsai@aspeedtech.com; a=ed25519;
- pk=/A8qvgZ6CPfnwKgT6/+k+nvXOkN477MshEGJvVdzeeQ=
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-aspeed_adc_set_trim_data() locates the SCU holding the ADC's
-reference-voltage trimming data with of_find_node_by_name(NULL,
-"syscon"), a global search that matches the first device-tree node
-named "syscon" regardless of which SCU instance it actually is.
+I am in possession of an MA35D1 NuMaker board. The SPI controller has
+been contributed, but:
+1- it lacks a DT description
+2- it does not work with current clock driver
+   [fixed]
+3- it can be improved
+   [done]
 
-On AST2700, which splits its SCU into "syscon0" (soc0) and "syscon1"
-(soc1), both nodes share the same node name "syscon" and only differ
-by label and unit address, so the lookup always resolves to syscon0
-even though the ADC's trimming data lives in syscon1.
+This series is addressing #1.
 
-Use the new "aspeed,trim-syscon" phandle property when present to look
-up the correct regmap directly, falling back to the old global by-name
-search when the property is absent so existing device trees keep
-working.
-
-(cherry picked from commit 4e7007317fdf83b5201f39afff5adfa0292fc707)
-
-Fixes: 9d8b88ffb773 ("iio: adc: aspeed: Add AST2700 ADC support")
-Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- drivers/iio/adc/aspeed_adc.c | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+Changes in v3:
+- No change, just resending the DT bits alone since the clock bits have
+  been applied.
+- Link to v2: https://lore.kernel.org/r/20260904-perso-ma35d1-upstream-dts-v2-0-30ce255a401f@bootlin.com
 
-diff --git a/drivers/iio/adc/aspeed_adc.c b/drivers/iio/adc/aspeed_adc.c
-index 49498ac45eff..87cffbf8941c 100644
---- a/drivers/iio/adc/aspeed_adc.c
-+++ b/drivers/iio/adc/aspeed_adc.c
-@@ -201,18 +201,29 @@ static const struct iio_chan_spec aspeed_adc_iio_bat_channels[] = {
- 
- static int aspeed_adc_set_trim_data(struct iio_dev *indio_dev)
- {
--	struct device_node *syscon;
-+	struct device_node *np, *syscon;
- 	struct regmap *scu;
- 	u32 scu_otp, trimming_val;
- 	struct aspeed_adc_data *data = iio_priv(indio_dev);
-+	const char *propname = "aspeed,trim-syscon";
- 
--	syscon = of_find_node_by_name(NULL, "syscon");
--	if (syscon == NULL) {
--		dev_warn(data->dev, "Couldn't find syscon node\n");
--		return -EOPNOTSUPP;
-+	np = dev_of_node(data->dev);
-+	if (of_property_present(np, propname)) {
-+		scu = syscon_regmap_lookup_by_phandle(np, propname);
-+	} else {
-+		/*
-+		 * No "aspeed,trim-syscon" phandle: either a single-SCU SoC,
-+		 * or a DTB predating the property. Fall back to the old
-+		 * global by-name lookup for backward compatibility.
-+		 */
-+		syscon = of_find_node_by_name(NULL, "syscon");
-+		if (!syscon) {
-+			dev_warn(data->dev, "Couldn't find syscon node\n");
-+			return -EOPNOTSUPP;
-+		}
-+		scu = syscon_node_to_regmap(syscon);
-+		of_node_put(syscon);
- 	}
--	scu = syscon_node_to_regmap(syscon);
--	of_node_put(syscon);
- 	if (IS_ERR(scu)) {
- 		dev_warn(data->dev, "Failed to get syscon regmap\n");
- 		return -EOPNOTSUPP;
+Changes in v2:
+- Edit the binding file to mention the new compatible.
+- Add a model and a compatible for that board.
+- Link to v1: https://lore.kernel.org/r/20260813-perso-ma35d1-upstream-dts-v1-0-bb237fd7c3c2@bootlin.com
 
+---
+Miquel Raynal (5):
+      dt-bindings: nuvoton: Add NuMaker compatible
+      arm64: dts: nuvoton: Add QSPI0 node
+      arm64: dts: nuvoton: Add NuMaker board
+      arm64: dts: nuvoton: ma35d1: Drop HXT clock output name
+      arm64: dts: nuvoton: ma35d1: Add LXT crystal and clock-names
+
+ .../bindings/arm/nuvoton/nuvoton,ma35d1.yaml       |  6 +++-
+ arch/arm64/boot/dts/nuvoton/Makefile               |  1 +
+ arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts    |  7 +++-
+ arch/arm64/boot/dts/nuvoton/ma35d1-numaker.dts     | 42 ++++++++++++++++++++++
+ arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts    |  7 +++-
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi            | 14 +++++++-
+ 6 files changed, 73 insertions(+), 4 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
+
+Best regards,
 -- 
-2.34.1
+Miquel Raynal <miquel.raynal@bootlin.com>
 
 
