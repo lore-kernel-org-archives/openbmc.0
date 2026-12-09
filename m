@@ -2,52 +2,38 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09318606A31D
-	for <openbmc@archiver.kernel.org>; Wed,  9 Dec 2026 10:21:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uOk2AZkI
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F1CA606A32D
+	for <openbmc@archiver.kernel.org>; Wed,  9 Dec 2026 11:02:17 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jksM43pMjz309w;
-	Wed, 09 Dec 2026 21:21:36 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796811696;
-	cv=none; b=HP8UvcwZ6IjYRerdNNXgkh/eG4M6QbGdfUtbugGhEQcOaubS6em7rvNAhq/sVIj/mfNJnmm1ThsB5X+dgkTdd4ffHIWxSE7Y36lRJYZ4ZK4hG0sF3rWgHCEZr8pVlL+Hs3ghPlEqvbprEkvUuJE//BcWojyLYslMIxDwDa+mVSum67Xd8u+WdB87urXoSoTEI5iuOcr3wDAOAizrwAEuJlS7v2lJCMaNhvtnTsESF6P0TIV/GVWFfL5nHJ5g9UxmPIh0gLagm41KVo6xRlP+5Tj9qt5YL04Ktrmh/mmc08kRMKaQZwrFtsNIPQ7I67YdXkKNlORjcusG94rY+zHtCQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jktFs503Yz2yk6;
+	Wed, 09 Dec 2026 22:02:09 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=211.20.114.72
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796814129;
+	cv=none; b=AzVNXnTsy/4IO/7davvHQ1JVUA1x9QZ8a1BPhvc5tus76dW++wDfwRgHW98wdNRcP5NuKv2rX5agRspzNfMOVFLiyjWz1FQzuVx0ZUmA+NO0Shb3jamVjgYhLA7iTXoxFv602UMgn3EqaIEU1G2nEu62AMlmRBxO4cnnG8U6TNH9Su0imXwDEOVuop9Up/R2XIzOWP7sQ2D6Ga6G9zCujOAtgeYLi80VCWY++MCaIXV0RYouRtupW+yAu3/anIL48RK74Ac3s3x9xq647oPHgGVTYgmVrQP+JeioTJI8tU75+OAL2Zxq6S12u6hrOGMXb4takahTJlTgjawOyj3vCA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796811696; c=relaxed/relaxed;
-	bh=ZSy/P0YKzepfwVOjC8y+N1u+0JwMC+Yj2ct56RHyeMo=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=gEetMnLKJxiRxjNhQeoO7UTSev2WpS2CBWhbkDG81pHVMQOryGYrsUCK88PJOazT1+XEVMIueabPKik2xBtl/E3T7x8U0nrNn+K0o3f4ZjhNftnPU8dOBILYT8E7h+1wW9vPDrkzYcdxQGh8R7tGIsep6IsnA/557yulp6grD4RQDLYHMuDNDYmjRFmnS1RwgTGUfOCNSjFRYQf7lhjUPSmrZurXVAIPDlBVxhQpuBdyaimJsW8uI1hEGBmrE2nAosbimzg+HhBxk5KTMvD3fpACMroOwGNokRAJ7t77ymD5Y8u1/H4GkB15eQeff2VkJ3njRTNIihW3ldPIOG8lJg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com; dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uOk2AZkI; dkim-atps=neutral; spf=pass (client-ip=185.171.202.116; helo=smtpout-04.galae.net; envelope-from=thomas.richard@bootlin.com; receiver=lists.ozlabs.org) smtp.mailfrom=bootlin.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uOk2AZkI;
-	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bootlin.com (client-ip=185.171.202.116; helo=smtpout-04.galae.net; envelope-from=thomas.richard@bootlin.com; receiver=lists.ozlabs.org)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	t=1796814129; c=relaxed/relaxed;
+	bh=dYaGGbz6oFXbJBrEt90pwss70MkXEhdWxyf7/JiQnOk=;
+	h=From:Subject:Date:Message-ID:MIME-Version:Content-Type:To; b=NBQaI6fNNRkXn7ucYqa+9kyJmR6CB4cjIgUIZUIKgrWXnmIbXuD3Wi6WSi5wsN4y5d6Pz97agHT/lgi+h9tegSYlgELzIN/dANg2A+F6lewgqLgx5UxjKBDAo50UZ7MmoROZPwQBWXv2NoMBlItXrbDTXDdHL0nk+kcx77ZewBiMqnia/VfKPo9oVYJzxg70CFoXohmgkweFjB+ySyLCRBIUKLE6O+M0+vL7kQXsbrPx4voeJvr7BJdQjAlu91lvWk8r8KUFaJIUFs2/0PeG7N439jqW5W9pLyI8QwyJg3XHl71+LMn2Wfl0dXW6fAUBfYpciZuEjVNBrgrys3EBKw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; spf=pass (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=billy_tsai@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=billy_tsai@aspeedtech.com; receiver=lists.ozlabs.org)
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jksM24pBkz2xlk
-	for <openbmc@lists.ozlabs.org>; Wed, 09 Dec 2026 21:21:33 +1100 (AEDT)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 21A5BC08CA3;
-	Wed,  9 Dec 2026 10:21:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 09CC1601DE;
-	Wed,  9 Dec 2026 10:21:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0419911ED0890;
-	Wed, 09 Dec 2026 11:21:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796811683; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ZSy/P0YKzepfwVOjC8y+N1u+0JwMC+Yj2ct56RHyeMo=;
-	b=uOk2AZkIiuhFizqFgg4Kb4tLzPOzoGtjdOW16kdttqU+qNild4ldEAlywlKZemCZQ5XpmZ
-	ZlFuemJzursQVgFvBJX1UXpljPV+1q2UScnzbn6oE3W3lWH/oP07gWczEWgkBGKTl80uCP
-	BGJNfxSRhoLam9hgFPfr84ZiABK4pZc9r4bLUb1afvKwFrn0bftq+dtrOROfayO+gyO5Jt
-	IUz5uY65qYSAg+M68ti0SbhnkD8gybsHNKgVxN+XiWmQFpsEUzhgbQKfXafRXeEyJs6aCY
-	FejARa8DlSdcQ0rp4IYVDqnV841kvAefi+8UxXyBqWSsSJIY9OIF1WmF7210/Q==
-Message-ID: <747cf809-3b0e-4718-a223-3f57cd2d48f5@bootlin.com>
-Date: Wed, 9 Dec 2026 11:20:58 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jktFr3kjgz2xqv
+	for <openbmc@lists.ozlabs.org>; Wed, 09 Dec 2026 22:02:08 +1100 (AEDT)
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Wed, 9 Dec
+ 2026 19:01:52 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Wed, 9 Dec 2026 19:01:52 +0800
+From: Billy Tsai <billy_tsai@aspeedtech.com>
+Subject: [PATCH linux dev-6.18 0/3] iio: adc: aspeed: Backport AST2700 ADC
+ support
+Date: Wed, 9 Dec 2026 19:01:09 +0800
+Message-ID: <20261209-b4-adc-ast2700-dev-6-18-v1-0-cd52c6a2b76c@aspeedtech.com>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -59,105 +45,61 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
- the drivers
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?=
- <u.kleine-koenig@baylibre.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Ajay Neeli <ajay.neeli@amd.com>, Christian Marangi <ansuelsmth@gmail.com>,
- Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>,
- Andi Shyti <andi.shyti@kernel.org>,
- Abdurrahman Hussain <abdurrahman@nexthop.ai>, linux-i2c@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mediatek@lists.infradead.org, imx@lists.linux.dev,
- openbmc@lists.ozlabs.org, linux-omap@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
- Nicolas Ferre <nicolas.ferre@microchip.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Claudiu Beznea <claudiu.beznea@tuxon.dev>,
- Michal Simek <michal.simek@amd.com>, Jochen Friedrich <jochen@scram.de>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>,
- Paul Cercueil <paul@crapouillou.net>, Stefan Roese <sr@denx.de>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
- Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>,
- Aaro Koskinen <aaro.koskinen@iki.fi>,
- Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>,
- Heiko Stuebner <heiko@sntech.de>, Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
- Alain Volmat <alain.volmat@foss.st.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Ard Biesheuvel <ardb@kernel.org>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
- <179673403185.1250497.15124791351020476700.b4-review@b4>
- <axkmC28zw2eCITcj@monoceros>
-Content-Language: en-US
-From: Thomas Richard <thomas.richard@bootlin.com>
-In-Reply-To: <axkmC28zw2eCITcj@monoceros>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPU0GWsC/x2MQQqDMBAAvxL23JXstrXRr4iHaFa7UNKSqAji3
+ xs8DszMAVmSSobWHJBk06zfWIBuBsa3j7OghsLAlmti2+DwQB9G9Hnhl7UYZMMaySE1LsjTTYO
+ /M5T6l2TS/Tp38NG47uZyK3LQn+cfMHz+T3kAAAA=
+X-Change-ID: 20261209-b4-adc-ast2700-dev-6-18-198de58fba32
+To: <openbmc@lists.ozlabs.org>, <andrew@codeconstruct.com.au>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796814112; l=1451;
+ i=billy_tsai@aspeedtech.com; s=20251118; h=from:subject:message-id;
+ bh=CrFAtRVjE8PMjZ3OQMTOAFLVQHkb4rilLfVdZfo0LEA=;
+ b=I7mqCDJ05cp88wGJmqVhOwKtSbMRHrOejHWjy/F1k9rr2iASnZq3zJeLW0QvJGWqOiv5Cz5eA
+ c8ZG1Na/FQDCzU7Jhi16gVvKLP0+FCP+651lLcrdWoXXPWwHT/a3AF/
+X-Developer-Key: i=billy_tsai@aspeedtech.com; a=ed25519;
+ pk=/A8qvgZ6CPfnwKgT6/+k+nvXOkN477MshEGJvVdzeeQ=
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Uwe,
+This series backports the AST2700 ADC support and the trimming-data
+SCU lookup fix to dev-6.18.
 
-On 12/9/26 11:07 AM, Uwe Kleine-König (The Capable Hub) wrote:
-> Hello Thomas,
-> 
-> On Tue, Dec 08, 2026 at 01:47:11PM +0100, Thomas Richard (congatec GmbH) wrote:
->>> [stripped 6 lines of commit log]
->>>
->>> [stripped 99 lines of patch content that is irrelevant to this mail]
->>> diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
->>> index 164be9b99eb3..5f599637275d 100644
->>> --- a/drivers/i2c/busses/i2c-cgbc.c
->>> +++ b/drivers/i2c/busses/i2c-cgbc.c
->>> [stripped 52 lines of changes to i2c-cgbc.c]
->>> [stripped another 749 lines of irrelevant patch content
->>
->> Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com> # i2c-cgbc.c
-> 
-> It's not helpful to keep the complete patch (touching 24 files) just to
-> add a R-b line for a single file not even near the reviewed file. Please
-> strip your replies in the future, that saves precious internet bits and
-> (more importantly) allows all the readers of your reply to quick get
-> your intention without scrolling through over 800 lines to find your new
-> content.
-> 
-> If you want keep the diff for i2c-cgbc.c that's fine for me, but the parts
-> that you don't refer to should definitively get dropped on reply.
-> 
-> Thanks
-> Uwe
+dev-6.18 already describes the AST2700 ADC nodes in
+aspeed-g7-soc1.dtsi, including the aspeed,trim-syscon phandle, and
+carries the binding change that adds aspeed,trim-syscon from the stable
+tree. However, the driver only matches the AST2400/2500/2600
+compatibles, so the AST2700 ADCs do not probe.
 
-Yes I know, I just did use b4 review and it did not strip for an unknown
-reason, because usually it does. Sorry for these useless 800 lines.
+Patches 1-2 add the AST2700 compatibles to the binding and the driver.
+Patch 3 makes the driver read the reference-voltage trimming data from
+the SCU given by aspeed,trim-syscon, which on AST2700 is SCU1. It carries
+Cc: stable, but its Fixes: target first appeared in v6.19, so it will not
+reach dev-6.18 through the 6.18.y stable updates.
 
-Best Regards,
-Thomas
+All three patches apply cleanly on top of dev-6.18.
+
+Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
+---
+Billy Tsai (3):
+      dt-bindings: iio: adc: Add AST2700 ADC compatible strings
+      iio: adc: aspeed: Add AST2700 ADC support
+      iio: adc: aspeed: Use syscon phandle for trimming data when available
+
+ .../bindings/iio/adc/aspeed,ast2600-adc.yaml       |  2 +
+ drivers/iio/adc/aspeed_adc.c                       | 59 +++++++++++++++++++---
+ 2 files changed, 54 insertions(+), 7 deletions(-)
+---
+base-commit: 3726eaf3f7e7287041ba228fc23d560acfe807b8
+change-id: 20261209-b4-adc-ast2700-dev-6-18-198de58fba32
+
+Best regards,
+-- 
+Billy Tsai <billy_tsai@aspeedtech.com>
+
 
