@@ -1,82 +1,59 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE37D606A31A
-	for <openbmc@archiver.kernel.org>; Thu, 10 Dec 2026 01:50:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5219606A31A
+	for <openbmc@archiver.kernel.org>; Thu, 10 Dec 2026 02:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=ir5aCYZ0
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=iCjjs52R
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlFz64s3Vz30Lw;
-	Thu, 10 Dec 2026 12:50:42 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c110::3" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796867442;
-	cv=pass; b=h/cdohPew5s4kegP6FLGFIXDj65yJJhrHamscNTjxUbg3O64WL5w5SQYUFb2xNO7S9gmZ7Ys8JYdUsenvUQTD20fPq1NX902tFmrRwWsRjM8PASJ+MRdCgvoR6wBXjTkWbiXEN87X0BvLacjre1K1AkIyqSTlP+dHWAvRp52wNyQsUE3sfPujrEHqB86Pr1/UZo4AoBlsK1pvq+NkwK9ckeJq7T8xXr4SC3PbrR1+8tuDqAhNzmZ6iLwDtGG3VZEK+CN7CIy5yOY+NAaW5JoQq6nCojjR0NOSrr0MssRxkUMVtCa/eYMbZqxZxaJn5m1Cu7LMwMTthlly2M3P3nVzg==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796867442; c=relaxed/relaxed;
-	bh=meKj9I7PXeCCkPP/Wh0hUQn0cj0aCIc0ACmwBd/gQHI=;
-	h=Message-ID:Date:Subject:To:Cc:References:From:In-Reply-To:
-	 Content-Type:MIME-Version; b=EmSpEu9zolmzJJaX/K5Fk223olaDkrlZuLQZtTNJmuOQ/OfTnY9+r4g1+uNK2mpikMNk4gSLO9OJcNDOcKCQG4xLPqJBlI+N7SQtldDLa2YLcYda1IjPkS59AtnED+jlryzNMrDcdsoqskazd5Z8yDzfLvHXYQSAn67tSTZ7xf7sP7bMaR6JRyefPbgIsUQ4VPhaGq3+KrueSgDIlKEHu044zTtGy4e6JD9TOGkdIzCzFxjCaWAIYBxjZfmXVu330Q6+3FlKPU7Z6qk9+Zf1o4K0w2UpAv7xMKqk31yFrzHT+I4hhMiR8ILSxzfUxUra8a72ilMGp6/as2xdYpVfmg==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com; dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=ir5aCYZ0; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c110::3; helo=bn8pr05cu002.outbound.protection.outlook.com; envelope-from=syang@axiado.com; receiver=lists.ozlabs.org) smtp.mailfrom=axiado.com
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlGJ63F6mz30NF;
+	Thu, 10 Dec 2026 13:05:26 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.29.241.158
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796868326;
+	cv=none; b=E9hBKataJQSNI2rcNe6RuiNcMU9Jh5Y88l9vUqN200j85jZD2MkDY59hO9gYnDOre1eRQ3NIB/YWA54dt5pV5cfg1LfiJa6fM67hUfpsnEJKDg9qK7QUrtJLm0k/3UBXWJF+I47gY6Ft0eWhcQhyT/4YKn+iz79pY+wDxgaDM07WIxVubtpuXYvzjWpBmmxLD16KJXUrAbK1WhGgJzVb+eT3dkRUWLPNGf7dVue7RF9cSK/ztZR2+qrm04WSQbqqM7sBtvAfhXWR6dVj/50DDh2nbJ9ILNDkPq0fIvtfjke30QtmpfgIcoECATXcJ2mrM/HKP+WB8y3iW+7Ee03z4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796868326; c=relaxed/relaxed;
+	bh=UITe27bVO2g6iRGbxMg+BHaQSx3lhgagQvxiU7YVWCg=;
+	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:MIME-Version; b=BqYSD80zMuIIlEWPyfA4wxAMWCH/NAj9N2PZOjyORPIhY6fR5W5/aHoHugJVHjFX7VfgbJa5JyS/S8M6gxhIIKkGIZWkNTGcLNDaUutqpzdzbugScxq+d2XqGQ9cu/WAmO9NYtSE1R6Jcr28jvO5hfMPG5XdqB1/jTYOdHpp+4jx5LRxLf7cW/e6MDydUp+1KQ9Fm8zL6ahFpxSsU7VYuISqSE/pivVERZbQ8zc1uWV7qrJKvaSY+IsMGMjFzlLTZVwJCw/mTWLqndqa05OY6uKhWJq6B8FLoW4/EMG91OMo4SwKDyzEboGX6QmSieMyOyjzZJnSiKrVWP16yDsJ8w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=iCjjs52R; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=ir5aCYZ0;
+	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=iCjjs52R;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=axiado.com (client-ip=2a01:111:f403:c110::3; helo=bn8pr05cu002.outbound.protection.outlook.com; envelope-from=syang@axiado.com; receiver=lists.ozlabs.org)
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azlp170110003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c110::3])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=codeconstruct.com.au (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org)
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlFz50ftfz2xnW
-	for <openbmc@lists.ozlabs.org>; Thu, 10 Dec 2026 12:50:40 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Kt7vhdn1ksSh8tjq39TjYTiUIGtFyRNxWIKSnH9qwC+Ngxn5LpVAYL1XdLyUiEz1PARTxwFULaywVKUkJ8qPz71YBTqOFYVYGSLVZZgiDlHcjHZHwQQIFdSBM97volUBATdixyGbmB6nuIwZxrdZ8Ct9aSCV/i/JE7kfecrS17PmTxZG3bauFriVS06G9qg3+0i5Od9l7N/O9wDP1PF8ZfD4EjPuJgBqq+z8/q6T6X4+nnl2aBCVI5mTx7/c4nd+SCQ09EIJxiqGkLfJg+AHnqHGV2lt0yu/4UWyNQtuahm5VFMPKisLmRK6JknxLVX7K4KYbxlf3vUHcFa3YFI28g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=meKj9I7PXeCCkPP/Wh0hUQn0cj0aCIc0ACmwBd/gQHI=;
- b=lXMfb/zCc3IkkzOkrTpfGIrCjK2qdpEfk6Rr0CvqNOZZ6dh1EFWsr0xux5bggPKBXpi8b8aRHLMYM38Ywd9OQOIx+llI2E5h3xMG1VNVWzwZUOxKbh0v2bPkgjIU8Q0wAfGdeGgq3vwpUTrEObtUxiHhFPjfvf3VX5rl8fjPiNbELAX+bGf6dmIKLBIHPAIpZavTDOrma8NFqZVwmL5fT51dsTRfowcHcEK1Ag0q2b+oii0Ye/LBf0Reg72LvfJmHf2iGhomVmufJ4Ry6tjEpzyFcXSCrX0qu92F3uy4xnP2T7F2A/H1f7tSYLCNK3Mh+Ifyy9O/967P4TIUA6bRnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=axiado.com; dmarc=pass action=none header.from=axiado.com;
- dkim=pass header.d=axiado.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=meKj9I7PXeCCkPP/Wh0hUQn0cj0aCIc0ACmwBd/gQHI=;
- b=ir5aCYZ08A78k59feBeS0nroiIhifQDqF9wo2FISqMiGVqYKlmCAG/9Yr9E321XxWH7Ql+XKZLRO4fLTwZS5SK2X9kDmLKCwHeW0ca4WXvYGUiQxy8sHvS+xTatmdrWc1Mz3QHh9scaxuExXxLiAzHCtIdDO7E0CqvJZrmgeB4Fzd8F6d9ri27GkrtwTMUehMQcQs+Mw5VXPJLRaK6NETzci+wBGZzrf4s0k5W6nUdJzKBl8Djt3wmzG1hj7kCqEpkxwjqqfSojXRflDC17b2MM2L11svdQZox9nIfqZWrTvicx8+29u/B542vPwGHEzW+yAMlgtcy23SV3EFACWcA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axiado.com;
-Received: from BL1PPF1B62FD55C.namprd18.prod.outlook.com
- (2603:10b6:20f:fc04::d8c) by PH7PR18MB5284.namprd18.prod.outlook.com
- (2603:10b6:510:242::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 01:50:22 +0000
-Received: from BL1PPF1B62FD55C.namprd18.prod.outlook.com
- ([fe80::540e:2ef8:7161:142c]) by BL1PPF1B62FD55C.namprd18.prod.outlook.com
- ([fe80::540e:2ef8:7161:142c%5]) with mapi id 15.21.0688.010; Thu, 10 Dec 2026
- 01:50:22 +0000
-Message-ID: <38c84236-20a2-474a-8e41-5736fc18af68@axiado.com>
-Date: Thu, 10 Dec 2026 09:50:15 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] dt-bindings: i2c: cadence: Add Axiado AX3000
-To: Rob Herring <robh@kernel.org>
-Cc: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org,
- linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, openbmc@lists.ozlabs.org,
- Conor Dooley <conor.dooley@microchip.com>
-References: <20261208-axiado-ax3000-cadence-i2c-support-v4-0-88e9e6f020f3@axiado.com>
- <20261208-axiado-ax3000-cadence-i2c-support-v4-1-88e9e6f020f3@axiado.com>
- <20261209154913.GA2774510-robh@kernel.org>
-Content-Language: en-US
-From: Swark Yang <syang@axiado.com>
-In-Reply-To: <20261209154913.GA2774510-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TPYP295CA0042.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:7::20) To BL1PPF1B62FD55C.namprd18.prod.outlook.com
- (2603:10b6:20f:fc04::d8c)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlGJ55DXzz2xqv
+	for <openbmc@lists.ozlabs.org>; Thu, 10 Dec 2026 13:05:25 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796868325;
+	bh=UITe27bVO2g6iRGbxMg+BHaQSx3lhgagQvxiU7YVWCg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iCjjs52RoBaFHmavvC23kVUI9RUMLU4WrJ/5LARi0ZVKt1Dq3X7PvSjVWnd15IcTs
+	 quhdyiKTji9Kg4FOpLYaN4+8IHv078EVyN+mRian1W5HqcUojaiEqHMQR91tMRdd4z
+	 aDj2eUD48p26yOxdGfbA84Cz+n1LiiWUfYPqQb94WS4s05Csk+yMpSKXmr8zLWUL4o
+	 ShjtIKKiHxFItDkZZQ4RdrjBizlWRmevePSnUisR2NVH7Wf+stQI642hErSIv3nRzK
+	 xa8VADecKJwML/S2puI8hRJK1bzmxP4+ZHAy+p1rY9XrDzlJWDSjf52FoBkWZmspW3
+	 jLu2+rLBLc0bA==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id D70A16017F;
+	Thu, 10 Dec 2026 10:05:24 +0800 (AWST)
+Message-ID: <d0e64e980eb129dc08b341426d685751a5574c26.camel@codeconstruct.com.au>
+Subject: Re: [PATCH linux dev-6.18] i2c: mux: Release mux_lock when parent
+ lock_select fails
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Kenny Hsieh <kenny_hsieh@jabil.com>, openbmc@lists.ozlabs.org
+Cc: eajames@linux.ibm.com, joel@jms.id.au
+Date: Thu, 10 Dec 2026 12:35:24 +1030
+In-Reply-To: <20261209053800.2476129-1-kenny_hsieh@jabil.com>
+References: <20261209053800.2476129-1-kenny_hsieh@jabil.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -88,101 +65,33 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PPF1B62FD55C:EE_|PH7PR18MB5284:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5a3ffc75-da5c-44fa-4b11-08df565ff39a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|56012099006|4143699003|18002099003|22082099003|10067099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	d4WqzkcsTRPp3ctQQ9n7YHeq5sgFMFqNDOT/ZLay2f0HO02HNKWiU9JFMAf8vrsZg49yXSLEm717/o6yYf4NesI7Jct8UXUMnmjqT1hPBEjpcm/GBFmPNnNXKobDxWRVQKaDiKMC4qNLoYkVvbP+wHCqXv3cBL0tMgndg0Mwz1ewupmqZm01slUBmBZqR8offleVDzzEgAOB3+e3yfwcq3l2KiBWGmqsH8N+PdVUwDCfpd8xV10+y/QFgYkgELYHfUNsErPmMzqk2G30ly7X4Y2gmKmyr/80+13w4K/3xaE0WvOrSANmYci77TKx36lQhVJWS2QWL9xCFBx0l8ReIz3ruCBVGVjRriidcSem2ZeQDlMl+gJut7vqfyXqY+ztrk1RH0O0uFY/7d42y9r5KTuNYHwhlQRpnUgTdcQBVbS5BKERauA1VnyH/uTyRG3WulbY4j94TPjZ+QgHTwJXcu4vvWjSNrcGs0S6IwURbJdriz/4530VS7iBcuRZTHHK5Z1w6HCmEmYeionS738C0BvlS7XLASAPwhtoS0aUaA19e6Q+pfDIuas3EwXdy67vuqKDcks4wb9GrpqR+svg1BN7YsZUkGdQOeu9WpfC5whrrfe2b/7yQhyelfo6F0k8QfmWi9H5yVokjGeNatbe/ujYG/zLHp2CSVGBDlC3Ow4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PPF1B62FD55C.namprd18.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(56012099006)(4143699003)(18002099003)(22082099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?YTZWN1pGUUF4QWlOdnNHOFMrV2orb05Vd2VPdHdLTU5yNlZwMDBwTTBSYXI2?=
- =?utf-8?B?bTRzUTA1ZkFVN00xeGd0a25PclRyVCthRDhPdCtlWHhaSTlmdktGZkYrOTMx?=
- =?utf-8?B?MHQxY1M0cE9GdWphcnA2ZExhRVByZ3BQc2wxWStjcXpBQzMyYmNObUdWWHo4?=
- =?utf-8?B?Y0VrTWNCUWV0TkdvOXhyRktLVFU0OGhkVmlSa0MvbTVGRUUycHpXVzB5eWln?=
- =?utf-8?B?Y1IxOTRoOFhXdXNjRmpiZkRWc200WGhmYWJkcWt4NldaSm9tSzVsM0pNMzJ0?=
- =?utf-8?B?aEpIVnBxTDdIVnJnS2dua0J6S1dtdWV2bVB1ZVhBZHlzOHltZFJ1RUtBdVIz?=
- =?utf-8?B?L2R2OXJvaVpXLzlKSE9EYWw4dk5LUUdXVEROUFdXWFZwZFJEeTNSYmVNV3FP?=
- =?utf-8?B?STZFWUNEMnhSSmxVa2xQSzdCUm1SSzM3Nk43UHBYQitoNWNHMk8vcm9aeU9h?=
- =?utf-8?B?TEtVRmM0ejRSL1lwU0UxanFaWWtML09sYXNlZDlMbGhpR1czbFI2UHNGR0JF?=
- =?utf-8?B?SzV2Z0gzdThOTVU4MGV3dEppOXJVQzVRQ3JweFpTa3F5b1B4TVB1cWtrQnpN?=
- =?utf-8?B?QXhlQy9Pb09QbEhkYjkyMVp1SDAvQWJHeC9sdXY0dmlJeURiekcwejc5bk9Y?=
- =?utf-8?B?SXFRY2NHQ0lUTmpsdU5xT2o3YzRmcWw2NGw3YmllbWxwZHhCZmZKNjdhQjdI?=
- =?utf-8?B?dFYybUVsTmcvcXA5N3lZVEVPMS9OVEVXaW8yaVpkdzQ0V2VNZk11RWpGNFZi?=
- =?utf-8?B?bEEvd1I1SlBQc2JkSHJJTEI2K1gwZi9HdEpFWTdIclVSU1NGeWxaS1hsT3pS?=
- =?utf-8?B?bkJzWFhFU2ZJdnlndlUySjZ1WEVQUDNPRHBPckJvUmM1azJxU0ZqZVc2RmNS?=
- =?utf-8?B?L0tmcXBXL3NHY1F0UkxtK04zTVJuSk82S1BJZ1B6NEcxSmxJVmh3TnhheTNQ?=
- =?utf-8?B?bUh2dngzNWhHQnVDVUJxOUJlRnhpeHVsMGp1Z3d1WEI3ZXdBLzNsazF5TlNh?=
- =?utf-8?B?cDYvTk41VmZEUEhoZ24vQ1lkWldMOTU2anNBZ1lBUUhtYk10dkZrdkd1bVFa?=
- =?utf-8?B?QkluVkFUdVUxeUxVOHBRS1o3Y2tERnQyVjNMUml5YWtjQTJiY05oczVzOFps?=
- =?utf-8?B?djNocERGcnZ2MzAvMkRCUmVGelg5WlhtTmprWktYNm9pTk4rWHNLWnpnWk5M?=
- =?utf-8?B?NmxKVHJyM1FmZGh1SnluY0tLMlRSMmppVjhxRHFhR29PYks5TE5UZ3V4WUJi?=
- =?utf-8?B?RHpVZEZWMXhtMWFidTNCMDlOSkRSYkI5WEg5VFJEc04xWGZHblorK3BSRkdO?=
- =?utf-8?B?UC8ybnZRQ3NGR3IxZG9uYUtISG41bldMdnlERjB6NXBHczFqTUdFaWtINEx4?=
- =?utf-8?B?ZkR5d0N6d1RyNVNpdFdUSEdqR3Z2Zm9VNUlIc3N6ajc1dkk3YmFMbDU0ZzJW?=
- =?utf-8?B?K2k4aCtjRURLaXdqVERWdml6RGtFN2o5WGI4dit6UTd2ZHNCcjhudG1CWDdh?=
- =?utf-8?B?dWZOai9oYi9sWTJyUHpXRnVxbW1BRmpROWEvaVFMUWlWdk9pbmQ1SXNyanZo?=
- =?utf-8?B?OEh2YWRWUVVHYndhWENwTVFvQkQ2Z2N5bTFwekpKWDQ3WWdSMFFmbmR4VVhE?=
- =?utf-8?B?YS9nWnhGUDF6R0lQNFRsMGFpY1I3R2JpUlcyTFpYcXRYT1U1YlJqSXZ1Qm1r?=
- =?utf-8?B?UUV3VzFoUFlDcjBROEdLdjI5djBVaGs1QWV5UG1RakhkK053bkJHNlJhakNV?=
- =?utf-8?B?TUJlNzl2R0V5MVhuR1hPL0NON1lQTzlNcUl2aU8rZklpTTFxb3pWMnNYN1Vx?=
- =?utf-8?B?elpnVWtLRStPQXhxTy9XUEV2dCtRSldCNFRuWFI4YjdtRzlzNkt4c3A2Mjha?=
- =?utf-8?B?RC9EVGU1YVAyd3g5MU5wZUxLOGg4SHl6VnRuOTlIMmJpL0ZkaHRZa3ZwK0VR?=
- =?utf-8?B?VlFWcW1sWVlHZzk5ZG9pZVpEckkrNjJSZ3EvYnVsL1VKNGhtV3p3dnJVY2ty?=
- =?utf-8?B?YWdDRXE3UVhGY25xWE9GVnp2V1VXRFBWVENuS2V4QWxlUEQxakNES3M0SWl4?=
- =?utf-8?B?UmNnWWo5bXBRZCs0ZmUyQ2hjMG4wRDJhT2ljTWtpdVh6aFZkWmZhc0ZxTWhz?=
- =?utf-8?B?c1FLckpzWFpTdE9EMW0zeVBza1RJbzNSMWFaQnN2MmFVQmlpbzJqNkNkN0Uy?=
- =?utf-8?B?d3ZsWXZwdGhDK2VRaEJUMlFiNXNheUVVOWxoeEhNQzNVdzRCRGFpTXNzUy91?=
- =?utf-8?B?Q0lscXVOWHNrQmg2djkvMkJXbXhBMkptSjluS3BLNVlMdDNheUJUOHNCS1Z0?=
- =?utf-8?Q?iN9FZhlITiKj2NRk54?=
-X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5a3ffc75-da5c-44fa-4b11-08df565ff39a
-X-MS-Exchange-CrossTenant-AuthSource: BL1PPF1B62FD55C.namprd18.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 01:50:22.3581
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: M/IUZkesBBd3n+z1roTTYktJCTWOsGFfiJLUUYz9JrmVN/xI5A6Xsg8pARoj7DY1z1aWnEOGU2EaeLmG4NW5WA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR18MB5284
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
->> +          - const: axiado,ax3000-i2c
->> +          - const: cdns,i2c-r1p14
-> 
-> Combine this with...
-> 
->>         - items:
->>             - const: axiado,ax3005-i2c
-> 
-> this. IOW, use an enum with both compatibles here.
-> 
->>             - const: cdns,i2c-r1p14
->>
->> --
->> 2.34.1
->>
->>
+On Wed, 2026-12-09 at 13:38 +0800, Kenny Hsieh wrote:
+> i2c_mux_lock_select() takes parent->mux_lock and then calls the
+> parent's lock_select(). If that call fails, the function returns the
+> error with parent->mux_lock still held, and no caller releases it,
+> since the caller only calls unlock_deselect() on success.
+>=20
+> Every later transfer through this mux then blocks on parent->mux_lock
+> forever, and a later transfer from the same task deadlocks on itself.
+>=20
+> Release parent->mux_lock before returning the error, as the error path
+> for muxc->select() below already does.
+>=20
+> Fixes: 75a2309ac814 ("i2c: core: Add mux root adapter operations")
+> Signed-off-by: Kenny Hsieh <kenny_hsieh@jabil.com>
 
-Thanks, Rob. I'll combine the two entries in v5:
+I can't see that you've sent this to the upstream i2c list. Please do
+so, as I only take fixes into openbmc/linux that have first been
+applied upstream.
 
-        - items:
-            - enum:
-                - axiado,ax3000-i2c
-                - axiado,ax3005-i2c
-            - const: cdns,i2c-r1p14
+Thanks,
 
-Best,
-Swark
+Andrew
 
