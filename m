@@ -2,53 +2,67 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1929606A31D
-	for <openbmc@archiver.kernel.org>; Thu, 10 Dec 2026 15:54:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09652606A680
+	for <openbmc@archiver.kernel.org>; Thu, 10 Dec 2026 20:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VMhTY48E
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ig7Xfx4+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlchj1DBhz30hC;
-	Fri, 11 Dec 2026 02:54:29 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796918068;
-	cv=none; b=bwCgaek755Hxdo5mimIhbCf4/L3Kr9T/RRaJ2FBncJzqH2FAD6H1X8cMyalk/RU7kq2i1+6N6awdPgj0DFfoduWy2yiioGewsrKF0tqRe5TE1oFAoVErHfh9SrSn3i97fRrV4Bj5Sow007dDzoNVZ2ULbs5ZO3RjaeonrA3IESTx0jww6yp2w6gOLRJmp0rghLpPcuTWeNyD5ri0ySWp5rT7DVNlhE6R1BVBU6EiunMTQx/5IWGO4A03GMkqRBvtfoZcyivwqhB6Vwh3UjkZJB1JCqdrdMzoTidFZM4IiH1zl7Ta1GvF/f14R/bbbmkbhst2DMMDElxr3TUiL54PEA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlkD475Pkz2xlh;
+	Fri, 11 Dec 2026 07:03:32 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796933012;
+	cv=none; b=HtMGAzBMMtxWKjPVjGWPdoLoJLU1EnY7uevXLqVhtemDXk1Zurc9Q1GBCxiguGW2NCRzLhLai7lpU1KkMR+tKxFFDshcp2k+IqbgaMpaOovXudtgWaHCQEiWPpYhoXoFI6gucVKZ0hdpKkogngDeoNmoYDt8r0RG3slY/Zfyj4YwNz5/il3PnI2Oh/1p8EF/RtRAmQ8FqT7Lbu4xbw33B8G2Qn0D7V0T0QU55QEMQslISO5otjtCeLPsmxN6SRaZJqAvLo6SNpupcKkMDJCgcBBlWCuQbEtRGCw55NOOg4w4vPrNjLSUJgkwbjUnoX302N6VsaBtBRoiZGQW4NE8Rg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796918068; c=relaxed/relaxed;
-	bh=xc0yRcPVBXT+KV1Fxy9J4Z60SbR7fwZiYRyhRA2V+SU=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=i48GRWe1CR1wbMEhXv6+RcVWr1fL3WtrvkiLfKFAm4gzNNMqmPk2jLmgf6QFIQjkCW4e7fhblt3NkoNFapDo4/D7P23KECRM5B8lYNlkSk0crJGklEOVemT0/n6lgLUxFcNOAaIDcVwiFxzYjjrRU7wl+/Oppctgf7f2W/H4lWbOUZ1ImlgAy1hXniiLISOybslUXHhEY8VQqFrR9gbiwL4URSEvohIty6E5ljZStTJLGpFHkuwW9QA2tp9rbCHcphHzoAoSaLoew0BTnQ3IGwo7KA+TtC3No9H0Aw1sdh3wBSAlM1xVVej8cT+i34SRlfEINbBJb7ZsAqFA5NAPmw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org; dkim=pass (1024-bit key; unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VMhTY48E; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=gregkh@linuxfoundation.org; receiver=lists.ozlabs.org) smtp.mailfrom=linuxfoundation.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+	t=1796933012; c=relaxed/relaxed;
+	bh=8sn3fOZFYX2z48ygplRcOzja42C4WTzbgE7GhXO7OEI=;
+	h=Message-ID:Date:MIME-Version:To:From:Subject:Content-Type; b=KgmApTXKm444NORGGc2i4I2BG9ApU9dAqKdvSk6sCfRZV7N0qrAFGDliq9KNLUBXZXGdQKcWY1OECICfcK1E0kqmmQuhL6G2/79w8HDxXBXsmWzQUlA7CJYuhgFhRe9+ptJNdxW2QKXKvuwRbQR459y2bHWwHRgyFj2docwZcbVuDnilH4cH7g6M+53ef/yPStyISJO4Qy7S8xfWsiurJc/IEFmEFWbTvtACXKPFW1ZdGVRHaQPjdBFT3L5u6roIxn+t0Qi++NZYFAs0mdOoJs1chchVFABCto3i4vl+zIBIu71r2+/Nk3iLbYXFmPJN5xh9EXOEFTEhpDxTP1hXqg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ig7Xfx4+; dkim-atps=neutral; spf=pass (client-ip=192.198.163.14; helo=mgamail.intel.com; envelope-from=jason.m.bills@linux.intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.intel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VMhTY48E;
+	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ig7Xfx4+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linuxfoundation.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=gregkh@linuxfoundation.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.intel.com (client-ip=192.198.163.14; helo=mgamail.intel.com; envelope-from=jason.m.bills@linux.intel.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 64 seconds by postgrey-1.37 at boromir; Fri, 11 Dec 2026 07:03:30 AEDT
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlchh0Fqlz30Wh
-	for <openbmc@lists.ozlabs.org>; Fri, 11 Dec 2026 02:54:27 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E6F9940686;
-	Thu, 10 Dec 2026 15:54:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C1E1F0092B;
-	Thu, 10 Dec 2026 15:54:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796918064;
-	bh=xc0yRcPVBXT+KV1Fxy9J4Z60SbR7fwZiYRyhRA2V+SU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VMhTY48EkyenfyiM+FRoYxnzsWawdlAbc1Mzmra4yNEKLCngesMVdlRs1lM+NEDgt
-	 w9KL1slzRi7Ppv4I/sSISkmKv9VS+QjkjVy4Tlx/Z0y+5iXAQgrXeWHYcum9ikxCzE
-	 K9EXNxDyW+BLYlO4/YxfqOW0wxNUA2U2MO9vpzdw=
-Date: Thu, 10 Dec 2026 14:50:43 +0100
-From: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>
-To: "Winiarska, Iwona" <iwona.winiarska@intel.com>
-Cc: "openbmc@lists.ozlabs.org" <openbmc@lists.ozlabs.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [GIT PULL] PECI changes for v7.5-rc1
-Message-ID: <2026121036-ocean-collision-6634@gregkh>
-References: <0a8aa8c84e0694d668242c06414782e989fa1056.camel@intel.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlkD22kYmz2xgv
+	for <openbmc@lists.ozlabs.org>; Fri, 11 Dec 2026 07:03:29 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796933010; x=1828469010;
+  h=message-id:date:mime-version:to:from:subject:
+   content-transfer-encoding;
+  bh=8sn3fOZFYX2z48ygplRcOzja42C4WTzbgE7GhXO7OEI=;
+  b=ig7Xfx4+Xh65A3ibPZD0sm/uXT8FHFSn7g9J6jhkAF2VZRgXr53ZQyW3
+   QTlfzMsQK/rKXLs6L8OCM2n39xCAZsFlv49BsBW9lsCSnuQGxOvSpHSpF
+   0v/Ti3kViHyFvCn63B47RaBl8kkj7+PFKyA7o2VXAVBI4II2kn9KZYogm
+   aUu5yi3dn96Pt4pcNLAMENOQtEpACHDL+M6ezzd3C0VdW08MuPXdaH9bf
+   IOnxGzNZZ61tMsH6phe81xKKtJL+2Vo2L/P/ffNtwLJyYFerkETBrNwkl
+   WRcsU4zwFZSoHo7O3WjU+xyOCJFWiC5MhJGaebwiLIZ0tB/VeUd2pfkkA
+   A==;
+X-CSE-ConnectionGUID: 0zu9tA0XRwea/JHzQ4UHXw==
+X-CSE-MsgGUID: cQFSK/WsRH+IVQyL8hQ9wA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5933241"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5933241"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 12:02:22 -0800
+X-CSE-ConnectionGUID: C2eqvuWETqOI7CY1Lz/vCg==
+X-CSE-MsgGUID: IYK3NtNuR8CoADKHwCBU/w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="17319996"
+Received: from linux.intel.com ([10.54.29.200])
+  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 12:02:21 -0800
+Received: from [10.125.161.118] (unknown [10.125.161.118])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by linux.intel.com (Postfix) with ESMTPS id 116A220B8CD1
+	for <openbmc@lists.ozlabs.org>; Thu, 10 Dec 2026 12:02:21 -0800 (PST)
+Message-ID: <51b5d2e0-14d1-410f-ba7d-5f2dd7b6dc95@linux.intel.com>
+Date: Thu, 10 Dec 2026 13:02:20 -0700
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -60,33 +74,39 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0a8aa8c84e0694d668242c06414782e989fa1056.camel@intel.com>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: openbmc@lists.ozlabs.org
+From: "Bills, Jason M" <jason.m.bills@linux.intel.com>
+Subject: libpeci rework for AF_MCTP sockets
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 09:10:46PM +0000, Winiarska, Iwona wrote:
-> Hi Greg!
-> 
-> Please pull PECI update for Linux v7.5.
-> 
-> Thanks
-> -Iwona
-> 
-> The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
-> 
->   Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
-> 
-> are available in the Git repository at:
-> 
->   git://git.kernel.org/pub/scm/linux/kernel/git/iwi/linux.git tags/peci-next-7.5-rc1
+The current PECI library, https://github.com/openbmc/libpeci, relies on 
+an Intel-specific peci-legacy kernel driver. This legacy driver is not 
+available in the upstream kernel due to the ioctl interface that was 
+rejected during review.
 
-Pulled and pushed out, thanks.
+In its latest processors, Intel has enabled an MCTP-based PECI 
+interface, which can be accessed using a standard AF_MCTP kernel socket.
 
-greg k-h
+I would like to replace the current libpeci ioctl-based APIs with a new 
+set of APIs that use an AF_MCTP socket along with some additional 
+enhancements.
+
+If needed, I can try to stage the changes with a build flag to reduce 
+the impact.
+
+Is there anyone using the current PECI library that would be impacted if 
+I made breaking changes to the API and completely removed support for 
+the ioctl interface?
+
+Thanks,
+-Jason
 
