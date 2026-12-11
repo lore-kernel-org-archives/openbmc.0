@@ -2,78 +2,78 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214D0606A31A
-	for <openbmc@archiver.kernel.org>; Fri, 11 Dec 2026 00:21:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AF9606A329
+	for <openbmc@archiver.kernel.org>; Fri, 11 Dec 2026 00:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qRtE6b5S
+	dkim=pass (2048-bit key) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RIWe0c1K
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlqxz6rCqz2yVP;
-	Fri, 11 Dec 2026 11:21:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::62e"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796948503;
-	cv=none; b=Afj5E4IIb7V9NG3qY5Eye633QAzAOk2W/agyCh/PTnM9mZx+RXT7Vwu5OMqG+zpPX2uXetHaGSnAM0sURyaDpK4vLlqg4l7laajP23eZ95wOJnLj4aHmtuPBL9wn4jDjfSKS6fveCsh0wPYAj+M6vJ7fgXAqqUVeu6PhPAL21q/H4de7D1ZBgi9X6Lz0M48i92f9CIHlzVfqe/D4xHjh+eeeNghQgux3ULDmHhryq9YOTMwJ5//cclQ4LImvCqh8dREJgzgWrkcnu3JM3zmCsVx5703t0FTgNUZfoJ20ELj2fanfMvVL5jMTE7nLcl8TuVY2kA7ORvnqW8sqDD8G+w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlqy03yjJz2ygm;
+	Fri, 11 Dec 2026 11:21:44 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::429"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796948504;
+	cv=none; b=eHvtKT1MLgcOX6YlXvjhCUpRHonIqFfY06jpK8O4/qom6BjVxYSm0ItCkKUrAlMoNGi2kkKd1nJkZNbAhLI1C6JNhnqcKS5YHwMw+D49QjBfCfcZMj9IsV0rJf49cRT/p59qBOoDihmDDBunsyvai/A+6eu3f2lK06Dyom+AKZo1nQgNis8S7s0zRsEMgAkjJY4oh4/sGfL2H8Ae6kOD5Qit1lklkEd2lNaKBBJQ69sUQdGJ0Hdg7j1GT8wu42h9ZL2wbXYNcP78uLfrVjP4aIGX7eME9FcMnkozDHtTsK9tpCZFoMG0l915R/ItGYzeAOyeTOMZlt5QM/w2AeIV/A==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796948503; c=relaxed/relaxed;
-	bh=3Bb4C8uqQZ0s5w7sxirLap+C+vNbQ0SoM4rzOThr+No=;
+	t=1796948504; c=relaxed/relaxed;
+	bh=MQq7P0Jzkcm8nxwrmyeStGo/184uefedAAnSlXPVymo=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=BQ/RRNH7VjnA8dfAtJQGlHt7nkd1QXb1JbL/zXT7eGhaf7KM72Zg1uh7b8Pu8iAZhWhdXHCcbWOFkwmVUz1RvNbe886UZOnObuDSNFXDbutuTxsgrT+dB7gsi66mK1ibE2rQZvk7zSTuxfQAR7wVmywe6I+TX8aV9YbGtCgeGtfY4jh6n+Mgyvwrdzs3544reZ104epnM5rk9AvWS5YvStKv2eo354zAqKNx/xM6RaX86jX4el/XTfA/i+Ot1QiH/9dvh/lbDSBApl2IUzSJUW9VMEl9IQA2t0YTJsur9Fdu8karf3MhonfBESepaVJBsgKcdGxVQvl8otesqftDuw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qRtE6b5S; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::62e; helo=mail-pl1-x62e.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+	 MIME-Version; b=bak+eshDkbm2FUcWmqFx3lBUzpbDpnS6UTFGA4ujU/eMzBAj6G3kRAfakmtuy8eDjd/rrbYjm4jDLQZm+2679B4p3Qg3xGbk38ywhrgSyCIjkehiAO9jahnvx01QQgLe6PjYTw3Ad/hkimDpoqjqXgsr2RzVMPWUSP7lnFcSPJzNzSnAFNpULg3dkS9Z/oTFuc6wrNC2N0JzgwMj2cQDV7R4iL1Irh+w18Bp8fXYRUBcQ4kjEzmvRl+usemMoULzTibafc1qf8awPst2+hvGisrGm+vChIQn/eTOTcQiesWl0hhZ7l3ba/qqpBFy1H7xfjs5depn+JWDZB83RXonDA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RIWe0c1K; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::429; helo=mail-pf1-x429.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qRtE6b5S;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RIWe0c1K;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::62e; helo=mail-pl1-x62e.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x62e.google.com (mail-pl1-x62e.google.com [IPv6:2607:f8b0:4864:20::62e])
+Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::429; helo=mail-pf1-x429.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pf1-x429.google.com (mail-pf1-x429.google.com [IPv6:2607:f8b0:4864:20::429])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlqxx1x5Lz2y2f
-	for <openbmc@lists.ozlabs.org>; Fri, 11 Dec 2026 11:21:39 +1100 (AEDT)
-Received: by mail-pl1-x62e.google.com with SMTP id d9443c01a7336-2f03920c477so2336925ad.2
-        for <openbmc@lists.ozlabs.org>; Thu, 10 Dec 2026 16:21:39 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlqxy5lG3z2yXm
+	for <openbmc@lists.ozlabs.org>; Fri, 11 Dec 2026 11:21:42 +1100 (AEDT)
+Received: by mail-pf1-x429.google.com with SMTP id d2e1a72fcca58-8b2382bf051so125267b3a.3
+        for <openbmc@lists.ozlabs.org>; Thu, 10 Dec 2026 16:21:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796948497; x=1797553297; darn=lists.ozlabs.org;
+        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796948495; x=1797553295; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3Bb4C8uqQZ0s5w7sxirLap+C+vNbQ0SoM4rzOThr+No=;
-        b=qRtE6b5SBD1KR4CQY+DJxOWkD0by1XaoIRSCn1paDdj8sS0kbIvQ/GF+Gbtq+s9n0b
-         96ENRVg17uto7h7CZ/Uf8JUEzTjz4pdGcSzZfiuXrP6XHJCqaIOaW4YMwVpyiwdzfgAM
-         8cyHBXDywAzwv6g+7ACkswBI77tHQ4O9YC9wEgssXrm0oQ0BVFXUCOjREOSwQvBjAyA2
-         jOSa9WT8gnagTUPyJ0z4scLAh3p99RJttXrgw5C243d4tbuSDO1FsYycbTT00t47geb0
-         DcqoU9WsohPwvoqnr2Yzl5glaM4ihxBd6+sDNj7bLwo7VIgyIj0dxFT6fBLh7PQiiNuI
-         vz0A==
+        bh=MQq7P0Jzkcm8nxwrmyeStGo/184uefedAAnSlXPVymo=;
+        b=RIWe0c1KMkqDNojVB1Y8xOhBJMBndskc7I6oUlQKpdas3x2P6YmU8SkdcdmaI2FA7X
+         zgeiDWq0EJX2VyGvlPY/Dey1hccnchx8hLq71stQ5FpjbqRcLhKJy+4zZe7OsBcb136I
+         6A1cq/q7r1Q6TixpPnvTaeJjxDsgBVQi0a/dCes7M3Ysdw4S2SJYYdc8lg8avvFLJCou
+         jjuycLumtfSNbCOXxHSsVL5am0g4MAT9yJeEL3e8e9KMGGE7m8kp5bPpI1bVf2IqWIWO
+         Aiqkgu/6su+nAfsUhyZcvYXWeXQSn90HSp0LVIVOW0cot74HXQ83B1ikyT8pv9gEkDTM
+         jHXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796948497; x=1797553297;
+        d=1e100.net; s=20260707; t=1796948495; x=1797553295;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3Bb4C8uqQZ0s5w7sxirLap+C+vNbQ0SoM4rzOThr+No=;
-        b=Xg+iSNmyJ5zkVyplXxxsHXTqRZkf15IJksw1vhQ4JQu6vJ7RTVof4GZIH02/+tTOvE
-         fYdv6PcDXNu5sPJ2khrSo6XEPpy9SuvML4tjti23yCrv0ZB/MnRpEP+SvgKX8xwSPKPA
-         Q69IAHEE5+Xn0pu0rD+51w93nrCxgEbWxSFS2Q3R8SW83W30oUXGJ3v75VkXLooaYy4f
-         qT1ReVPBtCwgNmH8DXsNqfETpbFkLBqG9Pe43NfoHn2ncCMow1AeLqp1DDQUdKL2JNEF
-         ruyFWu/rjhCU63Zi/L1JvbNcu9klfxVIKzpIipRKiqTXrUr5SFc6+jwO2TaJLRY1yzyb
-         SVLg==
-X-Forwarded-Encrypted: i=1; AL+hErGMqYLQIItirz90yh1Ck/s+gCh7tjulR0RwBjHorV/XM6aDJtbCb08vzSWCivqhWLFf631o/7xp@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGps5QI6Vx0vgCwq9jokh6aGsCfxfpCFtQ/KYFqktCmz92nma62
-	SRVFfaBpJdoJeZEwUpvGfq0xBYZcs1AcWT3DtgAqVHHEJQn8jLv2HauNvH8t00B87dg=
-X-Gm-Gg: AZFdTZcInw5gp1l9rKoY5M9k2sLqvEBx0cwSRYlOX1g53n7sFV5Y4U1W6l3uvr3Y1Zb
-	AipeZJsqF8bXCdunAVp3rG6lgQw0HdXtqHC+oYWCY9GvdsUUAvTiWN2o9yu/xBgJV+mUKmA9HPv
-	bePTw0eiO5eHr87DrDUm36sQzPpcRbFmWi5ITaDbTG2x5aFohgkOBXHPXKIv4CCPnL0xp64PliL
-	JhWxCoj8O3jivS3QCacNq2+McLl0Kx/9KskP6emXRu+EIFE5IUamBbz9B+lKcH6NfvDFr1p04Pz
-	cypWwYwH739v5glA1Ib4xytpdPJdUW3dO3kNlevR6BA6DNIKyw9Qdqd7fsfFwpv8cGvMpHgQHtA
-	fnfH3nmEP9EPlF0kMCJnRFttwEjykAHNCKi85EEk2GrP7a1Hvf8Vaxi7tctD8WIkG2YiryjqE5C
-	YGAuqDwjI7GX/NCXOTX48WKMeWrXJmv9ZdySkBcVFRmJJCyFeoAvEUbeLelUplRUA2gH/aDmRwd
-	BWt6XmmBvYKRzrdMq4kcdMuEOZDNl5FUQ/IbSAcaH5HJFlOSGbUvJnA14DKfIak3nc4ikGeEfhm
-	gFolqC+1xpMaPIAYftQ+BI3tmwIDGulO9b6c05s1TLdxhpyg7vSpusUCEFIJXtT/iZHF8PCsLYD
-	57CRI7uGq84DfPQ==
-X-Received: by 2002:a17:90b:4c0a:b0:3b3:ec88:72a6 with SMTP id 98e67ed59e1d1-3b8ba1c6724mr694945a91.3.1796948496844;
-        Thu, 10 Dec 2026 16:21:36 -0800 (PST)
+        bh=MQq7P0Jzkcm8nxwrmyeStGo/184uefedAAnSlXPVymo=;
+        b=RURbYd71pUYo1HTSjKXoCJqvcYP8myJ2cKNVOearhF+2N/Y+NE2JYAcb2ufFUazds9
+         87M8Coom49kwWiM04pkaUXIfBrixkhD1IYvJzS75SUeh8pzh/5M9toWbjVGQg+8YPdVB
+         Fa4kQLQGA/gVjWmjGSMv2p0mKLS34d7G8uNlYtNl4g+67j7k6elSLM7zjMFPfBA27can
+         FkU4pfHHpsvmC1EfCpFP1hZ++mupO8B8DNTzxrduMl5lTsEZuTh4OflFVjqlBd4Q8s7G
+         rY/KY9fUwGZbdTxvI1/dR0kqaqLQgD+p9XlVhRJNqq7M+9mEm5f2/5Zv8bzeCK0AIkrN
+         mTBw==
+X-Forwarded-Encrypted: i=1; AL+hErHoeWE1vYwavKVGQwPYy7Bthg4HDBIbgOBh/FX8CBfvW0SmjivXITM8RPpPy6FuTH7dgNEEU8Hb@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEGMnzg+eAnv/uju88M21Xe5CA5um7xaS0FJANTNptnH2MQLL7z
+	4rPHVHqZ1NPiycFcgpg16TjscbrV9zJPpKKth1AND5xM6kQ0IbWBsMWnVXEw+mDzJ3E=
+X-Gm-Gg: AZFdTZez9t/drDzfUIHB2FXu/LcO748mheKTjoHVrbJreQFTZxgWwcc8UITt0Znqa7r
+	SHIKJjnxs4DDGzLOs7d8eiX2O0DKNVvw5e+aNv3loHrbzJZHfYwWtQNKEaP3yUDV/eSVUDXrPsk
+	WI09MnCp1fMnhsdJJghJhd9AnHDhBgTu23mW7LbHn4ll8Fek2e2Bx2JK/bUR8zm4DOEgLMU88Aj
+	gFtYl51kXq1Vg/Yxe4LWghV2Y/Avu8GyNhrjmDaq6NNBNMIo6VGBUqW6wL196HxZryCIf80tzYn
+	zx1ReSFhNWAUl7d33LNab5Tr32LmmVV0s3kaqwMuO4gNAXLK3mZghDcnVuaa7PTG2GQVpkbR65T
+	Y1+EoSl9AilMiwbV7BFjXw05wXEnrNzBJniUB5BLHTLCl08a4k5l82QWK72dWcQ8QlIFQ+K5QJ+
+	WoXdjeZLhCbOys8ewdgfLkc9WoR5U3sIY3XHM1YNaQ3n+DVJUs13V87JCHCSStmlgE3o+b+b9eM
+	goi7GgB2SlWrAJtRAbDh4f7RcSWi9ftndrqlkzAVg6Ls9acnQVqobk/gqhjt22evf6Jo4zKmoKK
+	gnGCO7PHpWKEV/ixwzeZYlp9crhyGhyoMgz27ZudPkVtV/SjlWLc6oUzzHTwKAcIkzIaqQnlaFY
+	eVUNbwLJChV3PZg==
+X-Received: by 2002:a05:6a00:b44:b0:8e0:467b:9b2a with SMTP id d2e1a72fcca58-8e7c77cdfc6mr1142008b3a.25.1796948494875;
+        Thu, 10 Dec 2026 16:21:34 -0800 (PST)
 Received: from wak.c.googlers.com.com (246.21.127.34.bc.googleusercontent.com. [34.127.21.246])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d8d04d7sm3523245ad.7.2026.12.10.16.21.35
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f1f781bbsm365007b3a.29.2026.12.10.16.21.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 16:21:36 -0800 (PST)
+        Thu, 10 Dec 2026 16:21:34 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Corey Minyard <corey@minyard.net>
 Cc: Joel Stanley <joel@jms.id.au>,
@@ -91,12 +91,12 @@ Cc: Joel Stanley <joel@jms.id.au>,
 	linux-aspeed@lists.ozlabs.org,
 	openbmc@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/5] ipmi: kcs_bmc_cdev_ipmi: Refcount state across open files on remove
-Date: Fri, 11 Dec 2026 00:21:35 +0000
-Message-ID: <20261211002135.154006-1-william@wkennington.com>
+Subject: Re: [PATCH 4/5] ipmi: kcs_bmc_npcm7xx: Quiesce hardware fully on probe and remove
+Date: Fri, 11 Dec 2026 00:21:32 +0000
+Message-ID: <20261211002132.153845-1-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <axlSj8mIi4w2cTBb@mail.minyard.net>
-References: <axlSj8mIi4w2cTBb@mail.minyard.net>
+In-Reply-To: <axlP2-sQbThun6WQ@mail.minyard.net>
+References: <axlP2-sQbThun6WQ@mail.minyard.net>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -116,11 +116,12 @@ X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 07:07:27AM -0600, Corey Minyard wrote:
-> > +			pr_err("channel=%u with too large data : %zu\n",
-> > +			       channel, data_len);
+On Wed, Dec 09, 2026 at 06:55:55AM -0600, Corey Minyard wrote:
+> > +		npcm7xx_kcs_hw_quiesce(priv);
+> > +		devm_free_irq(&pdev->dev, priv->irq, kcs_bmc);
 >
-> This should probably be rate limited.
+> devm allocated resources are automatically freed if probe fails or on
+> remove.  So this isn't strictly necessary.
 
-Will switch that to pr_err_ratelimited() in v2.
+Right, I'll drop this in v2.
 
