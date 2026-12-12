@@ -2,56 +2,58 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE535606A31A
-	for <openbmc@archiver.kernel.org>; Sat, 12 Dec 2026 00:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6817F606A31A
+	for <openbmc@archiver.kernel.org>; Sat, 12 Dec 2026 00:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rqamCmCk
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=A0A181tu
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmRl65X83z30fh;
-	Sat, 12 Dec 2026 11:14:26 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmRl83gycz3bTR;
+	Sat, 12 Dec 2026 11:14:28 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=199.89.1.14
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797034466;
-	cv=none; b=RSqjch2+kMTqg+MzpzFbdvECcmy1rbOGhvD3gpw3lvIK/tSdwHgD+qI023ZZ4apVrBuZD6ULvkpeOLK7RUANhkkp46s7/9qR2q7d8nVveS8b9NeaAFs1rCiaqP6g+0xCD9sIDsynlpR0vKYc2JVIHHr9RFD8zRLQEYZVSg5xQ9dZDHdyHFI3So/UxRW8qkhSrniS1OGpj85zWN7XgGJnniz6MqVQPDkjUepl4gzMlUk0swyA4ky+yh6l9zOrSpUt4f8E6LMOnCtgNnf47TBHjXck1XPnnCUHVz/jEtlSOF9ImoSKcwf3la3dqiNEwaqmfpqFDhIzSE+Xg2gwYnTSBQ==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797034468;
+	cv=none; b=e6eDcuD9wTJflGboIktXKMIWeTF6pNycb6GMzuENWkZNFJ2hER/BvUWcVZOco6K15qpbVEjXSC7lBvtFA7EOhLxmu08tV1Wfbk0V5X/d499sXJ7RbJDlXofmrWQLm7aTSgk/0yEiOfGLcNJqwWx83w14MwLNkmDu7HZNBS/FaVV/xWLdFu9UzQmLjBjqpKiZhi1Z8A5U79KVilKsw75CMt9sDN02c9nvwCgKp2lLnRFFT0ZBclJFWdTM8IvLYJECuLQHjc1r99G1Mu1x+XFCUjTTKUvX0DWumuuYnf5QRQuN7DMaX85Csfrjh6v9g1pWSNs0d6j/yk3KiOTsrhMkOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797034466; c=relaxed/relaxed;
-	bh=d/WTDodcW8Ff7adanJdoFWomz493Z4eSmeLadScx1jA=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=E2oSF+vnGw1xcUbryeXaoHddj9nnQVKt1HzP/P/m/lHs5Bu+/l//gQ0Sl/u6BA2PIl3i6p9xB/BZICdIeTcD7XSvY5nFnhEQF+Hi2fR2A7lMa5sAbnGo0CAq7M52hD5Dv1YWkWIll0KcPBXj7bbFs1ThshPwLrVigZlvGsnXLRzX0tAdoDCRkQFtj0GB3mruWGMW3LL0N42GsfuT3ws0TCqgEA+AkIMq6yF96l3876s2tj2NztbtmOAMk745vt9I9VoX5JwwunYplrQYF7tf9sGcsT5TH4+ZOyXPp/GoVN7zo5S5SE4dkSgJOwf9Qm1NXS8UmtbfvJdwJ21cM1tQEg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=acm.org; dkim=pass (2048-bit key; unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rqamCmCk; dkim-atps=neutral; spf=pass (client-ip=199.89.1.14; helo=011.lax.mailroute.net; envelope-from=bvanassche@acm.org; receiver=lists.ozlabs.org) smtp.mailfrom=acm.org
+	t=1797034468; c=relaxed/relaxed;
+	bh=ZtjNdSgVroXlfYjp5Pj3oZME0vX9Tpj5W3Ulh5TzR6o=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=XDopwC3V7aCI2g5k7MAJjbBQgyvJ0hNlXIx2qZ6GZHahJbtPdVP2UyHHNqBgrKlImkPQ3t1Cb251ZgoNRlM3M0PIHi+viA1rIxOYQ4DysQsSY2k3pGjOWB2FZ0bDQHr/sIIasICBilncQQJM18o/MCa3jHc+kPU6z5DBLxqveJ6LfCx7R+QFNwRF2jmUlHEy0/QTS3q7a4Mq68ZJQk6K5TcTaoshb5ybQlZhT4YBOoMMY1Rfkp+ImbcPBtmVgFzyGxckCM3Jdtml4D7DYmb6JpI6sMj71/hB8SH++fDADqieiX+6p4r5Ecu5i/mQ2lkGPUJetWCCU/dDJKd6Y8xrLg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=acm.org; dkim=pass (2048-bit key; unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=A0A181tu; dkim-atps=neutral; spf=pass (client-ip=199.89.1.14; helo=011.lax.mailroute.net; envelope-from=bvanassche@acm.org; receiver=lists.ozlabs.org) smtp.mailfrom=acm.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rqamCmCk;
+	dkim=pass (2048-bit key; unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=A0A181tu;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=acm.org (client-ip=199.89.1.14; helo=011.lax.mailroute.net; envelope-from=bvanassche@acm.org; receiver=lists.ozlabs.org)
 Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmRl53HpDz30Tf
-	for <openbmc@lists.ozlabs.org>; Sat, 12 Dec 2026 11:14:25 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmRl74K6mz30Tf
+	for <openbmc@lists.ozlabs.org>; Sat, 12 Dec 2026 11:14:27 +1100 (AEDT)
 Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmRl35Ts7z1XMlX7;
-	Sat, 12 Dec 2026 00:14:23 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmRl60x9Fz1XMlXG;
+	Sat, 12 Dec 2026 00:14:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:mime-version:x-mailer:message-id:date
-	:date:subject:subject:from:from:received:received; s=mr01; t=
-	1797034458; x=1799626459; bh=d/WTDodcW8Ff7adanJdoFWomz493Z4eSmeL
-	adScx1jA=; b=rqamCmCkneCegujV1gD6uMbhsoMbMQw9CCqTeRGDlkxWCrY9T0b
-	q+izGpiDylK8kyCmz9XSYafZjdQsE44Pe/VGwTJPpHaOu+1rfMPVHbaf3VDgd2Fy
-	/NkrRrpJURVgcGnUT1r88Q4ZxT2GIZX8JuB/ZKlN8GNO425KVez3wzQpO31C/tIk
-	Sxg7FuIFK/vraCOSRs+BuTpB4bLUfO9k1LnWZAR1fDcwXCInSUuS3YhVGiD/Lj9d
-	Kp697uRnxiSMV2qAs5V/rJQRPJRNk/x5vkXvGle+LzYdNe/OAKwENrHiH2THkXAs
-	XmQybpvXl02CZa06PCbHWk5yH2UYgttLabA==
+	content-transfer-encoding:mime-version:references:in-reply-to
+	:x-mailer:message-id:date:date:subject:subject:from:from
+	:received:received; s=mr01; t=1797034462; x=1799626463; bh=ZtjNd
+	SgVroXlfYjp5Pj3oZME0vX9Tpj5W3Ulh5TzR6o=; b=A0A181tuAZEfrWKwNYo0Q
+	QwV9lNlynfilWEwnWnKnl3HIoDp3GXVvADRmI2jflpyJgAnpWDitV4mop0r6uON+
+	sXJ11OIiZmX8w/WZIlzT8HvrkewGlEiQ+kaoe8prQ5xZ9TRqWTLxpYm2bJXq0Kt1
+	cZlrrCW1FvVDLN032dazBhwZUSRKrXbNwBqi6N7XIivMabHpW7K65D9DMIlaJocw
+	F5sIePLPHEvw/EyCQCaqyLv8bq8D3l3TDLHkR0UIWivK6upkM/m0WdqzLnfA8P3i
+	XMpRM9Wd20M7EfP1DETAAL/jzb3mhfpMDlkF18ipoqoGTlrpZRgxjP3mTfuceB2i
+	A==
 X-Virus-Scanned: by MailRoute
 Received: from 011.lax.mailroute.net ([127.0.0.1])
  by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id b4ZQGnLQnhOC; Sat, 12 Dec 2026 00:14:18 +0000 (UTC)
+ id RdV1HhRan7Cn; Sat, 12 Dec 2026 00:14:22 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmRkx4WQzz1XM30w;
-	Sat, 12 Dec 2026 00:14:17 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmRky52Y9z1XMYJT;
+	Sat, 12 Dec 2026 00:14:18 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org,
@@ -64,10 +66,12 @@ Cc: linux-hwmon@vger.kernel.org,
 	Benjamin Fair <benjaminfair@google.com>,
 	openbmc@lists.ozlabs.org,
 	Bart Van Assche <bvanassche@acm.org>
-Subject: [PATCH 00/23] hwmon: (npcm750-pwm-fan) Fix bugs, clean up, and enable context analysis
-Date: Fri, 11 Dec 2026 16:13:41 -0800
-Message-ID: <cover.1797033821.git.bvanassche@acm.org>
+Subject: [PATCH 02/23] hwmon: (npcm750-pwm-fan) Serialize fan_cnt reads in npcm7xx_read_fan
+Date: Fri, 11 Dec 2026 16:13:43 -0800
+Message-ID: <5f811c41746f37d2ee11a7325bf8590b677039d6.1797034230.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <a069dd5c4cd061ec1a7b8e5a7380decf3152f0a5.1797034230.git.bvanassche@acm.org>
+References: <a069dd5c4cd061ec1a7b8e5a7380decf3152f0a5.1797034230.git.bvanassche@acm.org>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -80,102 +84,74 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Guenter,
+npcm7xx_read_fan() reads data->fan_dev[channel].fan_cnt multiple times
+without holding fan_lock. Because npcm7xx_fan_isr() updates or zeroes
+fan_cnt under fan_lock[module], a concurrent fan timeout can zero fan_cnt
+between the > 0 check and the division in npcm7xx_read_fan(), causing a
+division by zero. Similarly, a concurrent update from zero to non-zero
+between the <=3D 0 check and return can cause npcm7xx_read_fan() to
+return a positive value instead of 0.
 
-This patch series fixes several bugs and locking races in the Nuvoton
-NPCM7xx/NPCM8xx PWM and fan driver (drivers/hwmon/npcm750-pwm-fan.c),
-cleans up the driver and W=3D2 compiler warnings, and enables
-compiler-based lock context analysis.
+Read fan_cnt and fan_pls_per_rev once under fan_lock[module] in
+npcm7xx_read_fan() and compute the RPM using a single assignment.
 
-Bug and locking fixes:
- - Patch 1 replaces a reused stack buffer passed to devm_request_irq()
-   with persistent per-IRQ strings allocated via devm_kasprintf().
- - Patches 2-4 and 10 serialize fan_cnt and fan_pls_per_rev reads in
-   npcm7xx_read_fan(), register clears and capture setup in
-   npcm7xx_fan_polling(), and fan channel enabling in
-   npcm7xx_en_pwm_fan() under the per-module spinlock.
- - Patch 5 initializes cdev->data and cdev->pwm_port before registering
-   the thermal cooling device.
- - Patch 6 parses 4-byte-aligned cooling-levels DT properties as 32-bit
-   cells per the DT binding, falling back to 8-bit reads only for
-   legacy /bits/ 8 nodes.
- - Patches 7-8 bounds-check DT PWM channel (reg) and fan-tach-ch
-   indices and widen the fan-tach-ch loop counter from u8 to int.
- - Patch 9 skips cooling device setup when CONFIG_THERMAL_OF is disabled
-   so probe does not fail with -ENODEV.
- - Patch 13 passes &data->fan_module[i] as the IRQ dev_id instead of
-   computing module =3D irq - data->fan_irq[0].
+The race was found by code inspection and has not been reproduced.
 
-Cleanups and warning fixes:
- - Patches 11-12 convert npcm7xx_fan_isr() to guard(spinlock_irqsave)
-   and group each fan module's spinlock and comparator state into
-   struct npcm7xx_fan_module.
- - Patches 14-15 free the temporary fan_ch buffer on return with
-   __free(kfree) and drop the write-only cdev[] array.
- - Patches 16-21 fix W=3D2 -Wshadow and -Wunused-macros warnings, use
-   dev_err_probe() for clock lookups and dev_info()/%u for the probe
-   log, fix identifier typos, and clean up header inclusions.
+Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
+Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+---
+ drivers/hwmon/npcm750-pwm-fan.c | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Compiler context analysis:
- - Patches 22-23 add __guarded_by(&lock), __must_hold(), and
-   scoped_guard(spinlock_init, ...) annotations and enable
-   CONTEXT_ANALYSIS_npcm750-pwm-fan.o :=3D y in drivers/hwmon/Makefile.
- - Enabling context analysis lets Clang verify at compile time that
-   lock/unlock calls match function annotations and that __guarded_by()
-   members are accessed only while holding the protecting lock (see
-   Documentation/dev-tools/context-analysis.rst).
-
-Note that the bugs and races fixed in patches 2, 4-9, and 13 were found
-by code inspection and have not been reproduced on hardware. An AI coding
-assistant has been used to prepare these patches and also this cover lett=
-er.
-
-Please consider this patch series for the next merge window.
-
-Thanks,
-
-Bart.
-
-Bart Van Assche (23):
-  hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
-  hwmon: (npcm750-pwm-fan) Serialize fan_cnt reads in npcm7xx_read_fan
-  hwmon: (npcm750-pwm-fan) Return early in npcm7xx_fan_start_capture()
-  hwmon: (npcm750-pwm-fan) Serialize fan polling register and state
-    updates
-  hwmon: (npcm750-pwm-fan) Set cooling device fields before registration
-  hwmon: (npcm750-pwm-fan) Parse cooling-levels as 32-bit DT cells
-  hwmon: (npcm750-pwm-fan) Validate DT PWM channel index
-  hwmon: (npcm750-pwm-fan) Validate fan-tach-ch indices and loop counter
-  hwmon: (npcm750-pwm-fan) Skip cooling device setup when THERMAL_OF is
-    off
-  hwmon: (npcm750-pwm-fan) Hold fan_lock when enabling fan channels
-  hwmon: (npcm750-pwm-fan) Use guard(spinlock_irqsave) in
-    npcm7xx_fan_isr
-  hwmon: (npcm750-pwm-fan) Group per-module fan state in a struct
-  hwmon: (npcm750-pwm-fan) Pass fan_module pointer as IRQ dev_id
-  hwmon: (npcm750-pwm-fan) Free temporary fan_ch buffer on return
-  hwmon: (npcm750-pwm-fan) Remove write-only cdev array
-  hwmon: (npcm750-pwm-fan) Rename _data parameters to fix -Wshadow
-  hwmon: (npcm750-pwm-fan) Remove unused register and bit macros
-  hwmon: (npcm750-pwm-fan) Use dev_err_probe() for clock lookup failures
-  hwmon: (npcm750-pwm-fan) Use dev_info() and %u for probe log
-  hwmon: (npcm750-pwm-fan) Fix identifier typos
-  hwmon: (npcm750-pwm-fan) Clean up header inclusions
-  hwmon: (npcm750-pwm-fan) Add lock context annotations
-  hwmon: (npcm750-pwm-fan) Enable compiler context analysis
-
- drivers/hwmon/Makefile          |   1 +
- drivers/hwmon/npcm750-pwm-fan.c | 448 +++++++++++++++++++-------------
- 2 files changed, 267 insertions(+), 182 deletions(-)
-
-
-base-commit: 4ec72f133408234710423aa2978cb6645137ea93
-
+diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-=
+fan.c
+index c8686bbd10f2..6e7a38a875fe 100644
+--- a/drivers/hwmon/npcm750-pwm-fan.c
++++ b/drivers/hwmon/npcm750-pwm-fan.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ // Copyright (c) 2014-2018 Nuvoton Technology corporation.
+=20
++#include <linux/cleanup.h>
+ #include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/hwmon.h>
+@@ -565,19 +566,21 @@ static int npcm7xx_read_fan(struct device *dev, u32=
+ attr, int channel,
+ 			    long *val)
+ {
+ 	struct npcm7xx_pwm_fan_data *data =3D dev_get_drvdata(dev);
++	u32 module =3D channel / NPCM7XX_FAN_MAX_CHN_NUM_IN_A_MODULE;
++	u8 pls_per_rev;
++	u16 fan_cnt;
+=20
+ 	switch (attr) {
+ 	case hwmon_fan_input:
+-		*val =3D 0;
+-		if (data->fan_dev[channel].fan_cnt <=3D 0)
+-			return data->fan_dev[channel].fan_cnt;
++		scoped_guard(spinlock_irqsave, &data->fan_lock[module]) {
++			fan_cnt =3D data->fan_dev[channel].fan_cnt;
++			pls_per_rev =3D data->fan_dev[channel].fan_pls_per_rev;
++		}
+=20
+ 		/* Convert the raw reading to RPM */
+-		if (data->fan_dev[channel].fan_cnt > 0 &&
+-		    data->fan_dev[channel].fan_pls_per_rev > 0)
+-			*val =3D ((data->input_clk_freq * 60) /
+-				(data->fan_dev[channel].fan_cnt *
+-				 data->fan_dev[channel].fan_pls_per_rev));
++		*val =3D fan_cnt && pls_per_rev ?
++			(data->input_clk_freq * 60) / (fan_cnt * pls_per_rev) :
++			0;
+ 		return 0;
+ 	default:
+ 		return -EOPNOTSUPP;
 
