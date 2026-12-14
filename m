@@ -2,58 +2,58 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A735A606A31D
-	for <openbmc@archiver.kernel.org>; Mon, 14 Dec 2026 22:36:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE9D606A31D
+	for <openbmc@archiver.kernel.org>; Mon, 14 Dec 2026 22:36:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=udGg7TIM
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=0rl5HNP4
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpFNQ4r68z3c7S;
-	Tue, 15 Dec 2026 09:34:30 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpFNR41ZHz3c5N;
+	Tue, 15 Dec 2026 09:34:31 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=199.89.1.16
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797287670;
-	cv=none; b=Wv7Vo7TJtiNSpPEjW+vjh4Lh5rlL7y2jT/UI3m+LUWgRXFX/HemRp7QzO47pOCtsYqxRx5itMSspl0lWnLkCqPYWhmoxbEw2d+eO9OnCy0xejs1ha0nAwJk3bWhwFN6/reDCCwrk6nI76TZZ1F1U0RbKfe6ZbR2MzOTfaacWc2+ik2jkHWFI2KNDg8RHg7mxeM72RM09Wo8Rb+NOz61C0wpavAhoVnBCtjxlmjlmGVlm7UTqxRyXf+wcU6L97IA+vYk5l4XB1UAkGUQCICia65nUpCKvsT7ZaE/HLtchasBZJH7Qca71KVw2MDSpg60xT2ttAW4onGCRu1ooLXOhIg==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797287671;
+	cv=none; b=BSHma6pMIpotujKryLPDS6ocSXY10DSrUiyOZs9rJbwcXUt3znmz+Ccz4+lBsVKSsEomn/h42tCmhIBFl8E6ez7fNKYIrYRFzD+TWLYCbdDcpbKV2Kfwg+jdHtY0G5Olo7iokQNGd5w6ZLT1tozqgfvBXLQ+gxYvN2eMcczwfyzu8PoARueZrULbypvow+FJ9gl3dAYyqK0Wgsf2BCNbzjH0W77EAXTXr0Tnczdc1Dz3/lFoo/F9fFMJYWCoMbrCARCJKuIsRgoY/7PZ33XZ/xs92fqrVp+hjW9yhH66T23V2dpui+vyXDv30Tk4/7o7fmkNCWzQnb/hyPdijVFbuQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797287670; c=relaxed/relaxed;
-	bh=TA7sJXTw1+i7XBZinPD91CunuO+2GBDia623wMyd2MU=;
+	t=1797287671; c=relaxed/relaxed;
+	bh=qu0UH7ls+V5O6SVp6/SawWRymXpOomxRMdgSNwthqzA=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=DHVLYUHOJ191x3Sq6xW1+xxPilBfkylvddY8n9uZ07NnoGnTEHd9YEHZpIq9WHuWjEV5ssy5+SaDTpZFP8K3qeyNKbS3Ja9Ok/yqJwJTZx/hpgXfc6AkcDyanh7LGyp9V++SOy8OvqX+BKUVlNgPFcOSqJTLoZjad8/FeMG6S+ssctwAtOhxrDvAYgA8K7m7vOIqrAI40b8NT7Uzt77p7PQkj6qn0rjOeOhgaIE4bQ5aGO8JXOoorpLff20YfxYWy5Q3hbNqr36bwEvleGV6XzWcaBDruv0mFaD/040hll85qq8q0XawvsXygWDjOb7+xEK8rlo1PGLnRf5nWm0SbA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=acm.org; dkim=pass (2048-bit key; unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=udGg7TIM; dkim-atps=neutral; spf=pass (client-ip=199.89.1.16; helo=013.lax.mailroute.net; envelope-from=bvanassche@acm.org; receiver=lists.ozlabs.org) smtp.mailfrom=acm.org
+	 MIME-Version; b=lKuXlISVADd1KgcozOZRCIyfMsa3SGtpYKjWVm4ozfOH5jqo9OHH//1UO9oAzI/ck3C8VYqPjJDrB1sV+o3S5stDcKyQjV8pYHECc6twu1jjp/KepGqQ48GKy1f3C+4F6kUJA/u+3PNozAL2V3aAAvHGyAKwgByh/9bvub+DDdgY0eyAoDXgyCT1oIuqnhhm8v8pS8XemtCfMDiO9LdxLVvBe9/J3n1LDXcSOunskI8RFd23ZAqXCrKbAd/ZH232ylfRIT8O+nVIBY/fv95MlEA2gij4pUcUJSiBFi1g1G1SxHX6tLs2DU4Em6NbFvrqk0EXc0p2x60ur0d2GJINUQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=acm.org; dkim=pass (2048-bit key; unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=0rl5HNP4; dkim-atps=neutral; spf=pass (client-ip=199.89.1.16; helo=013.lax.mailroute.net; envelope-from=bvanassche@acm.org; receiver=lists.ozlabs.org) smtp.mailfrom=acm.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=udGg7TIM;
+	dkim=pass (2048-bit key; unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=0rl5HNP4;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=acm.org (client-ip=199.89.1.16; helo=013.lax.mailroute.net; envelope-from=bvanassche@acm.org; receiver=lists.ozlabs.org)
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpFNP6gS6z3c5N
-	for <openbmc@lists.ozlabs.org>; Tue, 15 Dec 2026 09:34:29 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpFNQ3m9Fz3c7H
+	for <openbmc@lists.ozlabs.org>; Tue, 15 Dec 2026 09:34:30 +1100 (AEDT)
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNK1Q08zlfvpx;
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNK35CQzlfftZ;
 	Mon, 14 Dec 2026 22:34:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1797287662; x=1799879663; bh=TA7sJ
-	XTw1+i7XBZinPD91CunuO+2GBDia623wMyd2MU=; b=udGg7TIMojUWMS2Gw/Kbb
-	itZGVm0EmINn+mx+6P9cLaxTgMLfaHu0UYZqbUIMAe5l72/+VZD0Vg9rno/09kA+
-	u12BiH83uTWiK+M1lVyddtE5c5YiMH5uPQUZ6ayaiM/gXCJzOhLvJNYNfg2+/Cc1
-	skxAOsp4xllXdVveP16CW4PAa6g+CHEksyCQonqFvt84SYG7VAMc9zbPg0TCLhrd
-	4xQ3QUcFoeyP2GsSX/B8qAzCAcwurbmzD1OrTqM1WN6kq0qHQkxaxEOWJw8IJ1go
-	ijESEXHvfULumBs05PLoJ5GazhbIkV0L/Id8QZB7JjEpI1e6pmR1PwBhClPFt+OR
-	g==
+	:received:received; s=mr01; t=1797287662; x=1799879663; bh=qu0UH
+	7ls+V5O6SVp6/SawWRymXpOomxRMdgSNwthqzA=; b=0rl5HNP4s5nBnXnjYpQBQ
+	P9OjEuvzbyUYPAL8yDUV9vHzYuqMIFkf1F/TdHl+IRY9ytQjavsH1GqZ2ZjLQuZ4
+	T+pwfO7f3MLJ9t5XM4YnXoBIYo9P/yS54IVBCajyl/gwj+hoJgEUyxvHHLttR/kc
+	cv0G/lRzKxGIqRxmyUUooxI1V7ItqFfMXBU+m4PKUEkksrVFPV7u2gKiwSeGF6uc
+	oETpLzI2DLPgtmTSlRFwTixIUYthD9NMp3TYc1AZqtriEBKbpyN4eZ44Dp8QhEYm
+	M72spQXTVOeRZIAFbUMwJ93Alac50gW8EPt1OItvYSA/0P4ZDTwo7gjBE0E7lfNp
+	Q==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id TuQmVlEziPlU; Mon, 14 Dec 2026 22:34:22 +0000 (UTC)
+ id PH9QFzkX_hKB; Mon, 14 Dec 2026 22:34:22 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFND4815zlfftZ;
-	Mon, 14 Dec 2026 22:34:20 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFNC6MXdzlfvpq;
+	Mon, 14 Dec 2026 22:34:19 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org,
@@ -66,9 +66,9 @@ Cc: linux-hwmon@vger.kernel.org,
 	Benjamin Fair <benjaminfair@google.com>,
 	openbmc@lists.ozlabs.org,
 	Bart Van Assche <bvanassche@acm.org>
-Subject: [PATCH v2 10/23] hwmon: (npcm750-pwm-fan) Hold fan_lock when enabling fan channels
-Date: Mon, 14 Dec 2026 14:33:51 -0800
-Message-ID: <56ca066b236b8ba74a39754d8dfdad30998be98b.1797287344.git.bvanassche@acm.org>
+Subject: [PATCH v2 09/23] hwmon: (npcm750-pwm-fan) Skip cooling device setup when THERMAL_OF is off
+Date: Mon, 14 Dec 2026 14:33:50 -0800
+Message-ID: <381ad5b23b455327657a3ba306236d52349cce47.1797287344.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <cover.1797287344.git.bvanassche@acm.org>
 References: <cover.1797287344.git.bvanassche@acm.org>
@@ -91,33 +91,42 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-npcm7xx_pwm_fan_probe() requests the fan interrupts before iterating
-over child nodes with npcm7xx_en_pwm_fan(). Protect the fan_st_flg
-update in npcm7xx_en_pwm_fan() with fan_lock[module] so all writes to
-fan_dev after devm_request_irq() hold the per-module spinlock.
+SENSORS_NPCM7XX only implies THERMAL, so kernels can be built with
+CONFIG_THERMAL or CONFIG_THERMAL_OF disabled. In that configuration
+devm_thermal_of_child_cooling_device_register() returns -ENODEV, which
+causes npcm7xx_create_pwm_cooling() to fail npcm7xx_pwm_fan_probe() on
+every device tree that specifies cooling-levels and disables all hwmon
+PWM and fan tachometer support.
 
+Guard npcm7xx_create_pwm_cooling() with IS_ENABLED(CONFIG_THERMAL_OF) so
+the hwmon driver still probes without thermal cooling device support.
+
+The bug was found by code inspection and has not been reproduced.
+
+Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/hwmon/npcm750-pwm-fan.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/hwmon/npcm750-pwm-fan.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-=
 fan.c
-index 91b39646948d..de73112f13c2 100644
+index fa5daca38d4e..91b39646948d 100644
 --- a/drivers/hwmon/npcm750-pwm-fan.c
 +++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -1021,9 +1021,12 @@ static int npcm7xx_en_pwm_fan(struct device *dev,
- 	}
+@@ -997,9 +997,11 @@ static int npcm7xx_en_pwm_fan(struct device *dev,
+ 	if (ret)
+ 		return ret;
 =20
- 	for (ch =3D 0; ch < fan_cnt; ch++) {
-+		u32 module;
- 		index =3D fan_ch[ch];
-+		module =3D index / NPCM7XX_FAN_MAX_CHN_NUM_IN_A_MODULE;
- 		data->fan_present[index] =3D true;
--		data->fan_dev[index].fan_st_flg =3D FAN_INIT;
-+		scoped_guard(spinlock_irqsave, &data->fan_lock[module])
-+			data->fan_dev[index].fan_st_flg =3D FAN_INIT;
- 	}
+-	ret =3D npcm7xx_create_pwm_cooling(dev, child, data, pwm_port);
+-	if (ret)
+-		return ret;
++	if (IS_ENABLED(CONFIG_THERMAL_OF)) {
++		ret =3D npcm7xx_create_pwm_cooling(dev, child, data, pwm_port);
++		if (ret)
++			return ret;
++	}
 =20
- 	return 0;
+ 	fan_cnt =3D of_property_count_u8_elems(child, "fan-tach-ch");
+ 	if (fan_cnt < 1)
 
