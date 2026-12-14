@@ -2,62 +2,93 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB366089085
-	for <openbmc@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C73B606A329
+	for <openbmc@archiver.kernel.org>; Mon, 14 Dec 2026 13:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTYeng55
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p5juIrJU
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnvTs6WkJz3c8W;
-	Mon, 14 Dec 2026 20:08:01 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797239280;
-	cv=none; b=PT2yDlPPJ//koF47LWnjcM94LXP90YbZBO8DPCyjxCQJMZUZTdolvDRgSo6NaS2Ef/JMUcbkYG+gAkzFG7MQIig+68K1fuhgw7S3BIIFsJcuIGkI4UqI8taBkPJZbGi+9YhZveM5Uv4uZh+DF9JCZur/m0B2b6ZQTxPE8ICWI1cmCekhBGj9PIs4aBn5rbshD2B0M/P7TIkkhRPtVKAFGgJkIj/xH9d1GmczveL+VChGG6Z3Rg8j6KMLDzzmn9wbnF1+sHCNMsZfxaWGCZmIBuJjOALlOjpcw0qTteYiTmsFkVVRM/D8mgXuETbMO8Wmqndh9ijNeH6WhEROdgk3PA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797239280; c=relaxed/relaxed;
-	bh=9FlaywQ/yhp3SJ+JOdqxxGC0mJJHmxEPQchFe75oRaE=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=ZZwRfeIHwPF9R7vBEChvg6X4cOEK3N32n2X8xypADX3bh5lPTz/EJIiDQHKGh9hHkbqZ0k4vw5HXRrdg4hHmrjFSS7BQlg9byZHFYvZ9QuNvgWpAXyWzQO4Y48FvrIsm+QAiQkhNAWI5qIKdp05aqd9orlDtHLvKUKekaFEWQ7BE2AiazoBU9sqm0ZmdAik5un1gg8odBKYBd76nnXAz60az8wxbzqM+CWIpkcU+Wh7EOJdQ2/j76ChTsHyZvzqn+J4Vd97Vx+CLKtl2gBCI9qr1TSNkV5fYt69OGzw8wS5IAK9tAdtx5tKHlpbDzDo6GAVVJSB2tDfDNKv4s59t1A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTYeng55; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jp1Fz6q0vz2y06;
+	Tue, 15 Dec 2026 00:28:07 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::536" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797254887;
+	cv=pass; b=FriRzckdSh6Lm2o+ZHrHGlg46CuJXpbpoiUPTiTu+KG6FoAztDUPlsi9zr3w1IZtZjuXva04O2QBS6Zv9qIJmyBD5iWFrwdypl1TZ8ssBtl4qGSiblL2dee3zDV7fm68B45KtPyTfhwFPMpSAjo5n2Lq/2kjzfKCogaypQys/64U+kDV4ObPGHO5izteEd+RbiJ0wd9AxpxQtcVM+nMR/C54pCQ//J/BBtmbqMkBxFFe/gARNVmwyoffVtyKmVwr1psceW46qTJ+BX7jb34ovk+yByhlhlL0JQ/YTecsn2JEtOb4oZaS/RFK3gAGZE1b2qEES3ozBSe5lh96g+IFsA==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797254887; c=relaxed/relaxed;
+	bh=NEPfaXlEQWqNFlk8wgmzeZtGNRSqD6qh1X47B34pswk=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=Msaxi4HBUkvejkx74AChfecb6U7u5hq6VJiqBdEmFJd6B7ndohsbChdW4GW6BpdJvgMrbl3p0AxzjQkiQiewFZ0XYH8iErBEVqx7xLJu0s53qNUhbdlRXIm2dV0hcqy97/90KXJDO58FiHLmigssjxFLpjvpovzc04eCRfD1X0u7lIfRreJyHAEzj+A3kXNsRByctt01kPFfRWzALNszGZbtRL3GT6V+1qslUOKyzc8NXLr6prysvBQ9oSlQVUSi+/TYyYqxw64Z4Mz7/+cKAfYzA2CUwYiZqECef3MSh1VMLDWeh/2Uj3mvQkzamY81Kee6QLwAktf5AFayliJYKA==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p5juIrJU; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::536; helo=mail-ed1-x536.google.com; envelope-from=deepak.kodihalli.83@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTYeng55;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p5juIrJU;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::536; helo=mail-ed1-x536.google.com; envelope-from=deepak.kodihalli.83@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ed1-x536.google.com (mail-ed1-x536.google.com [IPv6:2a00:1450:4864:20::536])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnvTq4b5mz2y7p
-	for <openbmc@lists.ozlabs.org>; Mon, 14 Dec 2026 20:07:59 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C396D41139;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1691F01576;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239276;
-	bh=9FlaywQ/yhp3SJ+JOdqxxGC0mJJHmxEPQchFe75oRaE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LTYeng55vQPgy0iL57nWtAo7JzLz4KwAyx3rTEiC9MFrpOZpIOJzHt9Zv/VpX+3po
-	 BS7Y+8narrgFki3mbmBZI+XhVon5yHHdlKVxPyNSjpzPOgucWyQaZUV2AftjXXPVs4
-	 Riyly0gXicEvd6E7PkOWYvRfOUviehZfIqv5hax6fpQNQ60VXPzMN66AmYrxOB0HP5
-	 H4IR8qwbPFyoN3ucSXSNdySKwYIXyffXe6ajyN+AE9KFtl3fGsG0e7mwYAWIMlb3OO
-	 llVVhFFql50gaO29Jk1Ilw4ulpyGMaZkNTmRYnCxJnenjwk0cfw2P4DlVjYQhW9/gB
-	 AfTKJTHe+i98Q==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Benjamin Fair <benjaminfair@google.com>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
-	Tomer Maimon <tmaimon77@gmail.com>, Tali Perry <tali.perry1@gmail.com>, linux-kernel@vger.kernel.org, 
-	linux-iio@vger.kernel.org, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Patrick Venture <venture@google.com>, Jonathan Cameron <jic23@kernel.org>, openbmc@lists.ozlabs.org, 
-	stable@vger.kernel.org, Nancy Yuen <yuenn@google.com>, Andy Shevchenko <andy@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>
-Subject: Re: [PATCH] iio: adc: npcm: initialize the wait queue before
- requesting the IRQ
-Message-ID: <20261214-armored-tarantula-of-contentment-fc3779@quoll>
-References: <20261212034854.2883955-1-yuanfuxie@stu.pku.edu.cn>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp1Fx6dV6z2xyj
+	for <openbmc@lists.ozlabs.org>; Tue, 15 Dec 2026 00:28:05 +1100 (AEDT)
+Received: by mail-ed1-x536.google.com with SMTP id 4fb4d7f45d1cf-6c7627eda34so9075a12.0
+        for <openbmc@lists.ozlabs.org>; Mon, 14 Dec 2026 05:28:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797254881; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FEYIQWYSZsz/adgUsV54CfgEXPnAK1vv+Pti73kvitrIAmsd5gM+EvOYCM639L8xcl
+         WlhuwpF27yIsSyt/6aXFmUfOsAUF002HfII/gKZPmQn7f3pxfeMMOvCaBV2Paackb4Mq
+         mdSMXcNqO3wi1ueHAKrQeutvV7WbCuwNT4ueVqHNfE+l6XdWz4DkAT5T6vAyY5fqU04N
+         7B36e1GIulXegCC+McfBVTw3mb3rDxZcadx5Y3mV8rVB6wghLJN50YL2Al3tajwVDko4
+         b3FI5UplJ5czEYRZv8SGw8UsBfNC2IkSxtRJ/Zft4BnVS6ikmnwIgQOv3JE2xlojtKy4
+         6jTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NEPfaXlEQWqNFlk8wgmzeZtGNRSqD6qh1X47B34pswk=;
+        fh=/PDD1hiCU7q+yzGXSOYsOWH59YbmkSLr3m8gQ9IeTsc=;
+        b=kvsBEhsHNSCiNsdWR4IZyKH8DMKHpawnzmFoia6KCx421/MzMhcEsOBYu9jFxAU0p2
+         1YfMeO6JpUQzihZHH17nD9AXdoJ9dRVqB2MID8IawYVhpo6ROAObBjqnBsh6fRn7tQUG
+         +BRSO4LotzgcozmpINvyIN6QI9r2GNv3yTzUmXzbBQq+bnPMyZxWnIDOlnElMy6TGtol
+         eiItocqOlrJGH4bveEuES6Uf8bgHAhfYULtpffEYnEVnYJyi3UrYcgqDRwKM5FihCMRp
+         PH6j3FHV7pXJ8e5SlwZZq//Ypy9kffVhkHdA0rasHQ2II4ZBJfIEAaSHX9ytw3sBZcQS
+         41dw==;
+        darn=lists.ozlabs.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797254881; x=1797859681; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NEPfaXlEQWqNFlk8wgmzeZtGNRSqD6qh1X47B34pswk=;
+        b=p5juIrJUkz7B/Hcy9tsdhavdaZE0lJqioUOuUkR2uwGupbHaZTp8f/sFZA13rmNrME
+         IR7EDDKLyonwIqKDqWn6MmvJM2leCNRj9aFg2nW14EFxr/kkMQp1yLVvU8Vn1I7YPHE+
+         cHhueKuuI0e8joM0+4i/dZRp7i9tZFP8Dd8XmL3ZZwUabt5tb0TpARKceSwBhsp/DyYM
+         jtFXTVDIJSFKYE1f+czcsSZaarOmhvyTZDdMxQMlgsCkNBLZQNRPY17/9y929s6K1Tfu
+         4Er5XKnPHi1Q8jDhLLQJ2EjU7kERmUNNvM8RYlFBWeSmKZOrmc/tn3y3YBWqTR+gWCxd
+         Dsfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797254881; x=1797859681;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NEPfaXlEQWqNFlk8wgmzeZtGNRSqD6qh1X47B34pswk=;
+        b=WgMyhn9GCg91skuVdJt7Acgp37bAb6q49toTeSQMzRWl9BZX+HlNn6d+JtyEqNiDVC
+         reGn01OHOq2QwrvVAYEuamqwIN7Ib3EjVbbw8V3PjdgOKLYobskiyaUg6nroFWSSXU5r
+         +8xVJ5cbgYHeszRPYQ3sNHGLZsM4hx0fIPxSlRa4JVHHmazjnTuXUQlQ/0Aoi3fnzJ7O
+         FWS8kFEWvT/eL4VdnJU85TtcXDapxElDbrNnTnZJsZjBFy3VVdXkkr1sarywQQFouk0y
+         DAJvaRM8Hwz8MnhVpLvrQysVR7ZiNbM4aGLx8HU5thHR2eUHsxAsfgQu0TY6M6kwFQ48
+         INWw==
+X-Gm-Message-State: AB4q+uF+oc/Nh1pFVEY7BZv5MfU34ufk5Sw4uX0ZnuF5NqM7CHb//F2s
+	NneeWjw3I624IHsq6adfDy9QkP3h4/t4v+iDD/kG6jFAFSjewdXLc2S05DpaefvPlB6ITegdGhJ
+	F1H1rqY1otnswW1okWIDgRhP1iDFydNI=
+X-Gm-Gg: AZFdTZdUv1RI7OX028vrCfdu2QuLwDPx2zsF79/G+gj3xFzkMoFEiD/0Y/WX7zU8HCs
+	AHGSazzmz1uOkNNkC9W47A6IwKUi8VDSGKoGwY6uQz84yZsfCPkov+iEPOQcm/g2Q32js/QYZ6g
+	p01L+pdNLyztoIhykeKOtT818/1xJoS1XNYG/0PHkmuvkCfYdUCewvEC8LuqZUWpBT18aQMBvxQ
+	CQGSMP9r1c9Q+kdC20h+LIVAgxoq+Cpdt0e1CyWMRtgtv6MgzVCkEUqaZGXuwoKmKImnzyLsu1/
+	hAhro7/j4/PohDZ/SQJppK3kx/x0RLrJkAYxjPX5tv1jN87A8CLvaWRT/plOScCcbUl6jUgCs14
+	Ix0HsyGFrRtBoqOdBdRwlrXUNB302qFKKHImw
+X-Received: by 2002:a05:6402:370d:b0:6ba:6fc6:b27 with SMTP id
+ 4fb4d7f45d1cf-6c36cc3aea4mr3561897a12.16.1797254880779; Mon, 14 Dec 2026
+ 05:28:00 -0800 (PST)
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -69,116 +100,69 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212034854.2883955-1-yuanfuxie@stu.pku.edu.cn>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+References: <9716bfd6c819b2fbd2efc48c912361ec363f6f5b.camel@codeconstruct.com.au>
+In-Reply-To: <9716bfd6c819b2fbd2efc48c912361ec363f6f5b.camel@codeconstruct.com.au>
+From: Deepak Kodihalli <deepak.kodihalli.83@gmail.com>
+Date: Mon, 14 Dec 2026 18:57:48 +0530
+X-Gm-Features: Aa3M54qnfDDwNN9OCXO1VGptqY83YDFUE-ZTIa3brK04yFtDrU0_HTk05kjLXJY
+Message-ID: <CAM=TmwXL9DGzDMHpZN6-DP18m-ihRkRN8DAyMef9h=Gn18mq_g@mail.gmail.com>
+Subject: Re: TOF elections for 2026H2
+To: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: openbmc <openbmc@lists.ozlabs.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi,
 
-On Sat, 12 Dec 2026 11:48:53 +0800, Yuanfu Xie wrote:
-> npcm_adc_probe() registers npcm_adc_isr with devm_request_irq() at
-> drivers/iio/adc/npcm_adc.c:249, but initializes info->wq with
-> init_waitqueue_head() only at :278.  info comes from
-> devm_iio_device_alloc(), which zeroes it, so throughout that window
-> info->wq is an all-zero wait_queue_head.
-> 
-> The interrupt line is live as soon as devm_request_irq() returns, and the
-> window also contains calls that can sleep (devm_regulator_get_optional(),
-> regulator_enable()).  Before :249 the only access to NPCM_ADCCON is the
-> ioread32() at :240, which computes the sample rate; the first writes are
-> the REFSEL updates at :263/:274, still after the request, and they leave
-> the other bits as they are.  ADC_EN and INT_EN are written only at
-> :281-:284, after :278.  An interrupt from the controller in this window
-> therefore needs the ADC and its interrupt to be enabled already, for
-> instance by firmware or the bootloader.
-> 
-> If NPCM_ADCCON_ADC_INT_ST is set in NPCM_ADCCON when npcm_adc_isr() runs
-> there, npcm_adc_isr() takes the branch at :106 and calls
-> wake_up_interruptible(&info->wq) at :108.  __wake_up_common() then walks
-> wq_head->head, whose next pointer is still NULL, and follows the
-> resulting pointer in interrupt context.
-> 
-> A trimmed report from an x86_64 KASAN build, with the unmodified driver
-> and an interrupt injected right after devm_request_irq() returned:
-> 
->  BUG: KASAN: null-ptr-deref in __wake_up_common+0x5f/0x140
->  Read of size 8 at addr 0000000000000000 by task repro/87
->  CPU: 1 UID: 0 PID: 87 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
->  Call Trace:
->   <IRQ>
->   __wake_up_common+0x5f/0x140
->   __wake_up+0x36/0x60
->   npcm_adc_isr+0x77/0x90 [npcm_adc]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_simple_irq+0xdf/0x100
->   irq_sim_handle_irq+0x165/0x170
->   </IRQ>
->  RIP: 0010:__wake_up_common+0x5f/0x140
->  RBP: 0000000000000000 R08: 0000000000000001 R09: fffffbfff0c48714
->  CR2: 0000000000000000 CR3: 000000000a36f005 CR4: 0000000000770ef0
->  Kernel panic - not syncing: Fatal exception in interrupt
-> 
-> Move init_waitqueue_head() above platform_get_irq(), so the wait queue is
-> usable before the handler can run.  The error paths below that point do
-> not change: init_waitqueue_head() initializes a field of the already
-> allocated info and takes no resource, so no failure exit needs a matching
-> undo.
-> 
-> Fixes: 9bf85fbc9d8f ("iio: adc: add NPCM ADC driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> 
-> Tested in a QEMU guest on Linux 7.4-rc6 with KASAN and lockdep.  The
-> npcm_adc module was built from the unmodified source; a test module
-> provided the device tree node, the clock and reset providers, an irq_sim
-> interrupt controller and a RAM page as the register block, preset
-> NPCM_ADCCON_ADC_INT_ST, and injected interrupts while a kretprobe held the
-> probe for 1500 ms after devm_request_irq().  The report above appeared in 3/3
-> runs.  With this patch applied, the same injection in the same window and
-> again after the window produced no report and the probe completed, in 2/2
-> runs.  checkpatch --strict is clean.  The patch applies to master
-> b3b75d4f18c4, where the order is unchanged.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/iio/adc/npcm_adc.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
+I nominate myself.
 
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
+Thanks,
+Deepak
 
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
-
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
-
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
-
-Best regards,
-Krzysztof
-
-
-
-
+On Mon, Dec 14, 2026 at 6:30=E2=80=AFAM Andrew Jeffery
+<andrew@codeconstruct.com.au> wrote:
+>
+> Hello,
+>
+> I'm announcing the beginning of proceedings for a delayed TOF election
+> for 2026H2. Deliberations on the lapsed election can be found in the
+> following TOF issue:
+>
+> https://github.com/openbmc/technical-oversight-forum/issues/69
+>
+> Members elected under this arrangement will sit for a shortened term to
+> minimise future deviation from documented election processes.
+>
+> The roll-call for 2026H2 is available at:
+>
+> https://github.com/openbmc/tof-election/tree/main/2026H2/rollcall.json
+>
+> Three seats are up for election. Currently those are held by:
+>
+> - Andrew Geissler
+> - Ed Tanous
+> - Manojkiran Eda
+>
+> All 3 are eligible for re-nomination / re-election.
+>
+> Nominations for those 3 seats may be sent to the mailing list by
+> replying to this email. Only those eligible to vote may nominate or be
+> nominated.
+>
+> Nominations are due by Thursday Dec 31, 2026. The election, if
+> required, will be held for an extended voting period from Friday Jan 1
+> 2027 through to Friday Jan 29 2027 inclusive. Details will follow as
+> required.
+>
+> As usual, disagreements with the rollcall results can be raised to the
+> TOF.
+>
+> Andrew
+>
 
