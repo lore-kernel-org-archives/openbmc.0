@@ -2,132 +2,72 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C5B606A338
-	for <openbmc@archiver.kernel.org>; Mon, 14 Dec 2026 21:42:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DCE8606A31D
+	for <openbmc@archiver.kernel.org>; Mon, 14 Dec 2026 22:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=Ju9jl9sa
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=FvDypxzA
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpDDh2lJZz2ygL;
-	Tue, 15 Dec 2026 08:42:44 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c201::3" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797269472;
-	cv=pass; b=PsObdmh5aqjH7B+Afoa7ZSFFTCl5AuY19TxTgVK9KUEXlWePoS9KE2WphHZVvJKKS/W4VIoWF421BJOeewQDeRyd0mw9HLQPtz9LwwJTIKRq6u2QsVxfuOT854bzCKir6DYDuXTm0J70Wq5VsuBu8llpPu8eb5+P+TnX5+9nHbELQo2pkNcFQh2QP9taShVCWWaAdppvw8caF8QFvephdA5G1rYv7V8sg5fVaJInfpMqEJCl48k9Ktef93fQz4BGVkEGvuTVkECzHaxGYgPq1yh2QpOirbfyNM/67W3v6DdXPW/1PHK87AAEOqBuXcwtd/mI+w6BWPPQc9EdzWbSqQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797269472; c=relaxed/relaxed;
-	bh=2MjvWsaKslgvPURpQ+qMAsPpDWcbQXvIcKpO/ZY4bnI=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:MIME-Version; b=NJhEbGKNKYJtE5YQs9hkjT7pryuplUgxSnK6IIpFl3wIuIL16B+vqVGeU8lRmPqrV7VR5GAhrMzW/68V1gdtyMJFBXAdSodJjUYJRL1AP2ZADVjzBSqFLo5Gd1fBAMaf6LOZ7LQ5lZ8tp9cYTYfM0GAatDFtJgElwj5LwA7Ljk/bIrX9V3J4c+cUXfqBKH0RCTA6Q/vBQsrHYJmaljXTx+RH0EZVgAEvNcMgSsIIjuzeqIgm4wMF1tnS2lcbElnTZRAQTYTnxE0tUPDkDkpjVQueh8wLhr5F+5RUaMUHQ9pAz9Her0sYAQoPb6XTgd7Ik+pJn44XvLC3QmeUeXeoNA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com; dkim=pass (1024-bit key; unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=Ju9jl9sa; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c201::3; helo=as8pr04cu009.outbound.protection.outlook.com; envelope-from=felix.marti@microsoft.com; receiver=lists.ozlabs.org) smtp.mailfrom=microsoft.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpFNG4MSSz30FP;
+	Tue, 15 Dec 2026 09:34:22 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=199.89.1.16
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797287662;
+	cv=none; b=Iati9rfIH3mHEkFMCg1FlliREYo1mbqcCE5GBPiL2PIqSJb1RY6olR7aMQuyWG337rZfPgG+A0929osZqmYsrOID99OUcpwNtX5PZQ4wWnfvvKMm2cvT6/XjQuJj9bCTYQjIIXuNrLYKL7+Y8Wdg/Xxx42V7OemRlF/fVpOW/5DU/H85JOqkjHVi1kL9WUxLdvD+X9SY46roQHnIknOborAA3X9Nlwxw2baNu5BX4gxI4XlvCvJXxM3ndXK1IAB8N6O/8nt8JO4TOPqrHlTT4AQdIZLYFomQf1ndA8+N9OOqzEPj8lYJSTTNWwqz2Y1We/j0LPup1E4WEFZrKAqgTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797287662; c=relaxed/relaxed;
+	bh=eosgUHtPLxFm9X1HVM4j5P9O6akaMrZePAMzUB8PV9I=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=AC8AAcA56ECjR9O1AvIRLdVMWdoQPUQBAAGKC5tB2wVIY4z7AG2pLxkOHvrDVoGfGZS6PgfIOF6LMzmcSTPADwH5tkaTFTijZ2OAHcf7ADOWEFoNUacnjkR5zseKGZO+wdjJ4iR0w2uYo30uKDOTkpMczePu1dfU+sOi7qcas/rp7OQ7Vlug7bf+LMBV+s2J80ZoI2VZXWm6g54cYElLTNi3wO58mnSyHeXyN1y2ZsHxs7h9p1IlS+XkZmnt0v6WyuhQRkeu8BfNSG4ceAvKAVUmQPLI4/2rTLyOPZF7cbcnCzq9Y9kdXBdN76hOQL7egcXgmUVJYUXUTgb2LxUT8w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=acm.org; dkim=pass (2048-bit key; unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=FvDypxzA; dkim-atps=neutral; spf=pass (client-ip=199.89.1.16; helo=013.lax.mailroute.net; envelope-from=bvanassche@acm.org; receiver=lists.ozlabs.org) smtp.mailfrom=acm.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=Ju9jl9sa;
+	dkim=pass (2048-bit key; unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=FvDypxzA;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=microsoft.com (client-ip=2a01:111:f403:c201::3; helo=as8pr04cu009.outbound.protection.outlook.com; envelope-from=felix.marti@microsoft.com; receiver=lists.ozlabs.org)
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazlp170110003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c201::3])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=acm.org (client-ip=199.89.1.16; helo=013.lax.mailroute.net; envelope-from=bvanassche@acm.org; receiver=lists.ozlabs.org)
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp6fR5dkJz2yDc;
-	Tue, 15 Dec 2026 04:31:11 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Jk20psfOWXx1jpyv9uxa9xDIaExIYe+eRtpE1DwnT9YN29Z5GCQjNybCqQjx8g0FA6fBaP5nM8/FDftzmuRKvx4seCzq44zszdKhvWalAnnBfmQWdHU6ErEtm/DRdpfoW3K13BxezUEV5W21gA1D9xe0tTFydUudtEJ00a7zpBRSoxSLBdO2rbv2X1q3Hqkl1ejhDGYOrYKD1txAeN4VpYqQLZGmd3fOLC53pkfJZsDnU05LEG1fiZQuppi1uZ9BIARhkBVn9CNBNJXErktcwGOCfcb3bc3lInW/20PfB+rt52lhIoHQIZXIcYpQMa2fa7YdVhrsjzz6/UR5ULoe0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2MjvWsaKslgvPURpQ+qMAsPpDWcbQXvIcKpO/ZY4bnI=;
- b=qx1wsEaZIf4PiYWTq7zTl4pOXIQCgKrAljoMDfZg9Hnqf+CHHFmjp/mGCGsCN5Rmv0J9Gondccqj5zdSxA6vbughCz4fRByik5jm+Ae5gMzkho6L+oszDx3Y8kDK1btLeSEPsICUS/+h9UMUDiHIBPQJAAVYsMatassTcpTQ1+TPqcgnSxtoRblzP7fF79KGH2ErrqCXGJFJpfkOrGY1a4swvKrWUdmkysvOQJ+22GXanKZISZjFR47bBPkSbG5zYIVBIorlEwUbuusRmR2R4po5fpnll/gHHgjGz61f2xj+GNh4clODYOR/btvwEPQ0I4R4KIN2BL5AsuA9o9252g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=microsoft.com; dmarc=pass action=none
- header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2MjvWsaKslgvPURpQ+qMAsPpDWcbQXvIcKpO/ZY4bnI=;
- b=Ju9jl9saVF4qK8KsJUCQrOuW38weECkhV0NHVYJ65u47fFEuErk8XwXBeKJiOicmQKnLJKvp2nq1giFBRRhawJFUjSqD27LJDRtGYeKeMuU0waCJpOPIsMRHRtuCp2W+lR8JWExcdUeky3sXsq6tN3+y3nhN6a1G345zYB4VQ54=
-Received: from VI0PR83MB0590.EURPRD83.prod.outlook.com (2603:10a6:800:212::5)
- by AS1PR83MB0544.EURPRD83.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 17:30:55 +0000
-Received: from VI0PR83MB0590.EURPRD83.prod.outlook.com
- ([fe80::245:55d0:d602:ba81]) by VI0PR83MB0590.EURPRD83.prod.outlook.com
- ([fe80::245:55d0:d602:ba81%4]) with mapi id 15.21.0731.000; Mon, 14 Dec 2026
- 17:30:54 +0000
-From: Felix Marti <felix.marti@microsoft.com>
-To: Andi Shyti <andi.shyti@kernel.org>
-CC: Ryan Chen <ryan_chen@aspeedtech.com>, Benjamin Herrenschmidt
-	<benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, Andrew Jeffery
-	<andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>,
-	Brendan Higgins <brendan.higgins@linux.dev>, Tommy Huang
-	<tommy_huang@aspeedtech.com>, "linux-i2c@vger.kernel.org"
-	<linux-i2c@vger.kernel.org>, "openbmc@lists.ozlabs.org"
-	<openbmc@lists.ozlabs.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-aspeed@lists.ozlabs.org"
-	<linux-aspeed@lists.ozlabs.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH 1/2] i2c: aspeed: clear bus->msgs under lock on transfer
- timeout
-Thread-Topic: [PATCH 1/2] i2c: aspeed: clear bus->msgs under lock on transfer
- timeout
-Thread-Index: AQHdi/DfmMGmbTNzeUGnvmXq+xDPuw==
-Date: Mon, 14 Dec 2026 17:30:54 +0000
-Message-ID:
- <VI0PR83MB0590B936E1549AEE195C222CF2502@VI0PR83MB0590.EURPRD83.prod.outlook.com>
-References: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
- <20261212-i2c-aspeed-v1-1-eb797754ee51@microsoft.com>
- <ax_1-cCbG4Oddk1A@zenone.zhora.eu>
-In-Reply-To: <ax_1-cCbG4Oddk1A@zenone.zhora.eu>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=microsoft.com;
-x-ms-traffictypediagnostic: VI0PR83MB0590:EE_|AS1PR83MB0544:EE_
-x-ms-publictraffictype: Email
-client-request-id: ef7ae1ed-419f-478a-aae9-ac50dd908082
-request-id: 6530be7a-5283-4b12-741e-08df5a0801f9
-x-ms-office365-filtering-correlation-id: 6530be7a-5283-4b12-741e-08df5a0801f9
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|38070700021|4143699003|11063799006|5023799004|56012099006|18002099003|22082099003|6133799003|7146999003|10067099003|261022105027099003|261021121427099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261022075727099003;
-x-microsoft-antispam-message-info:
- w5TDhLKor7mTtNTMEWFKDzHsnt6o20Oq44uRF8Uz8VLe+BAHVecPMX4POveCkTwptq5+jeeU2jq+vkRYdEBrg+8WRfBSJXk4lctD5/PCF0iogltkVGnQG/X8yz0eppb1yhWOKGtp4v7sOCSk+dO7yxvFCYNX8NFiCv+C0n72kc/i+WiXij36so9bY0aTF9BijrDYkdjAmyd2ZZHpd1nOuAmOXqIk9TWGMbrm50nC36oJdN09l0K7rB5hpsEnXQiBjJUd4AS3YkR4V1gW2X6vzikAIkQqPLQpa7xpchKYYqFtdBvoyPUVzAxhLkjY03w5FZRVevyau0zG/F90HtPNuGUYrdDwL6I+jJhLB6oQShfR3BudY0FpPsJPmTh96F/LeR4qsBXLv0V3yPXigrZ3a/NTQAZWjstODW8FB4VsvjBBXLVF/F8xQSwX+91jJ5qUPblDyJEwYo79ZeIeh9LHJRUFL8ISXz8tB+PMEHl+cPa0McN9HxBf4F7ZfTA5EG8Is9oB85aTJTbo85yPEqS9Wu3WsQVphvJuqYjzKaLn5ADJCEGK9T4FzmcHScdYaAgencRr6Syy3EyvrXgjGFak4f677IJvImAM8rWtDrDhMriQHFxEkSN6P5AxuxqwIxiMsHiqn8QWBRDNF7eo7eTuSsXsdudbWz6iJwfIjNwlS4Acgvj4tLjX6S5B99j1HOs3Qaurk2JwFE35jA8NNw0AV84YKW6b+L8U4tCKJe6CkSw=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(38070700021)(4143699003)(11063799006)(5023799004)(56012099006)(18002099003)(22082099003)(6133799003)(7146999003)(10067099003)(261022105027099003)(261021121427099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261022075727099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?961v4UYf3tf2/y0l1uFBWbCi+H524mMhnFdZnxNKIRxRhv8KAlMM1i+O2hDb?=
- =?us-ascii?Q?Gf/huAhuqMYYa3S5jbIbPXdw2PgB+pYG3Ykqei46n2w3+MgXHIQmNKswI3Yv?=
- =?us-ascii?Q?F81VLl3Pxt9j/e4nW1WlFgZonB4j30tCK0iyVXP9yjArh19mnT/nUCMI14+7?=
- =?us-ascii?Q?ZdDkmzUUzxnGqBdwzLH5otDrJJC8nerOYpVdoma9AvnxhsC7KPiNSJDvD1Wk?=
- =?us-ascii?Q?H/lRZctjg8mbU+srVuAIENRiiec8TqWWompOcilIbfJvpGf6lud4tVH5gYUJ?=
- =?us-ascii?Q?GXPNTlQlFEPNRpDejnuxA9u4i9DrDNC5rLR3wBQSOrvh3DG7HID2jT8eYR67?=
- =?us-ascii?Q?24Na32Zk0Ha8MnlsFZgMvyQimTR6ytYBdzdcoBQXV/RKnbjin/X493hj+GMf?=
- =?us-ascii?Q?m8CB7VNwwkjuptccjrRrp9rxWzwAzvzwyoNO/R39+6VqnH4lZa2wQcfKwex6?=
- =?us-ascii?Q?Q5lOd4OnkGYOIDMFD/9OXG7rd3YqTZ/OC8OCVi92FAJGAQB4XZ2NEABnBuSs?=
- =?us-ascii?Q?UdkIvtHr61J/6jypJmhdnjjjZvTWv3litGh2Nb5YbvxmdRVebMoY6jr+Cy/L?=
- =?us-ascii?Q?3yPsKLo0opFUT91tkJkJTm0ru4FdUjHkUgQt3rLmzRMvkc7px60aRgYjyqyf?=
- =?us-ascii?Q?OH1X94qExhPSx6OPFuB+j7aTnBkn6Spgow5VKXlSu5Fi7JgtPGBA7uvGVh06?=
- =?us-ascii?Q?n8VaCedi46lXn53vbOZbRvjm14D3D1ZhOgtv37kGfMkDBQlPqELubpxX7pJw?=
- =?us-ascii?Q?lbJsnIT8gPxH0pznStef//KG6w12okO9pClt2BeNdt6lBU0TpSA3DxNASEIP?=
- =?us-ascii?Q?rFzhSsYK/Ze7j4NU3i4OH4bY0p+PYCgrhCEKyGzc2rZIw/XN+PdvY+r6m07w?=
- =?us-ascii?Q?7kTobhxN8QRmTLVPreNaT+9YzCnXPNcE+CVgRb/seF2A9t2clGIdaO1KJaTX?=
- =?us-ascii?Q?8NWI8bHoNVLPbJB6Ethq8L7eEmS9f0IexOQWO3e3MeUML/DflBD8TV2Id2yp?=
- =?us-ascii?Q?HJ4KDUgmVuTlG7JUYy8VempjhCme9KzbDSKPfuf6/C71hr3UDKqZ9UQWi9rH?=
- =?us-ascii?Q?/cjmL1H3+r27coKUuQva2eNaZxkGPqdm8qwpedbUJtBCMsVPYPUl7ZYbFN0j?=
- =?us-ascii?Q?gTIMYryCgHUAbnc1g6cp3P2c3CrB2edyno7dueAIiZiCia65PZFDcgGgYjOa?=
- =?us-ascii?Q?b//pa3EkZk02DHT1fAtII3wcBi0AGkvW2Bp7Csg3pDMeEOgsGzZl1a8V/z8A?=
- =?us-ascii?Q?AXEr+hcg3oLRHIoljhYo94GvuPTErGi45Smr635fVX3dpYRY2+uOOclR8MhD?=
- =?us-ascii?Q?4yN0zPfDD4QynYudeH5Q4aZU9mYQLRz/LoVf9kZBe5lWEsGLLztFA4jeAmKx?=
- =?us-ascii?Q?XVfFVpDCTEBmFwsKezyYiVVLMaYMvP8/9HRV5yiRsK+cvNoX49m6AfXJqyZH?=
- =?us-ascii?Q?AW39QfTOOSeRPZl3j+xlUJBME2e+GSyiu3I4ShPS8Lo44AVlskvjKPFTOJT/?=
- =?us-ascii?Q?WD4ajjDEhOn+aUyjev+1AIlaIvbdDao4FEi5cP6bSj1CLN8vLAN4vSUzwsyF?=
- =?us-ascii?Q?TIJzN9jfRQgha4IG514tndHhw/YfF8YZyu12RNw+U5EOI6VtTtJMtghVIPB0?=
- =?us-ascii?Q?tbFDigkv3NXfp4e5PQPqdmMwE6yei7MS2MGWrqyjR/DAjEMS3/G5tkO30k/+?=
- =?us-ascii?Q?WTa8ow=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpFNF08KTz2xnv
+	for <openbmc@lists.ozlabs.org>; Tue, 15 Dec 2026 09:34:20 +1100 (AEDT)
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNC2dW5zlfcTq;
+	Mon, 14 Dec 2026 22:34:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:mime-version:x-mailer:message-id:date
+	:date:subject:subject:from:from:received:received; s=mr01; t=
+	1797287654; x=1799879655; bh=eosgUHtPLxFm9X1HVM4j5P9O6akaMrZePAM
+	zUB8PV9I=; b=FvDypxzAKS/Ec7uxpHW31oYhjMhTLX24XQnnxdAvLwUbA2zvU4m
+	J1oELOIYSSoEJ/k2fEyS6jXOWI5nzvJvuJGCUKLWGTaX2cHB4Pljoc4vEuASzDwF
+	ShWNDacGFBRkwFYRe46uFI4miBcfLaMMRu3Ukc0moIZ4yQb5z6zs0C7LPFOZlKaM
+	J7F09b5fzGsrWNdu1pSO7OhDdQDB4PehusCSnKHH3uiTIRuVZo6As2ISlp/yfk4T
+	e2f7ecb0+DLNKxdBNO/b6csRGcbSJhfkE533dhQBhqDB02jgDb30WCYADPImOY9f
+	SiBEnCCsmHgflUqW2N23qzaXZcMjO6YRtTA==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id qG28l_lQryY4; Mon, 14 Dec 2026 22:34:14 +0000 (UTC)
+Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFN54mdRzlfvpq;
+	Mon, 14 Dec 2026 22:34:13 +0000 (UTC)
+From: Bart Van Assche <bvanassche@acm.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	openbmc@lists.ozlabs.org,
+	Bart Van Assche <bvanassche@acm.org>
+Subject: [PATCH v2 00/23] hwmon: (npcm750-pwm-fan) Fix bugs, clean up, and enable context analysis
+Date: Mon, 14 Dec 2026 14:33:41 -0800
+Message-ID: <cover.1797287344.git.bvanassche@acm.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -139,41 +79,109 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: microsoft.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: VI0PR83MB0590.EURPRD83.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6530be7a-5283-4b12-741e-08df5a0801f9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 17:30:54.8464
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: myIxhT3uFFk9ju9Y9R3xEEHHSNFZgROF28+6Qv2Iu1WjEkm/6rWNkIRjWoxwYhG2d3/2pCcCxvXqCkk5yAm4YQEZ3jIkl68ESCCeuxcWkp8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR83MB0544
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andi,=0A=
-=0A=
-> Thanks for your work here, but I'm a bit sceptical about=0A=
-> accepting speculative patches generated with the help of AI.=0A=
-=0A=
-That's fair. This came from an AI-assisted code review while we=0A=
-were investigating I2C timeouts on AST2600. In QEMU I forced=0A=
-transfer timeouts for 1/2 and tested unbind/bind for 2/2. Neither=0A=
-test reproduced the failure described in the patch.=0A=
-=0A=
-Our hardware logs show controller resets, but they don't tell us=0A=
-what triggered them. I don't have a field trace showing either=0A=
-failure.=0A=
-=0A=
-I'll defer to Ryan. If he doesn't think the evidence warrants=0A=
-taking the series, I'll drop it.=0A=
-=0A=
-Thanks,=0A=
-Felix=0A=
+Hi Guenter,
+
+This patch series fixes several bugs and locking races in the Nuvoton
+NPCM7xx/NPCM8xx PWM and fan driver (drivers/hwmon/npcm750-pwm-fan.c),
+cleans up the driver and W=3D2 compiler warnings, and enables
+compiler-based lock context analysis.
+
+Bug and locking fixes:
+ - Patch 1 replaces a reused stack buffer passed to devm_request_irq()
+   with persistent per-IRQ strings allocated via devm_kasprintf().
+ - Patches 2-4 and 10 serialize fan_cnt and fan_pls_per_rev reads in
+   npcm7xx_read_fan(), register clears and capture setup in
+   npcm7xx_fan_polling(), and fan channel enabling in
+   npcm7xx_en_pwm_fan() under the per-module spinlock.
+ - Patch 5 initializes cdev->data and cdev->pwm_port before registering
+   the thermal cooling device.
+ - Patch 6 parses 4-byte-aligned cooling-levels DT properties as 32-bit
+   cells per the DT binding, falling back to 8-bit reads for legacy
+   /bits/ 8 nodes when the byte length is not a multiple of 4 or a
+   decoded 32-bit cell exceeds NPCM7XX_PWM_CMR_MAX.
+ - Patches 7-8 bounds-check DT PWM channel (reg) and fan-tach-ch
+   indices and widen the fan-tach-ch loop counter from u8 to int.
+ - Patch 9 skips cooling device setup when CONFIG_THERMAL_OF is disabled
+   so probe does not fail with -ENODEV.
+ - Patch 13 passes &data->fan_module[i] as the IRQ dev_id instead of
+   computing module =3D irq - data->fan_irq[0].
+
+Cleanups and warning fixes:
+ - Patches 11-12 convert npcm7xx_fan_isr() to guard(spinlock_irqsave)
+   and group each fan module's spinlock and comparator state into
+   struct npcm7xx_fan_module.
+ - Patches 14-15 free the temporary fan_ch buffer on return with
+   __free(kfree) and drop the write-only cdev[] array.
+ - Patches 16-21 fix W=3D2 -Wshadow and -Wunused-macros warnings, use
+   dev_err_probe() for clock lookups and dev_info()/%u for the probe
+   log, fix identifier typos, and clean up header inclusions.
+
+Compiler context analysis:
+ - Patches 22-23 add __guarded_by(&lock), __must_hold(), and
+   scoped_guard(spinlock_init, ...) annotations and enable
+   CONTEXT_ANALYSIS_npcm750-pwm-fan.o :=3D y in drivers/hwmon/Makefile.
+ - Enabling context analysis lets Clang verify at compile time that
+   lock/unlock calls match function annotations and that __guarded_by()
+   members are accessed only while holding the protecting lock (see
+   Documentation/dev-tools/context-analysis.rst).
+
+Note that the bugs and races fixed in patches 2, 4-9, and 13 were found
+by code inspection and have not been reproduced on hardware. An AI
+coding assistant has been used to prepare these patches and also this
+cover letter.
+
+Please consider this patch series for the next merge window.
+
+Thanks,
+
+Bart.
+
+Changes since v1:
+ - Patch 6: return -ERANGE from npcm7xx_read_cooling_levels_u32() when
+   a decoded 32-bit cell exceeds NPCM7XX_PWM_CMR_MAX and fall back to
+   of_property_read_u8_array() on -ERANGE in
+   npcm7xx_read_cooling_levels() so 4N-entry legacy /bits/ 8 DTBs still
+   probe (reported by Sashiko and discussed with Guenter Roeck).
+ - Rebased onto commit 741be8d29b7e (v7.4-rc7+).
+
+Bart Van Assche (23):
+  hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
+  hwmon: (npcm750-pwm-fan) Serialize fan_cnt reads in npcm7xx_read_fan
+  hwmon: (npcm750-pwm-fan) Return early in npcm7xx_fan_start_capture()
+  hwmon: (npcm750-pwm-fan) Serialize fan polling register and state
+    updates
+  hwmon: (npcm750-pwm-fan) Set cooling device fields before registration
+  hwmon: (npcm750-pwm-fan) Parse cooling-levels as 32-bit DT cells
+  hwmon: (npcm750-pwm-fan) Validate DT PWM channel index
+  hwmon: (npcm750-pwm-fan) Validate fan-tach-ch indices and loop counter
+  hwmon: (npcm750-pwm-fan) Skip cooling device setup when THERMAL_OF is
+    off
+  hwmon: (npcm750-pwm-fan) Hold fan_lock when enabling fan channels
+  hwmon: (npcm750-pwm-fan) Use guard(spinlock_irqsave) in
+    npcm7xx_fan_isr
+  hwmon: (npcm750-pwm-fan) Group per-module fan state in a struct
+  hwmon: (npcm750-pwm-fan) Pass fan_module pointer as IRQ dev_id
+  hwmon: (npcm750-pwm-fan) Free temporary fan_ch buffer on return
+  hwmon: (npcm750-pwm-fan) Remove write-only cdev array
+  hwmon: (npcm750-pwm-fan) Rename _data parameters to fix -Wshadow
+  hwmon: (npcm750-pwm-fan) Remove unused register and bit macros
+  hwmon: (npcm750-pwm-fan) Use dev_err_probe() for clock lookup failures
+  hwmon: (npcm750-pwm-fan) Use dev_info() and %u for probe log
+  hwmon: (npcm750-pwm-fan) Fix identifier typos
+  hwmon: (npcm750-pwm-fan) Clean up header inclusions
+  hwmon: (npcm750-pwm-fan) Add lock context annotations
+  hwmon: (npcm750-pwm-fan) Enable compiler context analysis
+
+ drivers/hwmon/Makefile          |   1 +
+ drivers/hwmon/npcm750-pwm-fan.c | 451 +++++++++++++++++++-------------
+ 2 files changed, 270 insertions(+), 182 deletions(-)
+
 
