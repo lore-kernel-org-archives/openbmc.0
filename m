@@ -2,82 +2,94 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CCBD606A329
-	for <openbmc@archiver.kernel.org>; Tue, 15 Dec 2026 05:49:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810C0606A31D
+	for <openbmc@archiver.kernel.org>; Tue, 15 Dec 2026 10:22:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s3HiCzh5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAukBIH9
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpR2V0gM0z30Vb;
-	Tue, 15 Dec 2026 16:49:38 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::631"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797313777;
-	cv=none; b=cVVKOUd+OZ115HJwXIHGpeYz2RvzrcMDavsRpIO9nhv9JhD1B6W6/KBGqeaM8HdvTiZ8um1SKyHEfjtExErLgjqzmdmnwA3NjpAvjA19ZMLmpJGQc4lxN9gr9yYFw4UZfonZLmoOaMgGUoc7c76F2orTk6yjhoDZQTacWx83H6RmnCgWEsS3gX7/wYmDymRLdbN4JRRiYgAcO0WC3/t5rfKcRx1cdCl9OiOLFmcf5z7bBQ5OUj6uuPbeshYrXf5DtXfBpZ0BwxIxxnZdxiAEzrXYPIwKnITpXQaOHEOpXN+bv8l0MJMM/asmOfbt8eSY7yRF7VOBTvgqOYufhkGWeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797313777; c=relaxed/relaxed;
-	bh=I5ACt+TxEHC4LANHWilpk74RVJaQXsgOYrYaO/85z5E=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=cGmwSHPBRv8tpFL6TxY6PVMr/6kuNomsiOQ7C1W6tFkdBqlJ4w/ikwrIzIlked1sP1VG1sXgURVWk1XhlC4Qg8ptfMWlVpBg1aUN5gfj7O3b/lZQrXhloHJnZ5KNtJUY9rkXl+c5l3mA1jOcXEtzbVsvUxCS3uAA6/7B+crKo1C9bF+2jf0jclHWVlovkhRiW++pT1sEZFt24iKmrO1Qn6c6cUlrT1/Kh43l0HsDnTiLo4A42PmBLWLk8qm0PpLZFPnuStUGL9UdiFL8MOgGvztUByzHgLY/PqOiRnep+Rpa3Nmvd3Gdb5QOiTrdRuD+32noL/6iIplj1KXvuBeKhQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s3HiCzh5; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::631; helo=mail-pl1-x631.google.com; envelope-from=ychuang570808@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpY4n0nWKz3c7n;
+	Tue, 15 Dec 2026 21:22:01 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::631" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797330120;
+	cv=pass; b=epTZxBydsapJa7ifAVE0z0sHejIjBnUlCrZxALgTV/5rrRHIK1+ZXJELXMo1cr4f5Wnu0bylCaTZTCOqXY5yJqn5P3AFlOWE14DQ2u14lvkP01UDN+HIYMuVimwKn6KFKfMQO8T62N2pxlUyn5uFCvVPJam8mGsVgRnmUhr/Twt6f7g6VVomq+H+B1ykJuJ/SGfGII4Mivdbhf1OG8PmuaGUrvnHJd6gb7aZDzpFSgKlwmz7YueBzwr4MAEHnEiojuXpi7QDS8TzELhSgsQz/Lt464DD5k1b9F8T5RLF19K8mY4gHI/SbqEBkGpe8s+pj73+/th3Ff//xXh9CORQzg==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797330120; c=relaxed/relaxed;
+	bh=JlbnH0jQZwSO1IUML0LmaoNCc48ykYLO7vDwOBjn86w=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=ahprhyZ2OQ2iaOuVboq+lfQ43vcS64gKg5vkOkqPEiFkj8g9DC8KCVOmGgIAF1MnTo8KJjU+jMGCMBmXZvaHUlrgkLasMJdsbFy3XxdaE8R+UMdYBRUzYBaf8FDS3b69MEvDntIQJKITiKMjCPHJJm4wk8gsnyHZklinBodqVpQNIlDkvTKjWC7y+lMr9iDJRkH9kudXYFpoJasounUn1v9pGi+CyVdvBjz9fDOve/Z3Cykk7UD/wxaGY/G2fpeHTy2OzKJSYI/WodO8NzN6iqEk7q1pejhbmlyH42qeu2XUI0vWGWB0zNBbTJK09Lp4olGRWNwWtK0lj8AtwhFzSg==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAukBIH9; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::631; helo=mail-ej1-x631.google.com; envelope-from=ojayanth@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s3HiCzh5;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAukBIH9;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::631; helo=mail-pl1-x631.google.com; envelope-from=ychuang570808@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x631.google.com (mail-pl1-x631.google.com [IPv6:2607:f8b0:4864:20::631])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::631; helo=mail-ej1-x631.google.com; envelope-from=ojayanth@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ej1-x631.google.com (mail-ej1-x631.google.com [IPv6:2a00:1450:4864:20::631])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpR2T138Cz2y2b
-	for <openbmc@lists.ozlabs.org>; Tue, 15 Dec 2026 16:49:37 +1100 (AEDT)
-Received: by mail-pl1-x631.google.com with SMTP id d9443c01a7336-2f4b1592265so2386065ad.3
-        for <openbmc@lists.ozlabs.org>; Mon, 14 Dec 2026 21:49:37 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpY4k2c8lz3c01
+	for <openbmc@lists.ozlabs.org>; Tue, 15 Dec 2026 21:21:57 +1100 (AEDT)
+Received: by mail-ej1-x631.google.com with SMTP id a640c23a62f3a-c5235be7be9so93730466b.2
+        for <openbmc@lists.ozlabs.org>; Tue, 15 Dec 2026 02:21:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797330114; cv=none;
+        d=google.com; s=arc-20260327;
+        b=a00usJAq0zx+3ujvWNaP8au4c3sZMiNMOtKjXCkh62UIv6bjN1ojbMH5W8wFcX/FTT
+         5TLqpLhjcBTbKiCgwHavm5s9FQINo4PK7DN8dEidfv8oYIVju95/Slbe1tD4cI/23AkN
+         LiTr9PPCoZP7L9dXwjmbIUWW3+q+gjuDBhp8iMONvGAJsWCf7Hta2AGNzDfKuAeaPdXP
+         Iv4GpTnpjeF77IQC1p1wzvAWO2I2kgxAjLG9E2mmaBOVVj558urpkE/t2BDox5cG37ob
+         vxZxd7l4g0xnGs3PaEUYY90WIEUBECR8+sQ6S+LffKZbibhlk4v+j31+8l7l+pZ1mYqA
+         HmyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=JlbnH0jQZwSO1IUML0LmaoNCc48ykYLO7vDwOBjn86w=;
+        fh=bEZRiGFExmF2ONsj7/Rq/5BjdTDtZvbGBMUoTIi2MJg=;
+        b=AUqhrGWBPjpkAfVvXzasBOuglGcWl249vOr9dBj2UCSUxhUHhGaXnwlwr7nRTZTRPo
+         G6/CiypdJmvkSX4LQI1JXYoZYHe0MwH2dQJeWhzoeJwyTG0UOqTqEpoDKVFPdWga2lBH
+         EgIxVh2zyHOD1+eLhcfVr9Q7uBs/+AkWxc88Ec+yUYAe5FYOfIAlxFAynk6snqw5P0Vr
+         1Kb6/j4LchjRhP5KikvkoU6FFdpWKCkr/w3nrERPUM1hawRG1wnWhGuFDay3t/DuRRup
+         joPHviQMIesz8xqGRjyeiCOPy7q/YGNWt4TyREJ/EXSKTaa2BqcW2Vrm6D31biDX4NeV
+         zFQw==;
+        darn=lists.ozlabs.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797313775; x=1797918575; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797330114; x=1797934914; darn=lists.ozlabs.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=I5ACt+TxEHC4LANHWilpk74RVJaQXsgOYrYaO/85z5E=;
-        b=s3HiCzh5KqQ+wOa6laY7VOteh0b8hvo95bSLIbRBjAqr0ZYDA/3ylh5sfjjcnSt7VT
-         XNv73i2x4zL/+lwi6zSFnDBlv2wqXHLCAQ8tEU0Vc4cZ6KveVNjvHPAK1H+KXv6tUbs0
-         i8zJwYiqOWPxq6OVKc65IJlk6muaKp93B1qQSTCLOU71kBQt/wEG4flfmcrr8cv3CqG+
-         QTx1w5iQ9sPtsMzhrJJli4e62pBIJT8UflJQLY5fL8xoDObhjmjhst7FBxQX9LTmG5Rh
-         cRI5ywrp9lIsTWl6YGn2PMcl3daB+KUCOjueeqisE5mPIzgUbsvlaKXWRRXfF8Xpzbab
-         DtYA==
+        bh=JlbnH0jQZwSO1IUML0LmaoNCc48ykYLO7vDwOBjn86w=;
+        b=EAukBIH9MP7jLKFiQwdxjrwbMFvIdDjNUmgOMY4T5nn3NURVMc0poSdgdgqvTaXQT2
+         HfApijRzKPOrmFkPWPJS2GajUiq7cfKRImQ8wW5NH9G9ZmEtNp40ErEnLHmNpu7oyvQF
+         miPoIeI5+IkHq02fGIcoyjkd1IdfPlMj4dx6E35has+00MVDeIgxuAN62T5T+LKF/K1y
+         97z9y+qVIzAu3uDEuZ8cujkUKD+NAvl0LaK9l2GWc0MWrwHQfLpm2wZKmkDaK4cdY7/u
+         B1hd/rD1U9yLcmp+P1S63lsHmY+MxS3FAo32pWu9N8YOlxVWTSqLCFBBhr9uSyd1HPe5
+         4DOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797313775; x=1797918575;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I5ACt+TxEHC4LANHWilpk74RVJaQXsgOYrYaO/85z5E=;
-        b=XB7LsS8utuIoLtcCwcFkaeJQYYXCjs+I2U/EohltdQk0XPrmQjsyQ0XLqZ1SGfC/Je
-         j7oCSc8Ir1gSDdMN7cZ+pcMChosQtbUxoj4ts5mqcPo6C1k4qyHchzy3cqH7RZ/5F30C
-         Zsj1yD7ziGuZ88DE68LCj+SYTz1r1qKdeyJjTsyYOQC9NP0C7ucF9qRR850O/4MGqDlT
-         Dd51xXcYNXvPHQxxKGHLvNJlMIu6Pz8K044gs6cu5Svk8XkcJPTtrQYfxmg7cZ7dXyLv
-         oIgDL9XwP8qvuayrPADJu7+UkG+RBopdxhve2w98AGq/SPw1OHG/X82e+BZ3K2/QVOMu
-         uKdA==
-X-Forwarded-Encrypted: i=1; AL+hErGSB0QioWZ7AXVqu5oKS7ZAKhc5J7je2j4w00bSYYIhhJN69wxQ3ebkFYj8TLStgQSqKpd0RcQg@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGEn9wE6CGb74sGT+dhmZtYfEgmdxZcdX2uaOCdnu+eyQzQH+FN
-	T4hJEPWB7PoqzIFBETICw2tVSOxCJ2nNjZnwgl/owE8fJNruksZhnnzY
-X-Gm-Gg: AZFdTZfPm9Esypc+ykidtbIv/bGJI3ItSNOqKPH1maWSYgXQVwGqpXThwVkLTQVV8Mo
-	MbBYvlpA1rkvBm6h74tYSV11NvtuUTBMucTwQTSCNAvhqAxWUkRdRp7vFggXa7ruh+jfxrswvno
-	BuRYQe76FQs/gzvnY2na25YdMpmXL1APZu4UMYRdVw5qYR+AdguLoKsXa3Mao2WWLLCzgdzL01F
-	q4PuZoAG29kDw7QAlt7tcEI2EypRkd5dT5QQQCSx5iYG6OOi5tejM+cun3/mSHhDpXm3+wwRB7B
-	7D6P8+4x4/1qf5xtSpytTdIQRNFxdAEbxt5cyUzKX9YlZfo0AbrfyOA0M7HykuwEnQp/aTGyhDF
-	MiRk8hvCV29AfIVnCvHeL4dj5aZYlUZ64WEoDu9p1oFoDttEIzfD1PkKJ2MrPhOOMQCGPAlYgoB
-	3xP/KIIb0U/3hT3c4uuCnCNz+vYUFgnPn1yjvtWhlyK27/yeIpAWvGK6QgaARBoOOc7qZ5Au4WB
-	8x1cmZJNRz8bI9YWTi1yS0sI+GvNaaZq/l0XPheC7WeW+1eLmkKJUOVtzAS8YpTCOCalMkN00Lv
-	XjsFr5cIA/iaE51bTxeZZlK2gnzPsbysv3uI0qj5iSrFGZh62VtaNKjyJtxKbrhSq9nxxhmZZkC
-	Go45aLfCv+HBxJHqI6eNLhF77cj8zm1g=
-X-Received: by 2002:a17:903:2b04:b0:2f0:6055:33e8 with SMTP id d9443c01a7336-2f5047b977dmr7823435ad.64.1797313774836;
-        Mon, 14 Dec 2026 21:49:34 -0800 (PST)
-Received: from [172.19.1.47] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509ce8f6esm6623755ad.68.2026.12.14.21.49.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 21:49:34 -0800 (PST)
-Message-ID: <3b4d3edb-c57f-4ac0-a4ca-76e163b05fbe@gmail.com>
-Date: Tue, 15 Dec 2026 13:49:29 +0800
+        d=1e100.net; s=20260707; t=1797330114; x=1797934914;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JlbnH0jQZwSO1IUML0LmaoNCc48ykYLO7vDwOBjn86w=;
+        b=aXj8s6M+VAGMeqhIr+Zn9V0Y9FI+Eh56PFf9i+L5lNIyAqvWJ2EH8k9rXTkFgWwbwC
+         vtjMc8oHy/5jRwFbZQBPp6R+0FFc2cmZky8FYG1SStWV+cNFsF+45Wk396ABGwf5JzGl
+         R69gdfSAvGr28lDjT5u3+nz+dJAVUmwZp71kJRB9IltKESG/8w0ZvWFtwWtM1CDLG8ai
+         WjriJ/6eaEEAMYlkbPuUHx031ZE6inwJPtdBIY3dXcJ/wpYQvdCMEwn63PzaOwsudOko
+         UNB1417Un0G3tXuKaTQzVSLVoB7iUWUPMUpfZl4s5WXc7N4uYHmOjC7PcQBVIzySxcmD
+         CpwA==
+X-Forwarded-Encrypted: i=1; AL+hErH2S6H2GbO7UtEYNWsM9PTAuHR1kX2G4Udy0OcSyJrB5YslK+2OjR+K4K7XTGnKCYL/hexmB18h@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFUab2p4BIkePSoWsDbBM1vTbLhng8cpVjiwqkifl6k3XStcr6B
+	tzNXoQeNsAxu5C2PSnvsfaoGXscC5bLvd8PXQXEeeQOOEWSaf7xsyeeNXQ4ewDI4UrYKHE8IYUa
+	6J8hO+6D76LioqiLopWnwgeZTYwA+uos=
+X-Gm-Gg: AZFdTZfKS0TwtgQFKqF02vA5b1/8d87/Fxfa+fszOBse8jy4clVgNH9C4Xr8y/AV9Te
+	Hf18GSAPShftnfCKkn84P5Usnhq13D+m1PXlYh8INvzNJ6b6DoQjVc4etEGJE7ebamg5aS2gWSF
+	4N9014dQtbATwf6AchgXEc/uwOq37PokXgM6TDG4r5yxq/o7fNolXKqq722UA+6HYJm8Ea8wS5o
+	/NxS9m4uxhbIAbF7cBlipF6FGW61MRzhKyZZGFFz89t05bdmZapaD1jhzL8VGOm1nWHove7sxj3
+	NYKjMLkUHix51UajNdCFLwlGfy1p8tKQ9WmG3urkRkpjFbJTN0bvYpHUjolOP5b63DJz4NcPLbr
+	iFNvskMDgxPPyTSKQYZuqECKUo83tUR8LYN6Es/85QU+q+UYQH3IPH0Nvu9cfqDqb7PyPP0bK6B
+	bo3dQmCg==
+X-Received: by 2002:a17:906:9f8a:b0:c55:4945:37e4 with SMTP id
+ a640c23a62f3a-c564b83baf1mr148530966b.32.1797330113302; Tue, 15 Dec 2026
+ 02:21:53 -0800 (PST)
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -89,59 +101,142 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] arm64: dts: nuvoton: ma35d1: Drop HXT clock output
- name
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org,
- openbmc@lists.ozlabs.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-References: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
- <20261210-perso-ma35d1-upstream-dts-v4-2-67e778368c77@bootlin.com>
-Content-Language: en-US
-From: Jacky Huang <ychuang570808@gmail.com>
-In-Reply-To: <20261210-perso-ma35d1-upstream-dts-v4-2-67e778368c77@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+References: <9716bfd6c819b2fbd2efc48c912361ec363f6f5b.camel@codeconstruct.com.au>
+ <CACWQX80wg9GhOjcwHg6dRBCMJm9PtV0c9tk+TeeQ_hbkqcCGsA@mail.gmail.com>
+In-Reply-To: <CACWQX80wg9GhOjcwHg6dRBCMJm9PtV0c9tk+TeeQ_hbkqcCGsA@mail.gmail.com>
+From: Jayanth Othayoth <ojayanth@gmail.com>
+Date: Tue, 15 Dec 2026 15:51:41 +0530
+X-Gm-Features: Aa3M54psk2WfpioVib3XnoITC99t43BgUsF_YBpYEfU0ZEKdMJTZP4eA29aUt-w
+Message-ID: <CACkAXSopcEu6nciqtdRRi3mhxDfvVOK=cNVdVg0=gVkRti8fLw@mail.gmail.com>
+Subject: Re: TOF elections for 2026H2
+To: Ed Tanous <ed@tanous.net>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>, openbmc <openbmc@lists.ozlabs.org>
+Content-Type: multipart/alternative; boundary="000000000000f2a3150662a98654"
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--000000000000f2a3150662a98654
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> The clock-output-names property is not useful since there is only one
-> output clock, and the naming of that clock would already be clock-hxt
-> after the node name if we were not providing that property (so very
-> similar). Just drop it.
+I nominate myself
+
+Jayanth.
+
+On Tue, Dec 15, 2026 at 2:56=E2=80=AFAM Ed Tanous <ed@tanous.net> wrote:
+
+> I will nominate myself for re-election.
 >
-> Clean this name so that both HXT and LXT are defined in a similar
-> fashion (since from a description point of view they are identical).
+> -Ed
 >
-> Another solution could have been to rename it "hxt", which would have
-> been more aligned with the other clock names. Sashiko complained that
-> this could break DT compatibility with an -EEXIST error because of
-> the colliding names.
+> On Sun, Dec 13, 2026 at 5:01=E2=80=AFPM Andrew Jeffery <
+> andrew@codeconstruct.com.au> wrote:
 >
-> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
-> ---
->   arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 1 -
->   arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 1 -
->   2 files changed, 2 deletions(-)
+>> Hello,
+>>
+>> I'm announcing the beginning of proceedings for a delayed TOF election
+>> for 2026H2. Deliberations on the lapsed election can be found in the
+>> following TOF issue:
+>>
+>> https://github.com/openbmc/technical-oversight-forum/issues/69
+>>
+>> Members elected under this arrangement will sit for a shortened term to
+>> minimise future deviation from documented election processes.
+>>
+>> The roll-call for 2026H2 is available at:
+>>
+>> https://github.com/openbmc/tof-election/tree/main/2026H2/rollcall.json
+>>
+>> Three seats are up for election. Currently those are held by:
+>>
+>> - Andrew Geissler
+>> - Ed Tanous
+>> - Manojkiran Eda
+>>
+>> All 3 are eligible for re-nomination / re-election.
+>>
+>> Nominations for those 3 seats may be sent to the mailing list by
+>> replying to this email. Only those eligible to vote may nominate or be
+>> nominated.
+>>
+>> Nominations are due by Thursday Dec 31, 2026. The election, if
+>> required, will be held for an extended voting period from Friday Jan 1
+>> 2027 through to Friday Jan 29 2027 inclusive. Details will follow as
+>> required.
+>>
+>> As usual, disagreements with the rollcall results can be raised to the
+>> TOF.
+>>
+>> Andrew
+>>
+>>
 
-Reviewed-by: Jacky Huang <ychuang3@nuvoton.com>
+--000000000000f2a3150662a98654
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Best regard,
-Jacky Huang
+<div dir=3D"ltr">I nominate myself<div><br></div><div>Jayanth.</div></div><=
+br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=
+=3D"gmail_attr">On Tue, Dec 15, 2026 at 2:56=E2=80=AFAM Ed Tanous &lt;<a hr=
+ef=3D"mailto:ed@tanous.net">ed@tanous.net</a>&gt; wrote:<br></div><blockquo=
+te class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px =
+solid rgb(204,204,204);padding-left:1ex"><div dir=3D"auto">I will nominate =
+myself for re-election.</div><div><br clear=3D"all"><div><div dir=3D"ltr" c=
+lass=3D"gmail_signature"><div dir=3D"ltr">-Ed</div></div></div></div><div><=
+br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Sun,=
+ Dec 13, 2026 at 5:01=E2=80=AFPM Andrew Jeffery &lt;<a href=3D"mailto:andre=
+w@codeconstruct.com.au" target=3D"_blank">andrew@codeconstruct.com.au</a>&g=
+t; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0p=
+x 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">Hello,=
+<br>
+<br>
+I&#39;m announcing the beginning of proceedings for a delayed TOF election<=
+br>
+for 2026H2. Deliberations on the lapsed election can be found in the<br>
+following TOF issue:<br>
+<br>
+<a href=3D"https://github.com/openbmc/technical-oversight-forum/issues/69" =
+rel=3D"noreferrer" target=3D"_blank">https://github.com/openbmc/technical-o=
+versight-forum/issues/69</a><br>
+<br>
+Members elected under this arrangement will sit for a shortened term to<br>
+minimise future deviation from documented election processes.<br>
+<br>
+The roll-call for 2026H2 is available at:<br>
+<br>
+<a href=3D"https://github.com/openbmc/tof-election/tree/main/2026H2/rollcal=
+l.json" rel=3D"noreferrer" target=3D"_blank">https://github.com/openbmc/tof=
+-election/tree/main/2026H2/rollcall.json</a><br>
+<br>
+Three seats are up for election. Currently those are held by:<br>
+<br>
+- Andrew Geissler<br>
+- Ed Tanous<br>
+-=C2=A0Manojkiran Eda<br>
+<br>
+All 3 are eligible for re-nomination / re-election.<br>
+<br>
+Nominations for those 3 seats may be sent to the mailing list by<br>
+replying to this email. Only those eligible to vote may nominate or be<br>
+nominated.<br>
+<br>
+Nominations are due by Thursday Dec 31, 2026. The election, if<br>
+required, will be held for an extended voting period from Friday Jan 1<br>
+2027 through to Friday Jan 29 2027 inclusive. Details will follow as<br>
+required.<br>
+<br>
+As usual, disagreements with the rollcall results can be raised to the<br>
+TOF.<br>
+<br>
+Andrew<br>
+<br>
+</blockquote></div></div>
+</blockquote></div>
 
+--000000000000f2a3150662a98654--
 
