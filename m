@@ -2,93 +2,93 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A707D606A327
-	for <openbmc@archiver.kernel.org>; Wed, 16 Dec 2026 14:15:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20084606A320
+	for <openbmc@archiver.kernel.org>; Wed, 16 Dec 2026 14:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g7aZVSd2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GYkHO5Of
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqGCF6PDLz3chy;
-	Thu, 17 Dec 2026 01:15:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::634" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797430505;
-	cv=pass; b=EiBt0R2SXRGbGgRsfP4m3cUvPZtv7KaKMWm+72w2SYz52J7GQOHiNxPYRSDbYebD60Y7edLtj7CGhaiSSDm62WCn151Z1mur+E7w+5RpMFJwGcRWj3C0fafcd9t+HOUBUCUX7n6/8aNj2K2W12kK1ax90btrwDgfZct2NOk8T4z0pBSU/rN/7fQzOogPX2yTUZzONMNkTGlJqs2AqEWBJbtXzbdE/j88kSx2+/95SOUPDpBw+/CwfX4FgfICM0adqgH1J6meq0K7iqa+K4VU/mYvFnu8nKZktaU2FXFOrFldWfmKmNgJcShQI3Zitmpvf/fM//3U6oSmUbHCbfgtAg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqGCv43tlz3ckQ;
+	Thu, 17 Dec 2026 01:15:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::62c" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797430539;
+	cv=pass; b=F1VSOFRrREcum7P7iKYX0j09S4rZxVA/LAwD9uqLmFPtOoyKNF5viQJOfutEPqQZnMborPTOnOZwKMfXsypnn78SrhiNWgginlkGrKOJD9OCXykzzWvgXQ+BAg7XNhOssAKAK0V70cqQ9EaHbZuv4JA4L3vBE4ZNygJerx7DFlp9PLaW1HeUoonybPoby/DCYscN76qWuRhZ/ARjxKbzu8tmty7/7ZO3HxOYwx0tV9kvoT0iHfhV00/z30s1ZQFPp+LqUaR91ZddxdZ4qQbIkIbCM8vShsIJ8utVQ/xovZATbMtIj7ZHTas7ruY36YnA1t4zvNR64ppo2EZtw0Qduw==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797430505; c=relaxed/relaxed;
-	bh=bU4ivsflOllPKYsIsr1hRySAxGx999y2CMltS9pwEI0=;
+	t=1797430539; c=relaxed/relaxed;
+	bh=05Y1/ZLaX5n9n6uXQraOqIXdlsdsW6hQl+RlG8Y5QKg=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=lRWx2SmFmbI7SoFyPYRm0+5Zir7yDMprRS2DdwhX1WIQ693DClymuDSWIJdWQ+5qui2EQLPvG9c3BPvDKV86cA8mf1YQFk0YMYLIiAP9zcd54VHuPGdsC6FRUdpSO58cFAy7kOeECU4fGm0N7hdW5iHGU6oBKeFjfMTok17GTJM90oFLTNlqlIpFgvOVRsLadY1VNh1uQ1SLmi5h59NXoZBFQCN8wkxps6WoXpvDklB4B5fAHXCMemDZ3UzMkZCCV/89C4RK2j6/9FJEUE7zMOwiWJ6pNoQkzhbUEvCsFkIpRjOdlfATFt21O2+agMiunV4ktbGKhZu2xEumy2qZtw==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g7aZVSd2; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com; envelope-from=tmaimon77@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 To:Cc:Content-Type; b=Z0h23AaVTr54Y+EFj5fXAzXGiNSVjHjXSiA69TVBOKwZ7zXXHYTR2J++9nx20Xs8P650EKwRv9spxMyjJ/ysT1GdLe5/7nHQGgkCuVHzTuPb1Mrt4PW+XvokT53eFOZ0qAMSd+A+DFA7oOeA04csC33PyurTp3g1k3c3ST171OzC8Vs6C14bzT+sP7fU90DZpjSb6ayv5g//EMA/gJTZmSfmoOGyVhaVa8QEJqqfb7HM+gbUHccBqlrezEbDhsJ5f9a0DzK8hS892sKrxG5BJy4IAJNlT7Y8mNBpzMn3nkMrc4XWOzZuYjKUfjzgk0MBJgHsSzCsKWiCsQi1KCcXyw==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GYkHO5Of; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::62c; helo=mail-ej1-x62c.google.com; envelope-from=tmaimon77@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g7aZVSd2;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GYkHO5Of;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com; envelope-from=tmaimon77@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-ej1-x634.google.com (mail-ej1-x634.google.com [IPv6:2a00:1450:4864:20::634])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::62c; helo=mail-ej1-x62c.google.com; envelope-from=tmaimon77@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ej1-x62c.google.com (mail-ej1-x62c.google.com [IPv6:2a00:1450:4864:20::62c])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqGCD2ydbz3cdh
-	for <openbmc@lists.ozlabs.org>; Thu, 17 Dec 2026 01:15:04 +1100 (AEDT)
-Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c5688a6079fso14652766b.1
-        for <openbmc@lists.ozlabs.org>; Wed, 16 Dec 2026 06:15:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797430501; cv=none;
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqGCt2xw3z3cfn
+	for <openbmc@lists.ozlabs.org>; Thu, 17 Dec 2026 01:15:38 +1100 (AEDT)
+Received: by mail-ej1-x62c.google.com with SMTP id a640c23a62f3a-c566eb60272so189406966b.1
+        for <openbmc@lists.ozlabs.org>; Wed, 16 Dec 2026 06:15:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797430535; cv=none;
         d=google.com; s=arc-20260327;
-        b=qunWy3YTPG9p2sTjsE/T+zfWHiQq05MavHRch085A574WluFdtBnEl8CRcAFbzEpqa
-         C4XqXkxf+yG8IITep5Ew69WpYJlEs5Y4U+/PH0qwD7CoLEMgkm0JFAkbDiDT6lM7/d+z
-         XifMU1NYMypd7jghZVP5aSTOXKi+Xyu4hdZnLHj+O1ON6g5OjgBNUIYttpEF+IO6uHfT
-         HDGzeprEykhQSwPcyDSTtpsKP55Tel+uyyfgC9S1L6Act01jdWq4HipVpEXHZDr7taIK
-         waAwYBztZut4GjJ5apkFZsP0I3u3lvJvN6tZ+8RpsKaRmPLsm1uPYLmCAdSbvCQ9ihuk
-         MyUA==
+        b=fvLIY57zDg92qA+43ebHsYTvjqvKK5b0VquT1mi1Rikp1oX3RJykmyY5NQsJKOA0JR
+         MKJ+/TJqlbpD8/9VYMOLb2DRvK0ir5FUwFFWEqIgggCZn1ePEzKBmxZjsJ93mGO8tt0p
+         fhEYPzULjNVdEXSGRFb9EgyMJsJuZo6UP1iWAbaXOR8A+PsZINyW6URXLjXT+cZPmG4F
+         3hyt97sweaxypJ+CpR/6PdoGrw94oLukGn8SIQ4lvZfat5CsIkRNinbd3BypWLR1Lwka
+         C6pI/+y5uCXDvOW/dhVOvgKm1AYS1P/WPaJv9VfSWCw28Iw/16l1fJYLsYuL5yqpGKf6
+         jXmQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=bU4ivsflOllPKYsIsr1hRySAxGx999y2CMltS9pwEI0=;
-        fh=+cASj3DA3/BPalPAvMmzd5iynDafFplGkWeRxskob3o=;
-        b=S3ZEDE4gariWfiIV/bbWNzn3NFNW8X4lgSS0A8BJVk0hEnDDpufxJ8B+4wExnbcLPE
-         Bg2PSGzZzi/BFknSRgL8xdp0Dr1bEdxdOR3ICsvwgdZRsljeg/GTLlCK4bGG/fEid8VV
-         Ki/Sc3csIL24Y+ZZMBlc4HA6dX7eMCIeKIkKswDPtbCzm4elz8qnSYuCTYRCsoKqR0PP
-         HxSXRWXIVBItl8b+2gNr/j5r/suqUpHP8Dc9aYIo9SvER8sX1vjJ4ig2m0UJruBMtIoG
-         wxRMxWWdsDBdIscAHqn8eUDSyrS2LDC0TAL4XPzPbi/TtpVvgNNC6IyKg3JWcyTc+IMY
-         ycdw==;
+        bh=05Y1/ZLaX5n9n6uXQraOqIXdlsdsW6hQl+RlG8Y5QKg=;
+        fh=HiCrd/HrvV999tmLpcFwZYLxNp/6fowAHbQqrY7pb+U=;
+        b=WIFaDVxKPgS+znvKVm0Ego6kLQNrpxdcUX1a9DUaRwh201MvaU44EROISp5ItpTKKO
+         IP5hKK+e1xaFKZi7qf7hTJt72jpngk83B8o/cnmu/heW/6rQKqdc7i9rN1FG/fQ/Ar3I
+         J8GUkINC47hr5UH8y6TWRVSbdts9OKNRZfRByzwla+94/zMRfMOgAXgS+ovEPDLgPrSM
+         FWguVgi48bcExg1b2L62izTYVqagaBO8OqxR8czqYIctsHRW8MLkvoRM3C6ZdQJ72niV
+         q/Vd5ddMLDhJio/FbTfSVXRAOuFL42geU3xywvXY9PeiW5tFgp5NkAkIyBOqeX765dfI
+         pqnw==;
         darn=lists.ozlabs.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797430501; x=1798035301; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797430535; x=1798035335; darn=lists.ozlabs.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bU4ivsflOllPKYsIsr1hRySAxGx999y2CMltS9pwEI0=;
-        b=g7aZVSd2BQYNQlf36ITQ4nkEwaFlW/uEwoEcC5+R4lslLe9sVOjm0jyrlyolazGDy0
-         ao11YqQX8EoGMhG9dghHilB2MkPU5VIEtj+AGAGOwF7XwkgJAmWPi2SRDjyJg1w3RtaU
-         lRlJGc6rGg/H/nM86M7puviqfOqLMR8kHhNql4ZV53Vz8wEhmvlvdsaPzOgcVc8cfjga
-         /fTqmNHfFm9p26UNr9Z/abRv166l5sym3SfyNVmMKXVZb5ikoThv/sqpFzRK4cAOX+bo
-         hVLcZ314qPv/G2iu4CJjyQQ/A9H8ea8IKCAq4QJIK4veQZBz+TWulWuFHFPAk1dShWk5
-         umZQ==
+        bh=05Y1/ZLaX5n9n6uXQraOqIXdlsdsW6hQl+RlG8Y5QKg=;
+        b=GYkHO5Ofm/hwhP8BbHgX+id6G5lmTbRa5B/cM5YLzVWWLhCVdbHHgi54h2VvFQmkLy
+         G2tap/C8RJK3/hA7f2y2gvoGc4UGr1CTMrRwRtbaYNKHwkougBpZ0HR8G1WivqrCfkrI
+         nRKfM7avg1XVBISieibXIALsT+Fg0vV7kWireH4Z7I4jN1GEADla5ZHZ+cdllUolaHsN
+         wSdmglEY2qVNRA10T8EqKyudW0ptiyjD8+V4lI7r2SY9mDnJedLhMySwZNwr34QFo3Tu
+         ZScJ2xAUec2s/MSfB39TvNCTvba2/MLEJthGOJSeuOGuVtkN0UywSFe6hwTVaoXiAk3M
+         UN4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797430501; x=1798035301;
+        d=1e100.net; s=20260707; t=1797430535; x=1798035335;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=bU4ivsflOllPKYsIsr1hRySAxGx999y2CMltS9pwEI0=;
-        b=Yu8f1NSP8Qc4UoZAlkwOsGkCH9uQaKej1aPdZpphBKAzHoLanh2cZeOmQceBmGjnsr
-         2dG9IbOiHaDNjCHLFwMeMtgM1IFA5iKQUyXAaHwZ6qc9+wWWdUkVEKVPDM/bZb3wNP9/
-         8jqhzirdAJbzbA8mY5BpSxOYvVvZaBe4NOZRuqMTMs2FXmBjbBRKfSItTdm0TfDxYymA
-         VUd3IdCyjrEheLKDZo6SZFRd0JYXCfuEVDsLhzln8GyhylQOpIOV62JRk+C2YDP5F6l2
-         dkuYXWPhWyoJiO5GtT5T6bYqBR4j84YHiio6ckeg3zN9Txy01A0RwJ4BYWMxe7z64h3w
-         mRyA==
-X-Forwarded-Encrypted: i=1; AL+hErHSOj7IJvZIEpwr/xhwwp7Gu7yLfAvTqmNHy8ZlJxiw/SEjovOozaAGySgKySQSLTVCF3FYNAcl@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFq5vCkPBop+UkTSNiksP9CH/lrbFlYOdZUMaxJLpO2ro289lm5
-	UpenMmd2dxr3tCQJ5zqr026W0Jz/oYSwjGhdGxflKMXCRNpXFU4OFpg+7pJhKuZPKIxENx/VYMb
-	ymHtqBiYxwPQ0mGA8b4msNV1VtceA71o=
-X-Gm-Gg: AZFdTZeHcvz/0WPt8U0EQBL/UWOkUq+EIT4oOhsYA9Jv3aCYjUREusNiTXN08gpeWNW
-	xEVxMhR6YrBOYQ89Khg0QLUgSKm08Vfs/Ba/GHfV0KIQZFl3YhLWci/tvJmPlOYwzX2GCj7zxw8
-	iNJf/04FzwwFuxbrrpM2XMta5Dy7HGBaxop4YrzPqTBIUP09G0sx7c3z+kol40Jc8WtqDazhHUb
-	NCmdVg7lWA0to2+zX5l8QjJ0R1sS8zjAxIuiIxF7z5HxI3jZCE7yuYiiOjXKBSbAOtLd9jFq1o6
-	mcbVVwLdl1wkDtnG52jGGFxEw+gcXywyBoetJcw5uuB7JKONgYJi+ISEL4mVQE8Yoihb6QPKHaI
-	sz1TwayakzpfIX7EBoEEZAQ3bu+FRTEhL2BH1HBCKfa/KnGhltpGf125wElU=
-X-Received: by 2002:a17:907:e294:b0:c55:854a:55aa with SMTP id
- a640c23a62f3a-c56915cdf30mr6215866b.8.1797430500512; Wed, 16 Dec 2026
- 06:15:00 -0800 (PST)
+        bh=05Y1/ZLaX5n9n6uXQraOqIXdlsdsW6hQl+RlG8Y5QKg=;
+        b=bOHZ5HXP3gXgrmDMT7+D+c65UViqiOvN+LNMHD88oG+/OJUyB9eCNUVXa4mydzzMqO
+         PwFv1Z40zos3l21jguKVoWp3lNiPjtka8sTjv/e3DJ/RVtwfApPJGuzVFK1EMxfL/5OJ
+         RVif23AT1lTXOQBoAQi77A+z8yILONghEABCmfFKLHdjWTBbhbLLl39fu8z3AggRtozu
+         NQlOE6B1d5hHxFS9JOXqUZHAxjkgThFwuXoW/diLE+AVRLwyZB8x8fNT4GePqf4OZIym
+         aqcGSCZZSu2MzDVDO6VoA4MLKuZoE7NM3pG5f+BGwsB7a4mWVPUA4EKBWxL54OMz1Xqf
+         HodA==
+X-Forwarded-Encrypted: i=1; AL+hErH8pOqGhB/me7DIiagYbi8oN5dRKyj8XOOIdI5svek0JWNYW2cUV6NcRnywafl8pDC/jbkzzGsA@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uG0JAcva+RIr0sgEExRiL0QtUGCOlNQJZ7er3MHuuRIILhwNL7B
+	Mncy8bQc5lLK0xXFvF4wxI9PzCzdk0x0M+QXCJa1QPXcpejCcVb7xXPb4agS5OeL+32px4t6CFf
+	GsEDDONIcaacUpkIAwPC//W/YFRct4rJMPqX9
+X-Gm-Gg: AZFdTZeYLYWMCLbPLEkC+CcqD7zuXq836nByKy9cOwK9C5R98pbntAfadG6hf7dWY5Q
+	2dxrH6pF6rreTjEsVTowzN5Ld/aExM/ZAqkzuMSn2km7RLW8p8/AEu3Hr2AtIhhVDjehE4ugu/E
+	2wpVObBgzNld9tELECeG7xAL969awvztSe2Bw6EJmBhroh+X3SRpwx0LLv9sntviDOdkUvp/Vno
+	Q0oSqu60guvcrWbu4x+cwBk6JENS6ZkBp5zRIsR0yhwElWWhcEu7WHHjp9LzC4YkS0QyKCLLfoX
+	rtCoSrtEa15cUF06yA4qpmYLWultaiZ3DjSYzJq9gKteqmd9lINKCpp+4sL2oAvGXU1gaQNfuEZ
+	63vOrA/ymkvPK2zx3iUr6rDEJoHWSZlhdb7biKBMeYNoaqOZCRHdwfYrWY10=
+X-Received: by 2002:a17:907:1c89:b0:c52:5c9b:ffd5 with SMTP id
+ a640c23a62f3a-c5675207196mr213117066b.46.1797430534721; Wed, 16 Dec 2026
+ 06:15:34 -0800 (PST)
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -100,14 +100,13 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1797287344.git.bvanassche@acm.org> <e09e2a9fc96eef1ede7e02c0f97de91291108385.1797287344.git.bvanassche@acm.org>
-In-Reply-To: <e09e2a9fc96eef1ede7e02c0f97de91291108385.1797287344.git.bvanassche@acm.org>
+References: <cover.1797287344.git.bvanassche@acm.org> <f0d2efae5acbab57b58c8764ff81646bee7db56e.1797287344.git.bvanassche@acm.org>
+In-Reply-To: <f0d2efae5acbab57b58c8764ff81646bee7db56e.1797287344.git.bvanassche@acm.org>
 From: Tomer Maimon <tmaimon77@gmail.com>
-Date: Wed, 16 Dec 2026 16:14:48 +0200
-X-Gm-Features: Aa3M54r8xGFc7OMP9mStduDkXDgGOT_ehoCDLK6H4CX6LGPh9mKz7vm7cwpqSz8
-Message-ID: <CAP6Zq1hCjT+X4pN1nCtQhsyyk67pujVQ6fi=kPDahZG9eX3DNA@mail.gmail.com>
-Subject: Re: [PATCH v2 02/23] hwmon: (npcm750-pwm-fan) Serialize fan_cnt reads
- in npcm7xx_read_fan
+Date: Wed, 16 Dec 2026 16:15:22 +0200
+X-Gm-Features: Aa3M54o920E7fK14Jc7QGCEfXyvwtE8jYWj5MBascX92C1mnUFZ5IMzHmzYA-oY
+Message-ID: <CAP6Zq1g1bWC3YwsGfGBXVWRqxTCQR23yva8D5T=B4Eiy=--VkQ@mail.gmail.com>
+Subject: Re: [PATCH v2 03/23] hwmon: (npcm750-pwm-fan) Return early in npcm7xx_fan_start_capture()
 To: Bart Van Assche <bvanassche@acm.org>
 Cc: Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
 	Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
@@ -124,69 +123,124 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 On Tue, 15 Dec 2026 at 00:34, Bart Van Assche <bvanassche@acm.org> wrote:
 >
-> npcm7xx_read_fan() reads data->fan_dev[channel].fan_cnt multiple times
-> without holding fan_lock. Because npcm7xx_fan_isr() updates or zeroes
-> fan_cnt under fan_lock[module], a concurrent fan timeout can zero fan_cnt
-> between the > 0 check and the division in npcm7xx_read_fan(), causing a
-> division by zero. Similarly, a concurrent update from zero to non-zero
-> between the <= 0 check and return can cause npcm7xx_read_fan() to
-> return a positive value instead of 0.
+> Invert the FAN_DISABLE check in npcm7xx_fan_start_capture() to return
+> early and unindent the function body in preparation for moving the
+> spinlock acquisition into npcm7xx_fan_polling().
 >
-> Read fan_cnt and fan_pls_per_rev once under fan_lock[module] in
-> npcm7xx_read_fan() and compute the RPM using a single assignment.
+> No functional change.
 >
-> The race was found by code inspection and has not been reproduced.
->
-> Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
 > Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
 
 > ---
->  drivers/hwmon/npcm750-pwm-fan.c | 19 +++++++++++--------
->  1 file changed, 11 insertions(+), 8 deletions(-)
+>  drivers/hwmon/npcm750-pwm-fan.c | 85 ++++++++++++++++-----------------
+>  1 file changed, 42 insertions(+), 43 deletions(-)
 >
 > diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-fan.c
-> index c8686bbd10f2..6e7a38a875fe 100644
+> index 6e7a38a875fe..bda67520ef36 100644
 > --- a/drivers/hwmon/npcm750-pwm-fan.c
 > +++ b/drivers/hwmon/npcm750-pwm-fan.c
-> @@ -1,6 +1,7 @@
->  // SPDX-License-Identifier: GPL-2.0
->  // Copyright (c) 2014-2018 Nuvoton Technology corporation.
->
-> +#include <linux/cleanup.h>
->  #include <linux/clk.h>
->  #include <linux/device.h>
->  #include <linux/hwmon.h>
-> @@ -565,19 +566,21 @@ static int npcm7xx_read_fan(struct device *dev, u32 attr, int channel,
->                             long *val)
+> @@ -268,58 +268,57 @@ static int npcm7xx_pwm_config_set(struct npcm7xx_pwm_fan_data *data,
+>  static inline void npcm7xx_fan_start_capture(struct npcm7xx_pwm_fan_data *data,
+>                                              u8 fan, u8 cmp)
 >  {
->         struct npcm7xx_pwm_fan_data *data = dev_get_drvdata(dev);
-> +       u32 module = channel / NPCM7XX_FAN_MAX_CHN_NUM_IN_A_MODULE;
-> +       u8 pls_per_rev;
-> +       u16 fan_cnt;
+> -       u8 fan_id;
+> +       u8 fan_id = NPCM7XX_FAN_INPUT(fan, cmp);
+>         u8 reg_mode;
+>         u8 reg_int;
+>         unsigned long flags;
 >
->         switch (attr) {
->         case hwmon_fan_input:
-> -               *val = 0;
-> -               if (data->fan_dev[channel].fan_cnt <= 0)
-> -                       return data->fan_dev[channel].fan_cnt;
-> +               scoped_guard(spinlock_irqsave, &data->fan_lock[module]) {
-> +                       fan_cnt = data->fan_dev[channel].fan_cnt;
-> +                       pls_per_rev = data->fan_dev[channel].fan_pls_per_rev;
-> +               }
+> -       fan_id = NPCM7XX_FAN_INPUT(fan, cmp);
+> -
+>         /* to check whether any fan tach is enable */
+> -       if (data->fan_dev[fan_id].fan_st_flg != FAN_DISABLE) {
+> -               /* reset status */
+> -               spin_lock_irqsave(&data->fan_lock[fan], flags);
+> +       if (data->fan_dev[fan_id].fan_st_flg == FAN_DISABLE)
+> +               return;
 >
->                 /* Convert the raw reading to RPM */
-> -               if (data->fan_dev[channel].fan_cnt > 0 &&
-> -                   data->fan_dev[channel].fan_pls_per_rev > 0)
-> -                       *val = ((data->input_clk_freq * 60) /
-> -                               (data->fan_dev[channel].fan_cnt *
-> -                                data->fan_dev[channel].fan_pls_per_rev));
-> +               *val = fan_cnt && pls_per_rev ?
-> +                       (data->input_clk_freq * 60) / (fan_cnt * pls_per_rev) :
-> +                       0;
->                 return 0;
->         default:
->                 return -EOPNOTSUPP;
+> -               data->fan_dev[fan_id].fan_st_flg = FAN_INIT;
+> -               reg_int = ioread8(NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
+> +       /* reset status */
+> +       spin_lock_irqsave(&data->fan_lock[fan], flags);
+>
+> -               /*
+> -                * the interrupt enable bits do not need to be cleared before
+> -                * it sets, the interrupt enable bits are cleared only on reset.
+> -                * the clock unit control register is behaving in the same
+> -                * manner that the interrupt enable register behave.
+> -                */
+> -               if (cmp == NPCM7XX_FAN_CMPA) {
+> -                       /* enable interrupt */
+> -                       iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TAIEN |
+> -                                           NPCM7XX_FAN_TIEN_TEIEN),
+> -                                NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
+> -
+> -                       reg_mode = NPCM7XX_FAN_TCKC_CLK1_APB
+> -                               | ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
+> -                                                              fan));
+> -
+> -                       /* start to Capture */
+> -                       iowrite8(reg_mode, NPCM7XX_FAN_REG_TCKC(data->fan_base,
+> -                                                               fan));
+> -               } else {
+> -                       /* enable interrupt */
+> -                       iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TBIEN |
+> -                                           NPCM7XX_FAN_TIEN_TFIEN),
+> -                                NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
+> -
+> -                       reg_mode =
+> -                               NPCM7XX_FAN_TCKC_CLK2_APB
+> -                               | ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
+> -                                                              fan));
+> -
+> -                       /* start to Capture */
+> -                       iowrite8(reg_mode,
+> -                                NPCM7XX_FAN_REG_TCKC(data->fan_base, fan));
+> -               }
+> +       data->fan_dev[fan_id].fan_st_flg = FAN_INIT;
+> +       reg_int = ioread8(NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
+> +
+> +       /*
+> +        * the interrupt enable bits do not need to be cleared before
+> +        * it sets, the interrupt enable bits are cleared only on reset.
+> +        * the clock unit control register is behaving in the same
+> +        * manner that the interrupt enable register behave.
+> +        */
+> +       if (cmp == NPCM7XX_FAN_CMPA) {
+> +               /* enable interrupt */
+> +               iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TAIEN |
+> +                                   NPCM7XX_FAN_TIEN_TEIEN),
+> +                        NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
+> +
+> +               reg_mode = NPCM7XX_FAN_TCKC_CLK1_APB
+> +                       | ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
+> +                                                      fan));
+>
+> -               spin_unlock_irqrestore(&data->fan_lock[fan], flags);
+> +               /* start to Capture */
+> +               iowrite8(reg_mode, NPCM7XX_FAN_REG_TCKC(data->fan_base,
+> +                                                       fan));
+> +       } else {
+> +               /* enable interrupt */
+> +               iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TBIEN |
+> +                                   NPCM7XX_FAN_TIEN_TFIEN),
+> +                        NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
+> +
+> +               reg_mode =
+> +                       NPCM7XX_FAN_TCKC_CLK2_APB
+> +                       | ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
+> +                                                      fan));
+> +
+> +               /* start to Capture */
+> +               iowrite8(reg_mode,
+> +                        NPCM7XX_FAN_REG_TCKC(data->fan_base, fan));
+>         }
+> +
+> +       spin_unlock_irqrestore(&data->fan_lock[fan], flags);
+>  }
+>
+>  /*
 
 Thanks,
 
