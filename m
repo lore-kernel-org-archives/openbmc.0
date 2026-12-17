@@ -1,92 +1,67 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517A8606A31D
-	for <openbmc@archiver.kernel.org>; Thu, 17 Dec 2026 17:18:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D655606A32E
+	for <openbmc@archiver.kernel.org>; Thu, 17 Dec 2026 18:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tI57Pyrr
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g/akp+Ho
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqyDF5XJdz3bmk;
-	Fri, 18 Dec 2026 04:18:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797527901;
-	cv=none; b=DfSBb52cGExo7P670OKk7BZDviOYUNCDSaAlQBDoi/ZejXwCaCCFZGMQ/iZR+U4LkW8MaqPngZvaHJIX7bbyyPLJCBqkqaZRmzvpCyeuVdT3ZNKf1DnedHjPSZAS9+JXaRHZD3N/B+Fqt6aJwbGkHdR5hxaIsza2EaGrwxXXqofD4QtCBDUuSvxrxoDy6vaal/FtYvzX8rmnvLQVVtVhuc4LrWiT4RWFtsPbo53Cg+AfwiSKGHkXnG04nsBERAmi6YqXRJwpRE+25wby6f8JYcDjFDOQKMc6A8R/lF5BMUhpCx9gA16STIhfgsCl1d2b7m340NOISKmBiD7IxrCCdg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqzTY5Zj6z2yjs;
+	Fri, 18 Dec 2026 05:14:57 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1246"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797531297;
+	cv=none; b=FJ4gKQRTUzRSvQRCqXRn6fV6yKEasjmt+ZYTM+XLHcsDpj/FqlsEuvkLK7zoEDsnKzYdCE4em6O7ENTy5fmbnFG+8AFgmw3xsudAu4hX6/1+jV+mzJkpOL4Q/JVByXeTTuEt4Jq3mWHQzz3afE+ggYuNTseNZ7GyHGNxVpWuY5XWHJiVLuANu9aPIe/SloAw0oz9HxYP1gu0red+s4FVqQ9fO2M+cEz7PL4aQ+h4lxYfOmZq+gN1qxzqd8pgRgPiq71sJKBxeKB2k77XXdBT2Q+fiKV5a1lSoWGo1otUEYCwi8TvlCYQ8YyZ0agPDJ64LyKv3++mAJNNDP3HbV1aEg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797527901; c=relaxed/relaxed;
-	bh=neK8ykxN0CLE3iDwU2OPLdqbUPb2ZoIcC4Mee9l4oxc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type; b=nVL1VTXoKshjhVxigruXQDOcGkgipiIC55ZGgmC9qAOqZUiZgTnGeo49Ql08dY/lDLYIwMUR2jtnhZHt7FyEM7IwCHtKC+pptWfk1yT8KLHlS3nDIIunED4yYD8Cqf3SsaE3YOxSlh3sqGkTwfKJVZ0IsGtKhKT649z+XZcdcagCtaJM6hO+sTTabywnaxRwjveFRrQlLtc4hD3qoXKNCLmsPBRs2qGm9OKOxc77lpZeKhH4Fg6pG19gDxBrk9rKIjMuh4VsST4Nxl3LSWoqP0LL5DXuvoUJNLRGbByR921QGpb0Bj2ajVHkXE/H+DzP53/crgdZ4P9AXz9wvUX3Iw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com; dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tI57Pyrr; dkim-atps=neutral; spf=pass (client-ip=185.246.85.4; helo=smtpout-03.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org) smtp.mailfrom=bootlin.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+	t=1797531297; c=relaxed/relaxed;
+	bh=pTQ7gztaTwoSNok6J9sU/WYVv/xG7xewx6Yizzy3LTA=;
+	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=Y4EDuQVRGYj2mE2zCPN2tNKWVijfL04N5DOT837gooJNMpspMh1q26MqmnwKhjbPEuhdeaAHKtKkNJNup0H0QqW44OQLrQWi+2/2g+Ic0WdirBKRijOblEQ7+DyyBR5yeNrwPZg8pA9GTwpmazaMsaZzR62G+CpcGxnesJsRhNAH+Tu30QoQGSbtN5xMoXSdgmfj+ro7A4pmPVBzf16trxQUeiPZNRtc4K5Z/ZjHj93Ib/R3KnzMNbftTQoYjGYL5IkLngW0YY9uc8kOiXYJat3nRZIHA7/RRiEEwfoHta9whg1gt4KoSw1IW6k6kgfCmLqR9LZ2UXR0p0E8nYQ0xQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g/akp+Ho; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1246; helo=mail-dl1-x1246.google.com; envelope-from=3ncykawgkb9k9g658mthbjjbg9.7jhjk9i6h7gdnon.jug56n.jmb@flex--elbadrym.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--elbadrym.bounces.google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tI57Pyrr;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g/akp+Ho;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bootlin.com (client-ip=185.246.85.4; helo=smtpout-03.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--elbadrym.bounces.google.com (client-ip=2607:f8b0:4864:20::1246; helo=mail-dl1-x1246.google.com; envelope-from=3ncykawgkb9k9g658mthbjjbg9.7jhjk9i6h7gdnon.jug56n.jmb@flex--elbadrym.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-dl1-x1246.google.com (mail-dl1-x1246.google.com [IPv6:2607:f8b0:4864:20::1246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqyDD270Hz3bmM
-	for <openbmc@lists.ozlabs.org>; Fri, 18 Dec 2026 04:18:18 +1100 (AEDT)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6C2214E41A0E;
-	Thu, 17 Dec 2026 17:18:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 176E860439;
-	Thu, 17 Dec 2026 17:18:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 71883103C11C7;
-	Thu, 17 Dec 2026 18:17:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797527886; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=neK8ykxN0CLE3iDwU2OPLdqbUPb2ZoIcC4Mee9l4oxc=;
-	b=tI57PyrrDeYpkhO+JsvD19plbiIJSjSygiSHwv+Yu/JF6iyZpEzCT8KMPa0H3TyFF4hqto
-	fo0ocbHjoBr7TbSsHSEi3JG19vx7IT0EZFYmYGito1eB/wfI/KkvXgLH5osuEJPSTw2tZH
-	yO8ia3JjO02gpPZXODcsXZzYed2NTD9k3sJgl7ZnIJ76tSgVfY8R0FdVmsfWNYfV+w4nb4
-	h2l5RMwMzuh8Rp0EcyKdq13Lchy1YAiJEH5FLp/sDN0G2CMWB7Kgl9dURgPYLO5fn3/TBE
-	wpzyJUJtRBcM7cNajco5q4uM0x4fQDqOV4FvpaLtHgnCpnVsN+ngD0Kbf0f2oQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-riscv@lists.infradead.org,
-  linux-stm32@st-md-mailman.stormreply.com,
-  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
-  openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk> (Mark
-	Brown's message of "Fri, 27 Nov 2026 15:03:39 +0000")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 18:17:48 +0100
-Message-ID: <878q1nddxf.fsf@bootlin.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqzTX1hbvz2ygm
+	for <openbmc@lists.ozlabs.org>; Fri, 18 Dec 2026 05:14:55 +1100 (AEDT)
+Received: by mail-dl1-x1246.google.com with SMTP id a92af1059eb24-1b6202bd000so1712312c88.0
+        for <openbmc@lists.ozlabs.org>; Thu, 17 Dec 2026 10:14:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797531293; x=1798136093; darn=lists.ozlabs.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pTQ7gztaTwoSNok6J9sU/WYVv/xG7xewx6Yizzy3LTA=;
+        b=g/akp+HoEzBNvKRdmKjrMT8axBVivX9+jPSP7NEo42ZXd4xiXoWDU84Yh2ULoMI9Kf
+         dyHr0UkSok1jeNW/umCI6KcRjQKqCxKBnXDFYvvN9+W35EdbpDIIF3eiauKOC4xf2hCh
+         y0gdwIwrYRkQOlahsV+txfMcZakpGJKHkvmhfbzU/tG+wNo/e+zguvaXo5Pjl3epm8M/
+         X8QAEuCDYAVRzOU5Syle/teehh7i1xiJNB6o/O5GOZmxwKisgDOwK8VIa7d+26l+mb43
+         o9FbKLIPb2IF5UGjJ3CtHIfgwX+8MEJ4/oKBFtnEfPUoG1J7YPnFLCOs1WZ7V1ObE9f8
+         yEQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797531293; x=1798136093;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pTQ7gztaTwoSNok6J9sU/WYVv/xG7xewx6Yizzy3LTA=;
+        b=LIWlNBn9OavNJ/xM+1/85ZklyGnDwjgYnQXpbeQlBsN9umd5gXDiTUNEzucv8H2gs4
+         P70vJQYRMDAcSRdBJyuzLX8HTNZcpB2aR3/AfYG+1idBfC3CIHu0bhKISnbRxdxq5MhM
+         VKE1RMwaL2qCcOdkasdFLbZMSNtlAT/Flr3/xjSh1no4VTnHYcBU3W276oIrhAN97rfL
+         4qBokpR7P+SP6ejd+0vE9D8FNT1duYrrjvm9DHzSvCPLiS+RgNnb5iMvTtWDMFPnfYGO
+         wneoj3XNvF7IzdCmfoq/xlDfOhrCZ/ldfr/+r9UHyCcT//9DxacFI2iNlDhWfnHNQyjy
+         q6Ow==
+X-Forwarded-Encrypted: i=1; AL+hErEv1HcaEcgQpe90/WiIDiP9snE62D02G0adF+Bn8OpWyvI14pIR1DVCAf+98CnaneIKrRzHB7Jh@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGU2fJjjrZh+lmlz7VBVuwUs+/6oaZ656sAyXTJ+WwdtvI4EIlJ
+	TmOPn1WYaX6wnu+PrE+SL9/Oe+iFUM5HSaxJ7fmaix77ou5H2PCa+YS5uVAa/RGCHUi8tM0hjMM
+	4CsEOcoMKr3DmHQ==
+X-Received: from dlea1-n2.prod.google.com ([2002:a05:701b:4201:20b0:1b9:56c:17f9])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:701a:cb8c:20b0:1b7:78c9:68b6 with SMTP id a92af1059eb24-1bc0acc866amr2410931c88.12.1797531292874;
+ Thu, 17 Dec 2026 10:14:52 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:14:51 GMT
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -97,51 +72,61 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
   <mailto:openbmc+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+Message-ID: <1797531291.series_1_spi_aspeed.v2.00.elbadrym@google.com>
+Subject: [PATCH v2 0/2] spi: aspeed: Speed up SPI calibration and avoid wiping
+ slower timing
+From: Mo Elbadry <elbadrym@google.com>
+To: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>, 
+	"=?UTF-8?Q?C=C3=A9dric_Le_Goater?=" <clg@kaod.org>, Mark Brown <broonie@kernel.org>, 
+	Cooper Huang <cooper_huang@aspeedtech.com>
+Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	linux-spi@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mark,
+This series updates spi-aspeed-smc calibration to:
+1. Iterate HCLK dividers from fastest to slowest and stop on the first
+   passing divider, avoiding redundant sweeps and fixing a bug where a
+   failing faster divider clears the timing field already calibrated for
+   a slower divider.
+2. Use a single 16 KiB read pass per grid point during the
+   AST2600/AST2700 2D timing sweep instead of 10 consecutive reads.
 
-> Please do not stack serieses on top of of each other like this,
-> especially not enormous ones like this.  It makes it far too difficult
-> to track what is going on.
+Changes in v2:
+- Patch 1: Updated commit message per Cooper Huang's review to accurately
+  describe clearing of the slower divider's timing field across
+  AST2400-AST2700, added Fixes: eeaec1ea05c0, and added Reviewed-by /
+  Tested-by tags.
+- Patch 2: Added Cooper Huang's AST2600/AST2700 EVB calibration timing
+  and grid comparison results, dropped the verify-and-retry loop per his
+  suggestion to keep the change minimal, and added Reviewed-by /
+  Tested-by tags.
 
-These were marked RFC, I didn't thought you would try to apply them, I
-instead wanted to show off what was going on since it is a pretty
-impacting series.
+Disclosure: An AI coding assistant (Gemini) assisted with drafting and
+compile verification; all code and commit messages were reviewed by the
+author.
 
-The series is now independent and has no more dependencies.
+Mo Elbadry (2):
+  spi: aspeed: Iterate HCLK dividers from fastest to slowest during
+    calibration
+  spi: aspeed: Avoid 10x repeated reads per grid point during AST2600 2D
+    sweep
 
-Based on the feedback I received, I decided to go a little bit further
-and I would like to completely get rid of the notion of 'dummy byte'
-which is a real pain and is mostly incorrect due to the concepts of
-buswidth and DTR which are imprecise during those dummy cycles. Instead
-of doing a partial transition like in the v2 of the RFC, I am now
-preparing a complete transition. This means, each and every controller
-driver that implements spi-mem operations is impacted.
+ drivers/spi/spi-aspeed-smc.c | 30 +++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-At this stage the series is like this:
-- 6 spi-mem changes to adapt the core to the concept of dummy cycle
-- 66 convertion patches to use dummy cycles in all relevant spi-mem
-  controller drivers
-- 3 patches to convert SPI NOR and SPI NAND to producing dummy cycles
-- 1 last patch entirely dropping support for dummy bytes
 
-The series is big, but except the core changes (about 10 patches) which
-are a bit thicker, the others are not so complex. I kind of dislike
-partial transitions that last indefinitely, so I am more in favor of
-keeping these patches grouped, but I know the feeling when receiving
-'patch bombs' like that. So let me know how you think this should be
-handled.
-
-Thanks,
-Miqu=C3=A8l
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
