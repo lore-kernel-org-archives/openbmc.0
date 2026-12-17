@@ -2,49 +2,61 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7B5606A31D
-	for <openbmc@archiver.kernel.org>; Thu, 17 Dec 2026 12:05:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70177606A329
+	for <openbmc@archiver.kernel.org>; Thu, 17 Dec 2026 13:30:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=artisan-casalibus.fr header.i=@artisan-casalibus.fr header.a=rsa-sha256 header.s=default header.b=k5uFWmIM
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqqGd0gW5z3bmc;
-	Thu, 17 Dec 2026 23:04:57 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=211.20.114.72
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797509096;
-	cv=none; b=oI6HABPSUZ1473q8HDlLDR0S2mNuTr6AhbeoJp6vXnaPBe81eNO3pqrT3ZpdJFCXjzDJCA+nYSGVbVt/yGpi+0onvSVSMQ3aHwR0ifDwvNl19fHkmlTplU6eWesW0W0z7ECrkX1xMw8HOntzLfK5OkskQ2gbxTFvzTnJpw4648pt1qB5a2ks8DdXwgLVEUOx4mjhBG5aFFnowIp32TVhFRvaIFPcIemHOXVWsAeRrROdU/NM3L2EBK54OuL1QUUSBHjLSZySVWn1alhjBHr1QdnIUtWldDkOQtyeHtzNe8CCVKNmo3yuRWQK/BwudBCRkvmKxLROQ66+eKtMvNnzeA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqs9m0m32z3bmH;
+	Fri, 18 Dec 2026 00:30:52 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=109.234.163.212
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797514073;
+	cv=none; b=YYgruLSNHhDs2XaEUe9J7x6tWd1zxhPx5AA8nuZSxV4VnLi104NlATlpLeEJLKsuWcIRsHrh4YYYpNpQi5Xqqfb09TF80TF3n/7yLuAoQxN9YMC1abglchtDR+QdLWG8dxcVn0nUa3088bMxNerwFgmU2nyLv7SzFaYe7bcuyHW+RKUweoEEgrdreT0dSo9JRSDqiq254atSbtUTB83ZB6VzbelyHM1mCU5xO8dbpGH0G8aIi4GwAMRGmucwqHUpPnaaBf800J6yguj9wKWF2pZeNqt9I2ab5vYva5waLTkGZPlAllZE4osrBaCB9k5zJw4954dMhr8/d3Y4ZB6EOg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797509096; c=relaxed/relaxed;
-	bh=zkBx8id7bKINgupqWcMHDtQD8bxQkeg4gg/HVmjziDs=;
-	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=Rx/i2l0C7kUC8Ho3lGUOELR2RTvsGVKlbCLBitCzVk+TG1k8P7QcNes5HaOmQ5G0zAZhjSzY9wwkGjyWGyQnZUy8i7UWcmlEokObu1B9LgFiLsIT3FJxEWdPmA5GqaKwcu+JFTzXWTV9vsgOqJ3VoEJfqB8lhudtwZFk3irzFrlN9ZpUi1L2d3xjJCfZ0WBNtRb+Y6FBUrF/IfavkKxZM7aeUBj7onkDaihLNA1XkGVTSK9XPgizcVcB/MH40rIXogCKPTQ67f1aziGZNzNYncDg1YDUxPRQOChcvk4Gz6bm2+KlZIwy6Z/78XvnCtojavRgNKEW4zFhV5gxNRzhSg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; spf=pass (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=cooper_huang@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=cooper_huang@aspeedtech.com; receiver=lists.ozlabs.org)
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	t=1797514073; c=relaxed/relaxed;
+	bh=vmTEpL7YHGKuYMpZIhwWseC5fkgHJU+fjCFW7swG+j0=;
+	h=Content-Type:Message-ID:Date:MIME-Version:To:From:Subject; b=mV8gMw9SsEKyIkOhV+CfUatzs+AgaSH3RpjfMUJ56gCv6cKfUeODISloqTJsGoblsVCcfds3gLMzm5esKsswGMEKppdwkukbTtzxgISF/Wm2wj1VjxOAY+Lmielms2YT8FvnsyOK1WqpdP9dZ2eTEMNEVFgGUIzUEIBCOirgyuebrZc68kKJS4kAcug+kdbWMC/rGCY+ZgTraCJu49RkHTd6/IUGo8ZOV3Eih2Ac+u/Tj8SKMHyR7AqlF94BWn3gl2xcIgsPDcu+W7QZan+oJ2i8tiHEig6zgS6bXdEtjHTx+5MRPUQG5w6bYSlgET5M5r6Tumg8dyzvQNoO+Rq08g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=artisan-casalibus.fr; dkim=pass (2048-bit key; unprotected) header.d=artisan-casalibus.fr header.i=@artisan-casalibus.fr header.a=rsa-sha256 header.s=default header.b=k5uFWmIM; dkim-atps=neutral; spf=pass (client-ip=109.234.163.212; helo=please.jabatus.fr; envelope-from=henri.appert@artisan-casalibus.fr; receiver=lists.ozlabs.org) smtp.mailfrom=artisan-casalibus.fr
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=artisan-casalibus.fr
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (2048-bit key; unprotected) header.d=artisan-casalibus.fr header.i=@artisan-casalibus.fr header.a=rsa-sha256 header.s=default header.b=k5uFWmIM;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=artisan-casalibus.fr (client-ip=109.234.163.212; helo=please.jabatus.fr; envelope-from=henri.appert@artisan-casalibus.fr; receiver=lists.ozlabs.org)
+X-Greylist: delayed 474 seconds by postgrey-1.37 at boromir; Fri, 18 Dec 2026 00:27:50 AEDT
+Received: from please.jabatus.fr (please.jabatus.fr [109.234.163.212])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqqGb6tKMz3bl5;
-	Thu, 17 Dec 2026 23:04:55 +1100 (AEDT)
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 17 Dec
- 2026 20:04:50 +0800
-Received: from aspeed-fw03.aspeed.com (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Thu, 17 Dec 2026 20:04:50 +0800
-From: Cooper Huang <cooper_huang@aspeedtech.com>
-To: Mo Elbadry <elbadrym@google.com>
-CC: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>,
-	=?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>, Mark Brown
-	<broonie@kernel.org>, Joel Stanley <joel@jms.id.au>, Andrew Jeffery
-	<andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, "Billy
- Tsai" <billy_tsai@aspeedtech.com>, <linux-spi@vger.kernel.org>,
-	<linux-aspeed@lists.ozlabs.org>, <openbmc@lists.ozlabs.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/2] spi: aspeed: Avoid 10x repeated reads per grid point during AST2600 2D sweep
-Date: Thu, 17 Dec 2026 20:04:48 +0800
-Message-ID: <20261217120448.2079539-1-cooper_huang@aspeedtech.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <1797369397.series_1_spi_aspeed.02.elbadrym@google.com>
-References: <1797369397.series_1_spi_aspeed.cover.elbadrym@google.com> <1797369397.series_1_spi_aspeed.02.elbadrym@google.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqs6G4cnTz3bl5
+	for <openbmc@lists.ozlabs.org>; Fri, 18 Dec 2026 00:27:50 +1100 (AEDT)
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-MailPropre-MailScanner-From: henri.appert@artisan-casalibus.fr
+X-MailPropre-MailScanner-SpamCheck: not spam, SpamAssassin (not cached,
+	score=-26.078, required 5, autolearn=disabled, BAD_PH 0.10,
+	HTML_MESSAGE 0.00, MED_SPX 0.80, SPF_HELO_NONE 0.00, SPF_PASS -1.50,
+	SUKA_20 0.01, SUKB_11 0.01, WHLISHOS -25.50)
+X-MailPropre-MailScanner: Not scanned: please contact your Internet E-Mail Service Provider for details
+X-MailPropre-MailScanner-ID: A9D26E0345.A076F
+X-MailPropre-MailScanner-Information: Please contact the ISP for more information
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=artisan-casalibus.fr; s=default; h=Subject:From:To:MIME-Version:Date:
+	Message-ID:Content-Type:Sender:Reply-To:Cc:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
+	List-Owner:List-Archive; bh=vmTEpL7YHGKuYMpZIhwWseC5fkgHJU+fjCFW7swG+j0=; b=k
+	5uFWmIMjZWnU+aEoFL9+0C9KRkN964nd1sVUfN2ifP3MJU9OM7ame985YLpxeFYxd2dg2+U4tRlhF
+	z32JC14e2UFgXcIfVtKEi9bDNXeblmKwglgJjnQVzf/rBQWeZ0YybVWPvEbv3ME85Y102yh7M5CqK
+	n8ax6bJqE55QB0n2Izf0gcKPWGTvZ+muocpb2sV62mANrgEAzqvDgZUMkaEfpF5AIsLcBXHlV64Fv
+	dskw3yj+MwT79oePsehLtvS2QcQzOWgRZq4wkJYunprb56PXjbRGFRSEjvs4OyI1d4exxF3ne5J79
+	eI4SlvX2sLh32EJU2iB3jOJecj4e3epGw==;
+Content-Type: multipart/alternative;
+ boundary="------------10tqFJ0y32VwIKTyWUr3CEwL"
+Message-ID: <2ab3d744-d132-4d19-9b0d-5bacf1b9f2e3@artisan-casalibus.fr>
+Date: Thu, 17 Dec 2026 14:19:14 +0100
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -56,70 +68,97 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+Content-Language: fr
+To: openbmc@lists.ozlabs.org
+From: Henri Appert <henri.appert@artisan-casalibus.fr>
+Subject: IPMI FRU manufacturing date rollover in November 2027
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - menthol.o2switch.net
+X-AntiAbuse: Original Domain - lists.ozlabs.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - artisan-casalibus.fr
+X-Get-Message-Sender-Via: menthol.o2switch.net: authenticated_id: henri.appert@artisan-casalibus.fr
+X-Authenticated-Sender: menthol.o2switch.net: henri.appert@artisan-casalibus.fr
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mo,
+This is a multi-part message in MIME format.
+--------------10tqFJ0y32VwIKTyWUr3CEwL
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thanks for this, the boot time saving is very welcome.
+Hello,
 
-On Tue, Dec 15, 2026 at 09:16:39PM +0000, Mo Elbadry wrote:
-> aspeed_spi_ast2600_calibrate() evaluates all 6 * 17 = 102 combinations of
-> HCLK cycle delay and DI input delay, calling aspeed_spi_check_reads() at
-> each grid point. Because aspeed_spi_check_reads() performs 10 consecutive
-> 16 KiB memcpy_fromio() reads (160 KiB per point), a single HCLK divider
-> sweep reads up to 15.94 MiB (16.71 MB) from SPI NOR over AHB MMIO
-> synchronously during probe, adding hundreds of milliseconds to boot time.
+I am conducting independent research into date representation limits in 
+embedded systems.
 
-On real hardware the saving is even bigger than that, as the current
-code takes seconds per flash. It might be worth updating the numbers in
-the commit message, and the measurements below may help.
+I understand that the 24-bit IPMI FRU manufacturing date field reaches 
+its limit on November 24th, 2027.
 
-I tested this series on top of v7.4-rc7 on an AST2600 EVB (FMC CS0 and
-SPI1 CS0) and an AST2700 EVB (FMC CS0 and CS1), both with HCLK at
-200 MHz and spi-max-frequency set to 50 and 100 MHz, one boot per
-configuration. With a debug patch printing the 6x17 pass/fail grid of
-each calibrated divider, I compared 16 KiB x 10 (current code) with
-16 KiB x 1 (this patch) point by point:
+I noticed that the OpenBMC Entity Manager implements a rollover 
+convention in the |formatIPMITime()|function:
 
-  - Only 1 of the 1020 grid points differed, and the same point also
-    changed between two boots with the current code.
-  - The point selected from the grid was the same in every case.
-  - The 10-pass verification never failed.
+https://github.com/openbmc/entity-manager/blob/master/src/fru_device/fru_utils.cpp 
+<https://github.com/openbmc/entity-manager/blob/master/src/fru_device/fru_utils.cpp>
 
-Calibration time per flash, current code -> this series:
+Could you please clarify whether this convention is coordinated with 
+other FRU implementations and manufacturing tools?
 
-  AST2700 EVB,  50 MHz: 2.72-2.81 s -> 0.23 s
-  AST2700 EVB, 100 MHz: 3.67-3.75 s -> 0.38 s
-  AST2600 EVB,  50 MHz: 2.02-2.18 s -> 0.19 s
-  AST2600 EVB, 100 MHz: 3.12-3.26 s -> 0.15 s
+I am also wondering how the special value |0x000000|, defined as 
+unspecified in the FRU specification, is distinguished from a date 
+immediately after the rollover.
 
-So a single read per point works well on both SoCs.
+Are there any interoperability tests, recommendations or additional 
+technical discussions available on this subject?
 
-[...]
+Thank you for your assistance.
 
-> +	while ((calib_point = aspeed_spi_ast2600_optimized_timing(6, 17,
-> +								  &calib_res[0][0])) != 0) {
+Kind regards,
 
-[...]
+Henri Appert
+France
 
-Given the results above, I wonder if the verify-and-retry step is
-needed. It only checks the point that is about to be programmed, which
-already passed the scan, and it never triggered in my tests. Dropping
-it would keep the change a bit simpler, but I'm fine either way, so
-please feel free to keep it if you prefer.
+--------------10tqFJ0y32VwIKTyWUr3CEwL
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-With the commit message updated:
+<!DOCTYPE html>
+<html>
+  <head>
 
-Reviewed-by: Cooper Huang <cooper_huang@aspeedtech.com>
-Tested-by: Cooper Huang <cooper_huang@aspeedtech.com> # AST2600 EVB, AST2700 EVB
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  </head>
+  <body>
+    <p><span>Hello,</span></p>
+    <p><span>I am conducting independent research into date
+        representation limits in embedded systems.</span></p>
+    <p><span>I understand that the 24-bit IPMI FRU manufacturing date
+        field reaches its limit on November 24th, 2027.</span></p>
+    <p><span>I noticed that the OpenBMC Entity Manager implements a
+        rollover convention in the </span><code dir="ltr">formatIPMITime()</code><span>
+        function:</span></p>
+    <p><a
+href="https://github.com/openbmc/entity-manager/blob/master/src/fru_device/fru_utils.cpp"><span><span><span
+              moz-do-not-send="true"
+href="https://github.com/openbmc/entity-manager/blob/master/src/fru_device/fru_utils.cpp">https://github.com/openbmc/entity-manager/blob/master/src/fru_device/fru_utils.cpp</span></span></span></a></p>
+    <p><span>Could you please clarify whether this convention is
+        coordinated with other FRU implementations and manufacturing
+        tools?</span></p>
+    <p><span>I am also wondering how the special value </span><code
+        dir="ltr">0x000000</code><span>, defined as unspecified in the
+        FRU specification, is distinguished from a date immediately
+        after the rollover.</span></p>
+    <p><span>Are there any interoperability tests, recommendations or
+        additional technical discussions available on this subject?</span></p>
+    <p><span>Thank you for your assistance.</span></p>
+    <p><span>Kind regards,</span></p>
+    <p><span>Henri Appert</span><br>
+      <span>France</span></p>
+  </body>
+</html>
 
-Thanks again,
-Cooper
+--------------10tqFJ0y32VwIKTyWUr3CEwL--
 
