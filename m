@@ -1,49 +1,93 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7269F606A32F
-	for <openbmc@archiver.kernel.org>; Sun, 20 Dec 2026 00:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F4D606A31A
+	for <openbmc@archiver.kernel.org>; Sun, 20 Dec 2026 10:47:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g35rYq0u
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=E9qNyyUH
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsMlJ1lZzz30hr;
-	Sun, 20 Dec 2026 11:31:40 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797585405;
-	cv=none; b=YIdiXVxRSD3MjNrZftJNcRoFIWZVb4h4Hqa1B32W+3gPDwhL92LyblxFR8UEQN8u8df+7j7PV7MDM2UXx3cbsPoPZ8iOMSTqZDKWCDkRGMxRnDitHgCazvtJz6bo4a0pM2+0NjEiNvsAp2YIjs2nNCuGSP3SkwqWzPSmRJzX0/nJVZTVlwAGNnpW07kyPjXEncrlYD8+pkJolpF0fdiMZushLHNGg1KyuT6plDblAgi2Gln5A8M9oGr3DHyX95zr0fqSE2Rr9ALc7zZk5R9DHuglA8jjK+T1aFsIfwp5MwdAC2NidNwq/dYrjCaCIsFjQCkke91/VnvZ2xx4CSzkRQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsdPC0xtPz2yr0;
+	Sun, 20 Dec 2026 21:46:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::42a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797763614;
+	cv=none; b=WcwdHK2zg1qtntfhw+ri2opeHtxehVleGavjMYv8hL2xxNMGJBEqTYqB7TsD+XS4t7GN8xhMHSTk6oD/etpoG3e263JjZ+xzwM8f5p3ViTsHa3m3n7Xh2ZVixbGbTOwa+2UmwGqie19fRSvrBOxtfmVMbkYY4J8+lnBXH6rpXGqQNOQm4JNXVXoEYRLhR0fmDsu72TKSPBQaJd+/+sssDIlKSAc4K1ycB4Wbs5C8JoLNTb1p9kNPFMl/FmefmG+tWk2vXDb89hIenTvoVs6fexbuDgOeBievO6G57uxbewuqID3knSUZoYMRxGcU6k5LgIBYuP3biqHRNAzHh6aWJg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797585405; c=relaxed/relaxed;
-	bh=6zea5SExVI+lv0RCjDuEHhZAo7dMb9FUUICEyLLIuGg=;
-	h=Mime-Version:Content-Type:Date:Message-Id:From:To:Subject:Cc:
-	 References:In-Reply-To; b=C84SQI0Tfrnu+a25Egw/mIj9fmp/XiJNGNqryT4D7V02IA3oRq9GO6v13bSGVhhoYScuur76pzthEffVvz4EhK8l/Y+CToq52WAqW08lc/430rtH7iZ0YdNvmnHxjtNeiFfxu9Sfg0IPFfl8hTxjqijCLg7MJA/Ez5e6fSY1PhIOfQSIDRuesVYWGhaFG7VXpgzkdM4ww21cMFTwvnOmd1sEyWvq0PNek1KnnpTgxRRU3T2jkUdIzcJIgwUdsY/RQV9WWkCenbW0d/Zj8ynybseAUM1Im1nDzBQjg5uu8fzL98pJWfjAJjJp/M56vQXGuJQvJ6xeRibSBmbOycFBUw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g35rYq0u; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=mwalle@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1797763614; c=relaxed/relaxed;
+	bh=KX1C2pKfcfgYOh7ES5ai3oruS7HEBC+AuWRENTbqLwM=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=eB0s0RJdl2OaNHMaSczIRp2ksbnGRWGRANamngd9VpOTUEeBKxx2yhx5wOsn3in0+/jNQQloTbWlR5FCP5NegCwPmpHBG6unQeZSVECGAFth5qpXuCzkL6gZmHvzLphIFyN0g/YhGnqv9Tg1RDFEqpnNAWeDsh24h8Rs1WnO/fY5XlVnNfPBNSotHnBmwfAlSk3NdPrgg5lswrqyozrgsgOPgavQQIFoQrQuwjpr2ZCqakJh3r/3YlUpcfuXVKbU6LnLhnDVSJQWvhkxW+vYeaJv7xHTEjG82vaBJtKuaEOcjigmLLEBTVFrgc3oOWyhnPZR8UkxCaJcU48DxBdCfQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=E9qNyyUH; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::42a; helo=mail-pf1-x42a.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g35rYq0u;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=E9qNyyUH;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=mwalle@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::42a; helo=mail-pf1-x42a.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pf1-x42a.google.com (mail-pf1-x42a.google.com [IPv6:2607:f8b0:4864:20::42a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jrMV43rvrz3bWn
-	for <openbmc@lists.ozlabs.org>; Fri, 18 Dec 2026 20:16:44 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 7B9E6605F4;
-	Fri, 18 Dec 2026 09:16:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7D4221F000D9;
-	Fri, 18 Dec 2026 09:16:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585401;
-	bh=6zea5SExVI+lv0RCjDuEHhZAo7dMb9FUUICEyLLIuGg=;
-	h=Date:From:To:Subject:Cc:References:In-Reply-To;
-	b=g35rYq0uMB1mZgig9cATTpXpWAKzydxdTRlw6BxPvZKVzms/WwcAR0qlKIgh7yif1
-	 NWkvV/XVRy5P1m9ls2IOpHwO/LKx2VxaJT0OFDol6n/gQEgSOzEN0utXshKakCuPIl
-	 AkpxuifHsP+Fdb8lncMaD6zICZUp32nMDCJgbbVFJDQ1/+dsuGOS6ty4stWUOPUUPM
-	 1getq5H54hoTpyPVkEruamVs/fp+rTbAv6eyV2JPtNzMWCh0RNFqb09FzoWi7D2inN
-	 JlX8luZVdI4TPW64qreMgwTRxVRdDm6avVIEcXXuSIakSJ7LT+o2fgRSNnjl5UhK7I
-	 Yklnaj2edrglg==
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsdP92Y4Cz2yb9
+	for <openbmc@lists.ozlabs.org>; Sun, 20 Dec 2026 21:46:52 +1100 (AEDT)
+Received: by mail-pf1-x42a.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so2237208b3a.3
+        for <openbmc@lists.ozlabs.org>; Sun, 20 Dec 2026 02:46:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1797763609; x=1798368409; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KX1C2pKfcfgYOh7ES5ai3oruS7HEBC+AuWRENTbqLwM=;
+        b=E9qNyyUHEyd8APQJn74CLg+o7L43pHK7iffPW2bIcggTWsyDQ4e4BO/Or8PJCF1dFK
+         ZdemYUcM2z0WjVFv6CDHhwVi8jmbnQye/3vdWVVqx1W+Z5AeloEQoysrly40ocYe/X0N
+         Rm31ckri0Y8YT3IXWYVpE+8rv3ivNOYJwKzLg/AuerGMxiRQ7dLUc6Fot2H999ZLeQVb
+         3hgerDn89vsC5YPK3IbiMyIvjYuBFHgocdau3O8FTkyZ7r0PHrqHwv8bNj+eSeP0xQLl
+         7k9iqHObJNwZXbTrMd6TFz4iSgUvy6hYs68CGPDpvrLFBCuQa7QC9I0ADgYDh3jYk+se
+         Lb/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797763609; x=1798368409;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KX1C2pKfcfgYOh7ES5ai3oruS7HEBC+AuWRENTbqLwM=;
+        b=QqOcgKuK84Yz6jfC+E4QX3Ixwjvpl2/oGdLvcSpGQ1eTzI3BDOkHb6hs+lVKftVOvj
+         GilqjpSOyM41vPtHweseHuLhYwilYHTdaEbXpISu0H7vn0E7c+KMhCml6LTjqfSGIypR
+         9PsUcgpFXXmuNGR63R9UYhSk4FpWESUC2y4twza6LoTIWmWEBaX967RcIG/DKN9v+zOl
+         xKvFRVoPNyOK79BzAoG2Z86oB88Zef7l7fzuamDRTNKwLvM+lP5i1s9h1sw3rQYwYwke
+         fLVTN+dIMFBGpGmpsxQZoith7cz6bCQkoxGUFjUYnCTV0FTog5BgikdzY1rrTnKL4ohL
+         fOPw==
+X-Forwarded-Encrypted: i=1; AL+hErFQHhkmG9gRmvwJPVPvufEEyWaJml+BcXQz1DfgpaEXvbcG77FyZ3aPgDQ4A11tJSPidNU8HOUK@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFhCZK0udy7S/xpoUOTwnRj1hJdMat4vOskVGPBY3Gki2BkaFzJ
+	p7L6dUNhmuo20n+dVcDLH2Wo0pLmOKsCrrTxc1On9VlAnsrBWkaZZix9E0F9JLOwCy4=
+X-Gm-Gg: AZFdTZc+e94g7oEcYEp27l1reEBPoGB3cXQN4JZg41Hz/YSEAshA+IRnUxFvIumzMoU
+	QHUhfEbuYSN6grVBpV5oJpDZWN1UC6vrER5i5OrsUCvfkSRf+QfK1MYqx0jW56N5EC7Bwc/2gUZ
+	kzlDV1n8//Ld7ztFxrYdxGPSlETA6REP0QgValFUv4kSjSxV+YalGS/se7Iq5pKfzk0qho7wAWu
+	l0p33KMCsyGFlPAxCR832Q2UzhdjzRlD4iiYGDux4egeXnIh1uGTEGYbAhitxnxv9FEeL2ZosEE
+	ypO5UR63XkG0d+cpdkmU1mPoJS9xSjr5J6weglZoyylnFLaiaUw6eBfsCDqZ3HGzmvpPikqeB2v
+	lZOCIl1oMJLZKipxR8ziLAl+qOVsc9Yzp9/hIWMi+iWddOZ2nvBcKy7jhChIk4x8vp62vq9H+Mp
+	s55QKGIEqahcwGjtcgWIwIPbE5C3BUxGDwRlT2n451IzXG/FQfgdf641lrlUp/uOz2nthawNaIq
+	2RznFA3E8BHAGA+YXllREL3Xzhgub+iJmh7lopwhwOZ1niHD2aFlIc7jEOqRu2UYbH32ukbnHDn
+	hKSt4E+Tl5SE8zGOql6/+hTf2ctWYrtaBchx8RrsyzN0945EiQLyrInaXaqR6BfYaFredSCWCmx
+	QDlYb8jdi/01Ebf3M3qCz8u6HhDVe8+lM54s=
+X-Received: by 2002:a17:90b:39b0:b0:3b9:ba83:1545 with SMTP id 98e67ed59e1d1-3b9ba831b22mr2768948a91.22.1797763609198;
+        Sun, 20 Dec 2026 02:46:49 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626bad5sm2897962b3a.33.2026.12.20.02.46.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 02:46:48 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	openbmc@lists.ozlabs.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] pinctrl: npcm7xx: clear pending GPIO events during init
+Date: Sun, 20 Dec 2026 10:46:47 +0000
+Message-ID: <20261220104647.883975-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -54,114 +98,47 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
   <mailto:openbmc+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=09b14810a6533e913a559bb1f07d0454e691986721cbfa0d4b01c20b53c1;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Fri, 18 Dec 2026 10:16:36 +0100
-Message-Id: <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>, "Mark Brown"
- <broonie@kernel.org>, "Liang Yang" <liang.yang@amlogic.com>, "Feng Chen"
- <feng.chen@amlogic.com>, "Xianwei Zhao" <xianwei.zhao@amlogic.com>, "Han
- Xu" <han.xu@nxp.com>, "Conor Dooley" <conor.dooley@microchip.com>,
- "Valentina Fernandez" <valentina.fernandezalanis@microchip.com>, "Daire
- McNamara" <daire.mcnamara@microchip.com>, "Haibo Chen"
- <haibo.chen@nxp.com>, "Jyan Chou" <jyanchou@realtek.com>, "Yu-Chun Lin"
- <eleanor.lin@realtek.com>, "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,
- "Alexandre Torgue" <alexandre.torgue@foss.st.com>, "Pratyush Yadav"
- <pratyush@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
- "Richard Weinberger" <richard@nod.at>, "Vignesh Raghavendra"
- <vigneshr@ti.com>, "Tudor Ambarus" <tudor.ambarus@linaro.org>, "Steven
- Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>,
- "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-Cc: "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---09b14810a6533e913a559bb1f07d0454e691986721cbfa0d4b01c20b53c1
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+A GPIO bank may retain pending event status and event enables across
+warm resets or when the bootloader does not clear the GPIO event
+registers. If probe leaves that state in place, the chained IRQ
+handler can see spurious events as soon as the irqchip is registered.
 
-On Fri Nov 27, 2026 at 3:22 PM CET, Miquel Raynal wrote:
-> SPI NOR SFDP data gives dummy cycles. SPI NAND devices express the dummy
-> phase using cycles as well. Those numbers are converted to bytes, then
-> passed to the spi and spi-mem controller drivers. A non-negligible
-> amount of those controller drivers convert bytes into cycles before
-> programming the registers.
->
-> When the conversions are lossless, it is not a big deal, just time
-> spent. However these silent conversions sometimes hide bugs and
-> sometimes also prevent using certain chips/configurations, as recently
-> reported on Macronix 1-1-8 chips requiring 20 cycles. Not all
-> controllers can do that, but the ones that can, would anyway reject
-> those chips.
+Mirror commit cd39cce4cfd4 ("pinctrl: npcm8xx: clear pending GPIO
+events during init") by disabling event generation and clearing EVST
+for each NPCM7xx GPIO bank before registering it with gpiolib so the
+driver starts from a known state.
 
-Did you read the past discussion [1] about this? I'd like to re-ask
-the question if we need the dummy bus width and dtr properties at
-all. I'm still convinced you only need the number of (full!) clock
-cycles between the address and data phase. The standard says that
-the controller shall tristate it's outputs during these cycles. If
-I'm understanding your last reply here correct, you're about to go
-into that direction, right?
+Fixes: 3b588e43ee5c ("pinctrl: nuvoton: add NPCM7xx pinctrl and GPIO driver")
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+---
+ drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-That being said, there is another angle to this: mode bits. At the
-moment, spi-nor just conflate both phases into the dummy phase,
-assuming they are only used for xip, which we don't support or ever
-intent to support. *But* the jedec standard says the controller
-shall tristate their output during dummy cycles, so they are not
-just wait states but also a turnaround time for bidirectional signal
-lines (so you don't have two drivers on one signal line). So if a
-controller will tristate it's output the (conflated) mode bits might
-sample as random values. Thus I think we must not conflate the mode
-cycles and the dummy cycles. During mode cycles the controller has
-to drive a known value on the bus; that is also what the standard
-says. If you prepare such a large series, I think it makes sense to
-then have both a ncycles for dummy and ncycles for the mode. For
-both, buswidth and dtr should be ignored. If I read the standard
-correct, it assumes the mode bit width follows the bit width of the
-address phase.
+diff --git a/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c b/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c
+index c5bdc8faa865c..15d6606afe732 100644
+--- a/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c
++++ b/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c
+@@ -1860,6 +1860,10 @@ static int npcm7xx_gpio_of(struct npcm7xx_pinctrl *pctrl)
+ 			dev_err(dev, "No IRQ for GPIO bank %u\n", id);
+ 			return -EINVAL;
+ 		}
++
++		iowrite32(0, pctrl->gpio_bank[id].base + NPCM7XX_GP_N_EVEN);
++		iowrite32(0xffffffff, pctrl->gpio_bank[id].base + NPCM7XX_GP_N_EVST);
++
+ 		pctrl->gpio_bank[id].irq = ret;
+ 		pctrl->gpio_bank[id].irqbase = id * NPCM7XX_GPIO_PER_BANK;
+ 		pctrl->gpio_bank[id].pinctrl_id = args.args[0];
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
--michael
-
-[1] https://lore.kernel.org/linux-mtd/f647e713a65f5d3f0f2e3af95c4d0a89@wall=
-e.cc/
-
---09b14810a6533e913a559bb1f07d0454e691986721cbfa0d4b01c20b53c1
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayT59RIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/gMMAF/U0jRZ+fVw8z5npONQu1ASLox41FTE4iE
-GpLbsiFeFEjaOAoIQxWh9ebRzsh1EevfAXkBmixAyj9Z0cH03dzwLrLceL+oauOD
-qQhowp9G9MGnuPdwwe0kIKG3n61naYnS/30=
-=k6KU
------END PGP SIGNATURE-----
-
---09b14810a6533e913a559bb1f07d0454e691986721cbfa0d4b01c20b53c1--
 
