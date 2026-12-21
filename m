@@ -1,127 +1,72 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C3A606A31A
-	for <openbmc@archiver.kernel.org>; Tue, 22 Dec 2026 02:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1181B606A333
+	for <openbmc@archiver.kernel.org>; Tue, 22 Dec 2026 02:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=KCIcwD/1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LOaw6ttn
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtfKs5gdkz30YZ;
-	Tue, 22 Dec 2026 13:32:33 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c406::3" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797906753;
-	cv=pass; b=iQlHW+9uOiJSSHTiHeK41gFq0q3W9gXxYpXc3LhL8HtwxY+faIhMcWD0Edq/VpNuMVIbIVRK62ZPBPp6Ype/2qe3ZJoF4R7eaLBw+1Scvqdy+m6FLt1H2714BmUtDUXkB4QdgrPcHcTEyu2/C2z7trZXjUpE/2O4hucAXMuGAEDKzbUmiF2VpmDnhB+zKbw/9dP+ICYcs0w1Syb/EAFCYweUYaPQjGq8bxsvZjjDzJHxOCuH93WbIzcVaZjS8spIp+oyF/LBIiaCbfU/jg3hzY8jyC8thVNhuJak9HzDr8A0sWnhm0cLezJTEXHhSW9gWi1yOx8F8FolOlQav31sng==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797906753; c=relaxed/relaxed;
-	bh=HIeJYygeTxkA9cELZzdSaAI/whWx9Mk5fVyKB2RjoTc=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:MIME-Version; b=jXb25Cc4S8mtBn6pAvc2PbT8KK/XJlNAC1SaRSFWs1uR3IFQAmQ9G4w/W1/8fwodLLPNHKS9woXBxDqY7EdtAeyf14NOaH//mNuS7iqbs3yJGbrXp8EHWA8p8e9whB4bTw+FaGH8BLqBkTbzBuMK6xyRGWibVLwCYcy5PAWaaSXTXydWHjlG7fESjuoWOYfGYwc0gH0HRGO+GW4wFCnwF7ZDShQaprilW/HaNlPYi5l+cp3ulI0IZFB6gucFDKm24vrdhsVHpa+miBAGT5qn8bB52+AMjFArwUkkzwwGQ4x0QMWsX4uOHZ6tarHqGh+ofXyjoBM3kEgu9ug1jzJhBw==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; dkim=pass (2048-bit key; unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=KCIcwD/1; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c406::3; helo=os8pr02cu002.outbound.protection.outlook.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtfT76Lxlz3bSw;
+	Tue, 22 Dec 2026 13:38:51 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=192.198.163.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797893554;
+	cv=none; b=Ap3jYzhn36w0uy1en5ZtNivFBFKavTRpw5IVx+3u/G8jT9hRKKIcAiIS4TSdOw3Hgswj0MHFbBOrzknaUhZ2bRITT0PB6QL4aszJvD0Ku+6v6JdRl6gwNYSWHTrxqwbl4eMdSbpdAVJXgnteu/Xn3DkTkqlpW2+MRGsvDv/o0nLqtt7CNwZLQEgpaF/ifzLWt8wcDQnep7O8fbTMe9ElVQUEoyYWPVivs5JFGuy3BREDa3pA6Htx+oXyAUaSvj1tAJ1PVs/Ixl2+ZkjWSN0XG54z3LDVC7DrleQE8e/JC21syfctL3cNDtaszmhhQZab9GALPrrM4w4WzVRyX4KnQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797893554; c=relaxed/relaxed;
+	bh=118mTl6w3J3uG5zQNfiFqPWfNpDfMk880QxI9cTP7fE=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=M4pJi9Lf/lBJfQk0axJVAQa5cQWqr9Luorq+GKEoYUu8O+700K/xTGBuK1GQFU7Xg4lPiY3VuMFqWN+KfCp6NKad+hkzfTJA3XRqg2stju7zgff1b4xHQX2ZpeFzJl6VMBPTc0SV7ZRr9GM5OcJuFcDlTJSrTkX9d/TyvXF3fU6+b9P2iCNgNgYW6bwTSiMBslT5LNky/LeCEITQsQ/XYxIt/DlFaNq/wCYTBbwKkuD/dJpTnOjqANrSYAzpBusbG5iVEnv0SMvSDA9TZiBnuL0ZL8i35nC/V+3/ycLQrkSesCIP7IUY+SLYtR0GY1aJ21SjLVGLJD4WyIsbM3r1Vw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LOaw6ttn; dkim-atps=neutral; spf=pass (client-ip=192.198.163.5; helo=mgamail.intel.com; envelope-from=dawid.glazik@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=KCIcwD/1;
+	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LOaw6ttn;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=2a01:111:f403:c406::3; helo=os8pr02cu002.outbound.protection.outlook.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org)
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazlp170120003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c406::3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=192.198.163.5; helo=mgamail.intel.com; envelope-from=dawid.glazik@intel.com; receiver=lists.ozlabs.org)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtfKq4yMLz30Wd
-	for <openbmc@lists.ozlabs.org>; Tue, 22 Dec 2026 13:32:31 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GGqAcnngbpCWG4AEFUht/aQQLH5nd3iqodOpjAXllhMID/rhCnv7BgzM/eRHkAIbiN54nJq10L2VdcmZ1MCFbihaunxp1o6Uwtew1pcwgkT7pHEHatI6EQIARcXAa2f81oVvpCwAgjyPdJpIJg6ukKeIcMSlBo/X2bjhpzerBjYcfVatgY4WgRyDvdF0VD6ELD7che1Xuq7uTwPokwZ4lYcfCAKqyk4+uqUkkjkFY61C/Hw91flpqov6k/vcRHciJoYZhiDpHHcHouGiiuRJQSsIRo1+jsoXcpBEgg7/3RKvX5x7Nuy6+z/N3K3xpYF2pnsIFn48sqiHvpY8BeoGGw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HIeJYygeTxkA9cELZzdSaAI/whWx9Mk5fVyKB2RjoTc=;
- b=ud1gsZX7/28oAbJrnhcCzSI2hpigYH9dQVZDEfbAxe4u6JpDPIhWAIdLdEvdJKx86Sz6CKzhN8W+MdJ6RCY8XYAfbQ+j/D9qpUDejNvMrylsS+9S43eGejki4Nt5DJI20e+7S9aRMVioy1s18jCpMZQ/Jf+IjcsOWTwy0cIRrJlqL4qXB15t0FcXx5UC/CqYIL6zSHLjiexKKH6HiCOpWhpGOY2JXWSsShuIy553ThTy8eDMOpS+f5FlKgQhimuBsWzjUSdxbPjC1UEpZT9I+Z6L1Tfk5dbW39POOW6Hs+gEznVXvpOd5FvhmAhf0pzPPpGY1Icb8nyqzmm12bIdFQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
- header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HIeJYygeTxkA9cELZzdSaAI/whWx9Mk5fVyKB2RjoTc=;
- b=KCIcwD/12wG3RmD3EpCO4L8p/NA714NlBjsQmUEwlPPge2SdarGFKC6adAoen+vlsgvng7eoH8OzpyG/ajipnT9qAadK6ntdrkO9UMA4Uu5JxKEZDREPX2JNASGZt5DZ1zn5UvkG4QsBdgZiy8ZCi5wjWpyfKg7Tspxb3lhRt1zkHpqTBVg4HeAfX++BH+faGGhYhQuoJLJ6jFmaR/BNsvIyJxcJL9b4UwcGJloX8qxkkDKvFbmPjUG762yv0bV6vja2jX0QdiLHQXGT3sUQ8jj07l1Yi6Tm+FscwjCRUf/H0St+iIOHhkctJbIhfH9VVWQS0KdNU8GqJKXzDOc4Eg==
-Received: from PUZPR06MB787491.apcprd06.prod.outlook.com
- (2603:1096:301:ca::11) by OSNPR06MB8662.apcprd06.prod.outlook.com with HTTP
- via P2P; Tue, 22 Dec 2026 02:32:14 +0000
-Received: from PUZPR06MB787491.apcprd06.prod.outlook.com
- ([fe80::cb54:55d9:42a2:acac]) by PUZPR06MB787491.apcprd06.prod.outlook.com
- ([fe80::cb54:55d9:42a2:acac%4]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 02:32:14 +0000
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-To: "William A. Kennington III" <william@wkennington.com>, ChiaWei Wang
-	<chiawei_wang@aspeedtech.com>
-CC: Joel Stanley <joel@jms.id.au>, Andrew Jeffery
-	<andrew@codeconstruct.com.au>, Z-Kevin Chen <kevin_chen@aspeedtech.com>,
-	Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>, Joe Wang
-	<joe_wang@aspeedtech.com>, "u-boot@lists.denx.de" <u-boot@lists.denx.de>,
-	"openbmc@lists.ozlabs.org" <openbmc@lists.ozlabs.org>
-Subject: RE: Plans to upstream remaining AST2600 fixes from
- AspeedTech-BMC/u-boot?
-Thread-Topic: Plans to upstream remaining AST2600 fixes from
- AspeedTech-BMC/u-boot?
-Thread-Index: AQHdkSFRkoCbQfIpV0aRQDgtIB2lKLdoVrgQ
-Date: Tue, 22 Dec 2026 02:32:14 +0000
-Message-ID:
- <PUZPR06MB787491E5C221E568AFA075FD45F258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
-References: <20261221080011.3505787-1-william@wkennington.com>
-In-Reply-To: <20261221080011.3505787-1-william@wkennington.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: PUZPR06MB787491:EE_|OSNPR06MB8662:EE_
-x-ms-publictraffictype: Email
-client-request-id: b3890c6b-2e74-4328-a053-0cd0488a0ee7
-request-id: 23231575-e224-48d9-ffb5-08df5fd3ca5f
-x-ms-office365-filtering-correlation-id: 23231575-e224-48d9-ffb5-08df5fd3ca5f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|6133799003|18002099003|22082099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|38070700021|10067099003;
-x-microsoft-antispam-message-info:
- Myh8dhj1Fl+n/eom5zKkRoSQLyseMOJ1VM0aBF0SQU2bCxHesPPCl7qVzBf+kHDbEiGHyimpo+ZsE1v2Tfc6KM0ramCAl50CXJYQE0wStzonTixh2aQElwNz/DSirYXdO7R3fDHRuPSmkph8s16MKVUH6FB3lIL4rdO/Y/TJUiMNz2otPFeBYOiDr6EyiplSsQLZGfnBrFNH0CqXxGBf5lv4Flqsly7hQU7R9TLxSFSYndyprhfoXjYKD2uZfbNQBv+h19+iKrnikw0TJ+lCnU7gzZV99OHpeex44fl0WQ/J++xp9DqTg/0Ie8TTHr5Liy2LSSAgeb4mBpZ5pEPJ3/R/CQIeDIgxOwBdNFpBAehImQZt92cd1lvEligcuLSdMAj8EY5Nhlww3KLyPi5VqATBOrQSNIv7ikcGFbM1yVwszNq0tRjaB+2WZk23gLP0ChckMAIiPvzuLAddsSU3oz1qgFhP4AIW2p7HBl8YNTkfuS9PE5jThsfROZraa7c+l59txmsNffXaDkY2SK1Bzdisvus/2Bcgytcb8P+UUzXxxmp6ohSBrROdTJuYFW+KbCY20jC/+bPdZ/3cqoaRj3ojfnX7DaLZKtJrWeaiJDGilN3PB2uW7fa+AOJtoTEXP2q98HPUeOuxPfTsrIuFbNLWOQG2Qeo5ee9VEO0IqlGtt2ZOESqSZ8XsARVSBXhjLm4ZVXxQ2hsQKtsLMsDltDtSqkIsUV7/1o1qSnaGEeo=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(6133799003)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(38070700021)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?AnWvKoQJoH+6de/2exVevtvEBAHNkfgGSr+pWp+mAYRrod5LUKLDEVjDVc4d?=
- =?us-ascii?Q?BNsTaytgd6vnVL24PJIxP6DXyNImpGTiGa4iFS6QpiQ9phAKhMW1ArTYmml/?=
- =?us-ascii?Q?9Lkh6LO/GrJBZPSwi4hEE1MKVGWBzr7x6C08tX3nBiTU+z/daym0HA1Gjm+C?=
- =?us-ascii?Q?fQ+fiZQUoY7UFG2YmT9V/Ydx/L8Iwve0EajZk44f4Xtt0nD6HgEvVjuuwoMd?=
- =?us-ascii?Q?iB+QHzlVoD4EUPuWxYbrCHVLRq97rgVGkFl2FT18i8kU343ZJTcWSpJegexF?=
- =?us-ascii?Q?ijXitknWuTQNo7CqmaejA1BAPEnElUzIFRvDLjtFOA+cZXkUBxoemHty1KGT?=
- =?us-ascii?Q?F+tqnwM/SmcOnkuPZTkMQCeae67AERc5ARxyq9ggaUnYw6MJ0HIZ9cM3zfMV?=
- =?us-ascii?Q?nXobcJ1yk9yH7QIkdHkolJAsVDWnzxkVaMOnmUlgTSBhwq2bs1RR3WqygEAl?=
- =?us-ascii?Q?UnfdizFCvJNZeZTkcliTLuC3Yxt9zq5GvRySXi5QrIBUNMKH/iyPAKaHAp/q?=
- =?us-ascii?Q?Eeh0P7f7GcflIJiqSiw19LIkLEsCQQUot2T9Y2iGinKr0EVHGEuu+jzToMhj?=
- =?us-ascii?Q?429nJG70lOTA38a14u+7Z9eAj6vrtlLobywlb4pe3oTjbll5O2azmm+OgHHw?=
- =?us-ascii?Q?W+T1O/Bf+8dJ6C4kd9Kcwz0JPZ2qpJnEgv0UkcM1THxN9ZU2RFiGi43oBgSH?=
- =?us-ascii?Q?ThDEBw0o9JeXkFbJZxIFBVafAWeFs3fQP6lwbjPrhRmGYsLXPyZ7qhgcUK5C?=
- =?us-ascii?Q?hTPkscj028bBjJLBNj8SP+PLtm56SjDHhWAnx3dIh2SHHT7EkzuVCS8YbGeE?=
- =?us-ascii?Q?i9jrNm1eltvayzK2IIAVpvL0jeECeLc9uvOJ5p1dHbQaiS1aUJX+JMOxtBcL?=
- =?us-ascii?Q?dPCnzjHqpBNM/oESWnO/wHTrCEzYlCEYeMW+N0J8PvZ5M0tZfpyujYBErUrS?=
- =?us-ascii?Q?M8dJn997WPI+x1ZBBcWQRxd7YeUewN4AjTasv7LhS9qRVhxdsS6hDCgiqzaV?=
- =?us-ascii?Q?2IgohcUglBhKrJ9zkOt1Z0McwvPOTqTjjI1cal2f86gCd8bH7/TwZ8cyM87D?=
- =?us-ascii?Q?6Yec4DGto1kLlwwTtSYMM6O913I+EvnjRtsjnvP2/OSSdHQRiTIbcIZ1fna7?=
- =?us-ascii?Q?cgH8UaF/dFvtHMDnv9CioWnhaFowZ6V+c7XwnfFoQ9+yWj06vpw4Uk8BG4hQ?=
- =?us-ascii?Q?8xoByzrASc/i9ukjU523j4rwJmBlCtwQhCozQYiM0WphYII+bu8Ey2Yqk/31?=
- =?us-ascii?Q?3VtTh6hrEjudKgxQfR5TT/09pdnIeEhJsCHohCEA61YvZZWLbAwJWdsHGyNq?=
- =?us-ascii?Q?d+W0TbROlHO/U7OhTcQU4y4uYRetDJ3PtRClqTgZmnSoOrpbSutIoRe2Bn/H?=
- =?us-ascii?Q?90IHnTkaJiPR9caQtwOTaQdl0ziGhQ/N+yAzxAvMw7SyDKKhuQ61mLtZaEa7?=
- =?us-ascii?Q?ns8ccLunx6/tJG2V5uKNLr4odjgZu3Q3V2dsHS+Jjpj8OvcH00DPeJEzVvog?=
- =?us-ascii?Q?aY7bD5nvz+v/MaVzYlzie/wIsPCKNNHtFL4zYttHjHDex9kONcTg1/OsJaey?=
- =?us-ascii?Q?+cn5Dv97T9iT0z4qyDPFblwAa2Ehv6nWD1FBIwmpTW0qHhlDJnFo8mbPaf4g?=
- =?us-ascii?Q?CX5dagI5zAYFm3hs02Zvt0i8P3AluNBVM9lniKsKCNR+Z3kuTbUpZH6hrqP4?=
- =?us-ascii?Q?94Ja7LLRc0vmBsvgYMU836nckRJlPU+ujHmEzt8k4yGI2y2IBN+p8mnzHceS?=
- =?us-ascii?Q?bmxM/1F3nQ=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtYS12WCqz2yf5
+	for <openbmc@lists.ozlabs.org>; Tue, 22 Dec 2026 09:52:33 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797893554; x=1829429554;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=Jy0CEdh/7D8SomrLPfZt5kSNQI8ZJAbJBGhtk8dhHT0=;
+  b=LOaw6ttns4Nh+VxZlbWjUcZFqHN3hIMCAX4HuT0hyp18jmWBWyTNDcRm
+   K5NgmnTNQdxkDM929IBT2YHm4fqfmXuDkHna1YMI087CeFdW+lwti1g0B
+   HuSuddBBGssx2vYWha4Y4g0cUut30YKQB7SNn+GggoWrwzm3OCf4PHR2G
+   NJn69ACcBXZNJDBy0GcGVINfO7DlIMpl4La7hrZuYb3jm2+Kvt9BrsxC+
+   0ceMDFxqneK32RMsY2GPkskDXXvSasHHxHJrScV61cRWPRv1wE2DFfsVE
+   JBya/X+sqskgQObHjYa+E5tDGS1B5vpXShsb2wKqlzL3bydkMNHPlRlaT
+   g==;
+X-CSE-ConnectionGUID: ZrJINWozRRGZwnWh/tZVgA==
+X-CSE-MsgGUID: wYx7cdLPSlaggMMKpS1VrQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="986218"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="986218"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 14:51:29 -0800
+X-CSE-ConnectionGUID: Caeb3/C2RT2rBJGkeyiC2g==
+X-CSE-MsgGUID: Jd9T1Z6XRsidabI1sPBlow==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="19147204"
+Received: from gklab-103a-129.igk.intel.com ([10.91.103.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 14:51:28 -0800
+From: Dawid Glazik <dawid.glazik@intel.com>
+To: openbmc@lists.ozlabs.org
+Cc: joel@jms.id.au,
+	andrew@codeconstruct.com.au,
+	Dawid Glazik <dawid.glazik@linux.intel.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH linux dev-6.18 2/2] hwmon: (pmbus/mp9945) Add support for MP9946
+Date: Tue, 22 Dec 2026 00:41:21 +0100
+Message-ID: <20261221234121.3260697-3-dawid.glazik@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221234121.3260697-1-dawid.glazik@intel.com>
+References: <20261221234121.3260697-1-dawid.glazik@intel.com>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -133,74 +78,119 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: aspeedtech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PUZPR06MB787491.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 23231575-e224-48d9-ffb5-08df5fd3ca5f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 02:32:14.7368
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: C+I38uqGeUJXj8vHWzNzPbxfpq3UC8p/9N2h0zvupff82tjuvUDDYexzIokJoe9/QpOUc1P/6wGzU+YkzGEOlvcg9Gqw0P0+XpxfkJlRxl4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSNPR06MB8662
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Subject: Plans to upstream remaining AST2600 fixes from
-> AspeedTech-BMC/u-boot?
->=20
-> Hi Chia-Wei, Ryan, Joel, and Andrew,
->=20
-> We are looking at migrating our AST2600 BMC platforms off openbmc/u-boot
-> v2019.04 onto upstream U-Boot main. Comparing upstream U-Boot next
-> against AspeedTech-BMC/u-boot (aspeed-master-v2023.10), most AST2600
-> drivers are already upstream, but a few early init and SDRAM deltas are s=
-till
-> only in the SDK tree:
->=20
-> 1. arch/arm/mach-aspeed/ast2600/lowlevel_init.S:
->    - Fixing SCU_HWSTRAP1 offset (currently SCU_BASE + 0x510, which is
->      HWSTRAP2, instead of SCU_BASE + 0x500; affects timer_init and the
->      eMMC check before FMC50[1]).
->    - Remaining A1/A3 init synced from v2019.04 in 9ba828fc5e, 0f45281acf,
->      9d7a2b123c, 88aa595c9f, and f8af74d730 (SCU040[18] PCIeRC/E2M
-> reset
->      on AC power-on, A3 UART1 routing, debug path disable, vault key
->      write protection, and USB port B device mode/PHY clock).
->=20
-> 2. drivers/ram/aspeed/sdram_ast2600.c:
->    - DDR4 arbitration/grant/priority register updates in ffdd5528a0
->      (ddr_max_grant_params, arbitration_ctrl, req_limit_mask,
->      req_high_pri_ctrl, and regs->config).
->    - DT-based ECC configuration from e971d16ae7 and fc48a99735.
->=20
-> Are there plans to upstream any of these to mainline U-Boot? If not, woul=
-d you
-> be open to us helping upstream the fixes (either new patches for the
-> SCU_HWSTRAP1 bug or forwarding existing SDK commits with original
-> authorship and Signed-off-by preserved)?
+From: Dawid Glazik <dawid.glazik@linux.intel.com>
 
-Hi William,
+The MP9946 is a 20A single-phase digital step-down converter for
+VR14.Cloud. It has the same PMBus register map as the 40A MP9945, so
+the existing driver can be used as is.
 
-Thanks for identifying the remaining gaps between the ASPEED SDK and mainli=
-ne U-Boot.
+Add it to the device ID tables and the documentation.
 
-We welcome your help in upstreaming these AST2600 fixes.
-Please feel free to submit the RFC patches, preserving the original authors=
-hip and Signed-off-by where applicable.
+Signed-off-by: Dawid Glazik <dawid.glazik@linux.intel.com>
+Link: https://patch.msgid.link/20261208154214.4116969-3-dawid.glazik@linux.intel.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+(cherry picked from commit e211070194abd83df1fbd4eb2d582e9a48aba8c6)
+---
+ Documentation/hwmon/mp9945.rst | 6 +++++-
+ drivers/hwmon/pmbus/Kconfig    | 4 ++--
+ drivers/hwmon/pmbus/mp9945.c   | 7 +++++--
+ 3 files changed, 12 insertions(+), 5 deletions(-)
 
-We can help review and clarify hardware-specific changes.
+diff --git a/Documentation/hwmon/mp9945.rst b/Documentation/hwmon/mp9945.rst
+index f406f96efcf9..4e66cd78d200 100644
+--- a/Documentation/hwmon/mp9945.rst
++++ b/Documentation/hwmon/mp9945.rst
+@@ -9,6 +9,10 @@ Supported chips:
+ 
+     Prefix: 'mp9945'
+ 
++  * MPS mp9946
++
++    Prefix: 'mp9946'
++
+ Author:
+ 
+ 	Cosmo Chou <chou.cosmo@gmail.com>
+@@ -17,7 +21,7 @@ Description
+ -----------
+ 
+ This driver implements support for Monolithic Power Systems, Inc. (MPS)
+-MP9945 Digital Single-phase Controller.
++MP9945 and MP9946 Digital Single-phase Controllers.
+ 
+ Device compliant with:
+ 
+diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
+index de31f786e7ec..47cbc1c576db 100644
+--- a/drivers/hwmon/pmbus/Kconfig
++++ b/drivers/hwmon/pmbus/Kconfig
+@@ -499,10 +499,10 @@ config SENSORS_MP9941
+ 	  be called mp9941.
+ 
+ config SENSORS_MP9945
+-	tristate "MPS MP9945"
++	tristate "MPS MP9945, MP9946"
+ 	help
+ 	  If you say yes here you get hardware monitoring support for MPS
+-	  MP9945.
++	  MP9945 and MP9946.
+ 
+ 	  This driver can also be built as a module. If so, the module will
+ 	  be called mp9945.
+diff --git a/drivers/hwmon/pmbus/mp9945.c b/drivers/hwmon/pmbus/mp9945.c
+index 34822e0de812..dfc77954fc6d 100644
+--- a/drivers/hwmon/pmbus/mp9945.c
++++ b/drivers/hwmon/pmbus/mp9945.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ /*
+- * Hardware monitoring driver for MPS Single-phase Digital VR Controllers(MP9945)
++ * Hardware monitoring driver for MPS Single-phase Digital VR Controllers
++ * (MP9945, MP9946)
+  */
+ 
+ #include <linux/bitfield.h>
+@@ -216,12 +217,14 @@ static int mp9945_probe(struct i2c_client *client)
+ 
+ static const struct i2c_device_id mp9945_id[] = {
+ 	{"mp9945"},
++	{"mp9946"},
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(i2c, mp9945_id);
+ 
+ static const struct of_device_id __maybe_unused mp9945_of_match[] = {
+ 	{.compatible = "mps,mp9945"},
++	{.compatible = "mps,mp9946"},
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(of, mp9945_of_match);
+@@ -238,6 +241,6 @@ static struct i2c_driver mp9945_driver = {
+ module_i2c_driver(mp9945_driver);
+ 
+ MODULE_AUTHOR("Cosmo Chou <chou.cosmo@gmail.com>");
+-MODULE_DESCRIPTION("PMBus driver for MPS MP9945");
++MODULE_DESCRIPTION("PMBus driver for MPS MP9945 and MP9946");
+ MODULE_LICENSE("GPL");
+ MODULE_IMPORT_NS("PMBUS");
+-- 
+2.43.0
 
-Thanks for your contributions.
+---------------------------------------------------------------------
+Intel Technology Poland sp. z o.o.
+ul. Slowackiego 173 | 80-298 Gdansk | Sad Rejonowy Gdansk Polnoc | VII Wydzial Gospodarczy Krajowego Rejestru Sadowego - KRS 101882 | NIP 957-07-52-316 | Kapital zakladowy 200.000 PLN.
+Spolka oswiadcza, ze posiada status duzego przedsiebiorcy w rozumieniu ustawy z dnia 8 marca 2013 r. o przeciwdzialaniu nadmiernym opoznieniom w transakcjach handlowych.
 
-Best regards,
-Ryan
->=20
-> Thanks,
-> William
+Ta wiadomosc wraz z zalacznikami jest przeznaczona dla okreslonego adresata i moze zawierac informacje poufne. W razie przypadkowego otrzymania tej wiadomosci, prosimy o powiadomienie nadawcy oraz trwale jej usuniecie; jakiekolwiek przegladanie lub rozpowszechnianie jest zabronione.
+This e-mail and any attachments may contain confidential material for the sole use of the intended recipient(s). If you are not the intended recipient, please contact the sender and delete all copies; any review or distribution by others is strictly prohibited.
+
 
