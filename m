@@ -2,51 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43971606A31A
-	for <openbmc@archiver.kernel.org>; Tue, 22 Dec 2026 14:58:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 237BD606A333
+	for <openbmc@archiver.kernel.org>; Tue, 22 Dec 2026 15:14:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CD+BpD4T
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVRbysrU
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtyt320fzz2y2h;
-	Wed, 23 Dec 2026 01:58:03 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797951482;
-	cv=none; b=PcHO+FoqyACPNxGtyi6u3LgskdKwHjqPoVSZTjD1LlG22F+dRB52Ryogt3QK6pQtUQSuHELOQzL26L7OnFguoYayDl8aFn+5MJeJJYK4va7Rx5KydImdnjjiCYztqczQsIwJcZRFcuF60r4z4HtxYV8E9JzHctwVOzTcZiXvQawluHzRQFZEQ6iYipur1TUv2xDO+q7Dq14acu6xPpf0ZghL71sXmYdte+co9EMkYntrvfVvKRx4gYrBUeUUEOWg8MONg6beEW8E0m9srhFBknhyhgvRZ7nPjxzNMH9eI2TeQ+X7Uu68RvLh/JSdUGPcDc9pHH7ZN6DbXp6krXGZvQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtzDM06MTz2ygL;
+	Wed, 23 Dec 2026 02:13:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797952434;
+	cv=none; b=Ws8cWi3ZGKqvhX832OJ79H6T/yPa4wirzdcrT6HfFdqEcu8v/EVVi+FHuksz2zAOJK6/W/I28AZCftki/pCIKgU7e2YMykUguiUrTQhXMozKiCe0GjWuCkfthsgsmXxESQRW+tIKBqBhN4q1XXK4y02RntZXZa8910Zt/czVR3nx9VvBOYJkqa/bXAmU3kwZTogKEh4Jg06F4QVh/ADWlfD+XRS3bMAOSEb/R3WzaYnLkVXXb///Kr5gt5qpwh3JRY2vocNexzrPvpU5LreSqHETAB/aXygMCAB7A6rGAOyPc2KmTPUmSO9posU9lVPjy4dI8xg8QbK9bH07uU46QQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797951482; c=relaxed/relaxed;
-	bh=FV5/6E3Hnro+RymNNKSYYlaJvNgAJGVH1Gt9gmV71lk=;
-	h=Date:Content-Type:MIME-Version:From:Cc:To:In-Reply-To:References:
-	 Message-Id:Subject; b=jvM2OA2xbr0NSC1yteD030OwREytehP3FjwMSzW856HI5wDqrlstdkAj3XGPAOAbGM1lbyjMVrEfbL8kvVRX11IvqVkKi7RAmf2PUPYaj9BDI0cChVgS8Xql63s8KzqiC5ey7WM4b7Q7gmKp7I7SJAAbTGKDb/rpwk7u9zwIHCVKnkw3q9WNv6WIn7MfnR3GUYaI3U41A4Vv1eqyNVx/dcYDiPeLsk/F4ptv5CaBtYbIeVBY2WeKeC4tyzvwkxAFvLHAeR4TFNbt/Bq19ff9pOfXH0d37Qs/G1c0WX2/YJlM+QPtCIDLRBvGFC7nknjqlm6pbZJmgfDIU4+IxizD2Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CD+BpD4T; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=robh@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797952434; c=relaxed/relaxed;
+	bh=mwz3j3Ua5ejsoCLUtpLJciiSi3Qdsuj+1X71qPveesw=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=Yt5904uXNYxN5I5I0hfCA43hR9Y3xuIyvqP9BUUELvw70pI/M7FDNJ/+MxK+N7udDIkGB5sTOr60p9NcHABZIWe66uTiCuuw8eR1NR0QG23cN77FHpcW+PL8Pbifby0zgSV1lzqFkXoMNKp+NRWLO0MUTScwR8e3pW4GbpYbaNzZx/1sZA0vK5hHEZ9ANsYbJie1+nR0o4toL6BYxvoOoDMNHPV/sIu7qYsiO4b7t6UPGj0P0iREQHUjywyAEDeD77Ey+MujxCJMjsyJhvH6NANnbjplXSSFBZvAS63K6QJ6gNXjMk6Ll/BNfl769fTfra/0i/2OaUAspnHu6ZKjig==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVRbysrU; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CD+BpD4T;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVRbysrU;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=robh@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtyt159K4z2xdV
-	for <openbmc@lists.ozlabs.org>; Wed, 23 Dec 2026 01:58:01 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtzDK4lrXz2yRc
+	for <openbmc@lists.ozlabs.org>; Wed, 23 Dec 2026 02:13:53 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7604E45076;
-	Tue, 22 Dec 2026 14:57:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 045C21F000DC;
-	Tue, 22 Dec 2026 14:57:58 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8E38D61262;
+	Tue, 22 Dec 2026 15:13:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7391F000D9;
+	Tue, 22 Dec 2026 15:13:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797951479;
-	bh=FV5/6E3Hnro+RymNNKSYYlaJvNgAJGVH1Gt9gmV71lk=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=CD+BpD4TpRJbV07723Bp21X7t6ZFEot3DAts4nQ6ZBd+oriSj0KTXix6+bVLVFGS2
-	 9ZPuenL5wvZSS3VQftghiIu7Q3p3IJ1gWMRi4OeV0RhqycPOmt3FSU8V4MU02yJWP6
-	 jYMcH1hyMUPrVPJJvDICwbyH/6d5TX8jzunFdWfnZBQU7A7+qPY8r1w2p7ywtVhXiH
-	 kwzjQ/cffSz9x4Iw4CUp+tatc7WJ7LI1tly5w7esU+Vzo4GDqoJEce5S3ukTqLt5Nr
-	 7C5xl4fZ/4gzStLoJ0PL4yVvYCzB6bvNSv0vxX9catsBGDClnHm+P1BVUAScqFj5xH
-	 RfDgMe08NESBA==
-Date: Tue, 22 Dec 2026 08:57:57 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797952430;
+	bh=mwz3j3Ua5ejsoCLUtpLJciiSi3Qdsuj+1X71qPveesw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=UVRbysrUnbMG5gW9bGuj6eBaOdw1oIzJXJD0qlAmGhztwZxPDh1fY8IqUaoQio3gh
+	 2ebYTgKx0u7mSDyyVLiV1DbYwyfZxy7GpK0zugd14hkaMiHlFj9DtD0QhNfCbBtezx
+	 TOu8idCzOoKEm47OMfQ0Lp2UfCgpn9kS/FtDmcuVCHbdYpSQf/K8w7BKXLe7eSqZLE
+	 gt42YL/14t7Da8u2HCfddx7mHVc3P/43Wgzlc+FjSclwEFIArjhWXneXhMKCF3wJqV
+	 r6sC4hfarMvSC72N5r/hNhC1WtmOtf21KlQsrGuDkeU1I4sjzAUH81FcvPJvzfRvva
+	 amkDwYoG7aILg==
+Message-ID: <2d5c5ef5-fc7a-435f-8b79-22bed623cc17@kernel.org>
+Date: Tue, 22 Dec 2026 16:13:40 +0100
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -58,31 +57,77 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Nancy Yuen <yuenn@google.com>, Conor Dooley <conor+dt@kernel.org>, 
- Avi Fishman <avifishman70@gmail.com>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Tali Perry <tali.perry1@gmail.com>, Stanley Chu <yschu@nuvoton.com>, 
- linux-kernel@vger.kernel.org, Benjamin Fair <benjaminfair@google.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Jim Liu <JJLIU0@nuvoton.com>, 
- openbmc@lists.ozlabs.org, Tomer Maimon <tmaimon77@gmail.com>, 
- Patrick Venture <venture@google.com>, devicetree@vger.kernel.org, 
- =?utf-8?q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
-To: "William A. Kennington III" <william@wkennington.com>
-In-Reply-To: <20261222101842.848164-1-william@wkennington.com>
-References: <20261222101842.848164-1-william@wkennington.com>
-Message-Id: <179795140022.22341.11180704615828232090.robh@kernel.org>
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH] dt-bindings: soc: nuvoton: npcm-gcr: Add
  nuvoton,disable-gfx
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+To: "William A. Kennington III" <william@wkennington.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Tomer Maimon <tmaimon77@gmail.com>,
+ =?UTF-8?Q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>,
+ Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
+ Benjamin Fair <benjaminfair@google.com>, Stanley Chu <yschu@nuvoton.com>,
+ Jim Liu <JJLIU0@nuvoton.com>, devicetree@vger.kernel.org,
+ openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
+References: <20261222101842.848164-1-william@wkennington.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261222101842.848164-1-william@wkennington.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On Tue, 22 Dec 2026 10:18:42 +0000, William A. Kennington III wrote:
+On 22/12/2026 11:18, William A. Kennington III wrote:
 > Headless NPCM8xx platforms that do not use BMC graphics need firmware
 > (such as U-Boot) to lock the host-facing Graphics Core off via the GCR
 > Module Disable Lock Register (MDLR bit 3, GFXOFF) and skip selecting
@@ -106,34 +151,64 @@ On Tue, 22 Dec 2026 10:18:42 +0000, William A. Kennington III wrote:
 >  .../soc/nuvoton/nuvoton,npcm-gcr.yaml         | 24 +++++++++++++++++++
 >  1 file changed, 24 insertions(+)
 > 
+> diff --git a/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml b/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
+> index 9f6f009ec991..8ee3cc69d876 100644
+> --- a/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
+> +++ b/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
+> @@ -32,10 +32,28 @@ properties:
+>    reg:
+>      maxItems: 1
+>  
+> +  nuvoton,disable-gfx:
 
-My bot found errors running 'make dt_binding_check' on your patch:
+You described the desired Linux feature or behavior, not the actual
+hardware. The bindings are about the latter, so instead you need to
+rephrase the property and its description to match actual hardware
+capabilities/features/configuration etc.
 
-yamllint warnings/errors:
+> +    type: boolean
+> +    description:
+> +      Disable the host-facing BMC Graphics Core (GFX) via the GCR Module
+> +      Disable Lock Register (MDLR.GFXOFF) and skip GFX pixel clock setup
+> +      on headless boards that do not use BMC graphics.
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.example.dts:46.41-50.11: ERROR (duplicate_label): /example-1/system-controller@f0800000: Duplicate label 'gcr' on /example-1/system-controller@f0800000 and /example-0/syscon@800000
-ERROR: Input tree has errors, aborting (use -f to force output)
-make[2]: *** [scripts/Makefile.dtbs:138: Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.example.dtb] Error 2
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [/builds/robherring/linux-dt-review/Makefile:1711: dt_binding_check] Error 2
-make: *** [Makefile:248: __sub-make] Error 2
+Lack of display connectors defines that there is no display thus some
+things should be disabled. You do not get a new property for that.
 
-doc reference errors (make refcheckdocs):
+> +
+>  required:
+>    - compatible
+>    - reg
+>  
+> +allOf:
+> +  - if:
+> +      not:
+> +        properties:
+> +          compatible:
+> +            contains:
+> +              const: nuvoton,npcm845-gcr
+> +    then:
+> +      properties:
+> +        nuvoton,disable-gfx: false
+> +
+>  additionalProperties:
+>    type: object
+>  
+> @@ -52,3 +70,9 @@ examples:
+>          idle-states = <2>;
+>        };
+>      };
+> +  - |
+> +    gcr: system-controller@f0800000 {
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261222101842.848164-1-william@wkennington.com
+Drop
 
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
+> +      compatible = "nuvoton,npcm845-gcr", "syscon";
+> +      reg = <0xf0800000 0x1000>;
+> +      nuvoton,disable-gfx;
+> +    };
 
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
 
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
-
+Best regards,
+Krzysztof
 
