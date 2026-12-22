@@ -1,96 +1,83 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B2D606A31A
-	for <openbmc@archiver.kernel.org>; Tue, 22 Dec 2026 02:47:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9169D606A31A
+	for <openbmc@archiver.kernel.org>; Tue, 22 Dec 2026 06:17:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=zlK3bqB3
+	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=tipJljNA
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtff74zJjz3br5;
-	Tue, 22 Dec 2026 13:46:39 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::536"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797907599;
-	cv=none; b=LMZqiC48N7r3vCl38cuRVxnlWtHNO1nEWA3iYkBiOgSFYS81j6J5B8r96hgQ03cA0vECivgsSOvRAGjR2zqynnNnrx5DQFJF/2vLco0pOhRAvDa/25ArnmYLcdfHpKy4V+68/k7QUWUYpJrGI7CZ2SDt9Ih+SiQjj1kq7iCaMCaS8VX6grJ4DD+7AXABx22Toh1vziJKk6Rez/2uNU4p1+Gf0PjKFTfk+l3XiDAivW7mNc6oTje1qXYvm+Rw6EfKwGdetwg9Yb2IexZU5g4AzsiqOAR06AcxkQfGkN46ufh6fOh5i+fZ33jHbJqkzjrmefvXn6Dx25HxVE8723xS5w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtlKj4D5Mz30Yb;
+	Tue, 22 Dec 2026 17:17:45 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::102e"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797920265;
+	cv=none; b=lKk/mDH9UrGKBaADN+UnK+Ppx5nqS7kM1tm9LIoBZP8ZjktS17E/sbSYIKfXz1vFTVOidfeywZZF3RsrI5f0MSZc7yNXzlIV9E6SK2VF0k4BxA9iGw8ImuBGNEALdeTBW7ECMpQdtT1ZA7KFFnKXGPreDSj1+lGvhrqRvzRRVRfpvhl8xF8coMPh5ybb8fyXk8E1BbNOu5m0Z+6x+dLprFgYNNW+4DWed/NWnEP8+hpOrskI+IBYytembVdZy35OYTEXJufJZgNwRnWuMQkBtgz2pcsQzFQq0siRU78i5hOVY8116y6Nd5At0h4VNj8QfPD4Ly9Tr4gTNibGyfKWbg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797907599; c=relaxed/relaxed;
-	bh=RE+PfoEivF9yfX4LeCD7Gw3MyEyImiHgaCcA68bzNss=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=PffE/aew3FDppQYwmFIM7uvOH+JUzP9kk/WmaK95/C63fQ7gYIeazYjIKN7fSz/V13kWfsxwz+2Jd+zygzuxaB6vfjXVlbBwrNpUZV8X+ovHNWuxZshQQI4t1H4Fg+3sy/ueudQ+Gfn4OXpzc/ws5pvXAwOzc5l15JcrBHNXB8c0sU355oU3xKutlrdhxvKwnJq0oj4Y8eSSxrU2kXWxxHiSHgCPw6SlOr4fGXlDXDSNXxJXBlNWFfiEPET8SRXOX5gpXdrZ95kvH4f3C/XVGCagP668Uc/DiT7ypU+7LdaF1Tq/duS/U9p3SUuGnigVR36xaWiXlaYZNLqV+KCXDQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=zlK3bqB3; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::536; helo=mail-pg1-x536.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+	t=1797920265; c=relaxed/relaxed;
+	bh=HD6bqBRZ2xwUBOorZMoVfyCPjeU0HfIqFJYtYS09L7U=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=bSkuDReeBp2ua3maJRmOJn3M7v5HHppKa8CYzYJDUD/JABXSqIVdbBxsJbqP8g6SjgpNFFfquf2YS/Mjxd/EUNb7NSjB0Zc9R4jvhU5z275WogA8KzPhGaPqSrPWKt64MP5bLYORDmeXV8qJSPECGA15DdsoHSgfEmnup/Fb7HiN7IrPnN4yHpCb1cUNFvoqPStvvycB+cTrG6PLHY06WH4TlboQZaumPqnwicO4MKzllmehxTvK567bcOr/j1XcNWf2M7k8CTJCfktsngntJHWYo+dXyoEdiK5fmmzNhM7PdT3bB4QpjuWw0CsIVAy5xNk6OQpLskhdIZ//kksO8w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=tipJljNA; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::102e; helo=mail-pj1-x102e.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=zlK3bqB3;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=tipJljNA;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::536; helo=mail-pg1-x536.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pg1-x536.google.com (mail-pg1-x536.google.com [IPv6:2607:f8b0:4864:20::536])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::102e; helo=mail-pj1-x102e.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pj1-x102e.google.com (mail-pj1-x102e.google.com [IPv6:2607:f8b0:4864:20::102e])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtff5641Nz3bZs
-	for <openbmc@lists.ozlabs.org>; Tue, 22 Dec 2026 13:46:37 +1100 (AEDT)
-Received: by mail-pg1-x536.google.com with SMTP id 41be03b00d2f7-ce3ecf37de5so238962a12.1
-        for <openbmc@lists.ozlabs.org>; Mon, 21 Dec 2026 18:46:37 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtlKh1PjRz2ygn
+	for <openbmc@lists.ozlabs.org>; Tue, 22 Dec 2026 17:17:43 +1100 (AEDT)
+Received: by mail-pj1-x102e.google.com with SMTP id 98e67ed59e1d1-3b877050391so257618a91.0
+        for <openbmc@lists.ozlabs.org>; Mon, 21 Dec 2026 22:17:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797907595; x=1798512395; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RE+PfoEivF9yfX4LeCD7Gw3MyEyImiHgaCcA68bzNss=;
-        b=zlK3bqB3P2YRS32+Sua7rSe8f8Y2sIkAGKTb/I1SHyl3Hayi/sVzLvkONsYvF0pUlJ
-         B70+GUJhOxg1MZ0Dq6hcIWJ9/gK5kN163gEUeUjSuYQIiDfCKeqtlzkM6DKz/cdcdQQt
-         2HzMddw60GWTNmbRtucNcp3GVJawInaoMbFXwyDlomDsMA4c2ZL2ixEch6XjCQ5783hP
-         PWFCUDGrygTGRPmFIMgnmySvXlUS+9i/UMcCjdx1Gw3QAlehncSoSNEUl+bi5sEXUGit
-         yIpAemJSuf+Sm9uPIT5bT1SIpvDkZuCbzO2zUSpUFibO4jf61t8qXJsWnttlemVeeAiD
-         w68A==
+        d=wkennington.com; s=google; t=1797920261; x=1798525061; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HD6bqBRZ2xwUBOorZMoVfyCPjeU0HfIqFJYtYS09L7U=;
+        b=tipJljNAJeDEQmSy8UPt9TuTk0+KCf3w45wJEUBBSfORikPCrhR9czDliTB8ZIe6V2
+         3ppdBUbawhQ0CdHeUB+g9/uo14JHYoVLC6I8ab11l7INqilITHaAHjCwCLaCFUXF5er3
+         OLr5MzwXHsz98GJVQZQUvL73jZeHdjA1BdTL4sgGeWmQ0d3WzXRCoOZigipebm7LMPNh
+         diuZoKdUObM6rZpvVF5bcArQBVGOdsTnxTKOIjENJgEd5+GiQDN3oyNjSkmvgJkJPHL7
+         U8M0/vetE4Dy/E5qBKUN35B6weQ7MtswzSnBKZEaAO3GyZ80IkRNMR3cCBUwSl1Y7Gmf
+         rR+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907595; x=1798512395;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797920261; x=1798525061;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RE+PfoEivF9yfX4LeCD7Gw3MyEyImiHgaCcA68bzNss=;
-        b=adjAAIU9PSEBXeTdPhaKvi+/mtQnPciWjw96YV9Y7A4r1pzufMCy0G3gQbxg3K/24V
-         ojjN1Zd20WeYWvEv7gp5i/TD7qXyDO/xedjCAcYLvmuJeBfSCcfM1tlLZKiSYvz3bds2
-         us4QXcSQrOuUofMJoCBfvwF55hHeXDDAgq5lWL6IFUQYUdbtdHf42mDsrLVb+quLfABt
-         3kcU5DlIYN1DLuDt1RyjG4g+XFsurjhWvwNLwze8TX6jAEmdAk8lAmlXuuuwC92yqZAj
-         EN+DvOFm7NU9s2OBXinR0m+gxgt1/Ezr2fVP2qUskRSHPEpx+ldC9kYubtPgnqlCnFAQ
-         E+UA==
-X-Forwarded-Encrypted: i=1; AL+hErFRfUI2ne/cPtygz4djLAYqrCCwEl/NpgNaAQkf0TeecGLB4+QWOslqo3davNJUWx8JKMROkP32@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHcJE90F7L47UFQWYmoTOssODhOYvk5utSkML2n+rSPp+DmhrP2
-	pYlfoV7vpgvjuGoa/AqC3SFh9U4PDQ2VLppJscif7jOZ0PuYtMll8sdLlb+9l1h15e8=
-X-Gm-Gg: AZFdTZegVbGW7Xz/fhZGnj+qHx9LSGwPoEwaNREsqPRZVOxNwNhm8WXuGODCzoI9TQU
-	KVbwxzyVyLioA2RZU69MavDIi7QvvbU6hqAanrtVXH0HyigokEz6H4BhHq7dEC4j8nq0eC5AfKL
-	Q/CarSjX5mv0mqpBuRlbxF2MYk55clDLCSA3JNaU+WoMlmV2xG7pXfEUjY48Oi/GbOYXULZN46b
-	YTgHrjR2D/iaDbz1Jle7Cq4mvjS6hoqfXigfKKAJOoF18nfpVcLI7PfN6Y+vaYrnUjCMQ/4ex2z
-	n/QmaiP6ntJg1BXZcutWgi3oxp9o/GE4G1Bs0DEP8kKKNj3V0xou2vhR+56vkU6TSn82UYw10Gk
-	En9GsH6d+SPhVoaLpCfmkBL/ZfTCoVazdmksbaq57a9ZqqHCNohAWNfAqi3SCQ2pZ8rFVqKzrjA
-	oFTLbwL3OmpVgW9nkYEDKIMLUf7D921pq4DHw56kPqJy73qVcrM4giZOodJMIhlVM5qKc+Onggz
-	no7rs4l5xk7sKd0uCzHKb8+SqQWKgwK+xJqs3i2Enj4xyQ3V+Y9oMxHJOPOFkPAtyvNgUBE1x7J
-	6oH7pgP+kGsMx63VkU62fhJqr89UHCCS/k231s02THEUkFwx7lPlMsvCfiSugf5s8HILVO8M7nM
-	HqrizwPG4Db3e8T/3Qnnpim5zesbSConxJVU=
-X-Received: by 2002:a05:6372:4590:b0:41c:d3a2:4d9f with SMTP id adf61e73a8af0-430dd12c578mr702583637.32.1797907595263;
-        Mon, 21 Dec 2026 18:46:35 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm7238965a12.23.2026.12.21.18.46.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 18:46:34 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>
-Cc: Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	openbmc@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: dts: nuvoton: npcm8xx: Add stmmaceth resets to GMAC nodes
-Date: Tue, 22 Dec 2026 02:46:34 +0000
-Message-ID: <20261222024634.2155203-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+        bh=HD6bqBRZ2xwUBOorZMoVfyCPjeU0HfIqFJYtYS09L7U=;
+        b=XY7qoY29UFnSqCIz/A7xrlTLoLXK+3FBNcjx1I1z842bFT2vBbeyWmLPPMLgT4Xlol
+         +yYTmT5Uw0K8Gxsxr8shnL3K+veIZ3Sd9Jcve+wRkfw1GYYHCIYb1Ff7i83gq9NFRTOh
+         HU8WktwjWEkWqNLxrcUgQcM8mCopnrusExiaRMunXK6ZN0A0Biy+zcVN8vWlFWSef80Z
+         nMQVlMSWnrEnUkSuAtc3ayE8b0rOZYHvcppXftR2Hv2PK8O5KFzLXSXfcWQoWXPv2k2f
+         ZGk2ksdp7IPqOCDxErDLUgELHG9DbBzQoultNrjbNzGdrC4Cz5ipD4oiJWhhFUUQ3S+1
+         PcOA==
+X-Forwarded-Encrypted: i=1; AL+hErHWVkrNVaFVTf+I7FUwXRIZiKSn53MDISd1vScrqfBz7bG9Xw1MbW9zw0fYSEMMVw4pCCtrrOYo@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFFhqbyMazWusKjUXlhYs8yRt3FTsS9caCEdaLb2D+t3MeuBegX
+	zILjLrgWPqGg6q9UUqfelEI+8ubRpTCkFrN528kGCqG5a84IbOm9npivvhAoQe2v2ZY=
+X-Gm-Gg: AZFdTZeceHE+Pv+Tlodr93WhGJLproBESZjU99yN78riUvaSmeY10pmRDfXolcusRKT
+	f2PneDt81DPUWjRw0dp+pxIU6CL91iPEqVW3ZBAv514E5AOYZiyvYRTuoeJey14phu1xsjKtbeF
+	+3YmJrVIKJ8Pd7XttXl2AIqsGIiGhWpiyGK9UWKUgVjebgKVBMw6+T3ZmkBtjuONFQHkNgtbUPz
+	/vZUQqujmeiOPuMcnZkd65kocPlP2p/wAFUl14uYwNXHN5QD9evR1nxiqcEg4aIsU6sGvrSnYRP
+	I8hrqUBYtUGKyeoTbYb+WbW/2RDyCOi78TNtK0sjXSbaCpsTPJdr9CtL6qjTd5VlLW76NPfhLA+
+	FUh7k7v9E5nb8Mvh0NMUR/ZTDpaDLpJrewqmrLMQnCngawzhgNGruG2Wouy2Mo+RdtdKQUaiwaz
+	lyU8ZDvBUnXwQl3nOKFXIC4afalpI9ElwZVvwJawE0AsD7piXnII7FeEdCvXEXjqLUx0M4C/ux4
+	Vgrq8pHwt+Jtsxdz2TXrbJlMBMPQRyVfovCBjKMS92QQnD+KoC9t5qh9jJmf5AsKXtJjrVhe72e
+	hRQ+AzJWoq5XeGWUGUKRFNrysDxqzEHWBk3S87a0ECGKQGfgckXbA99I9tJB4jktz6UPQUdq27u
+	hYsYqpDetPb69Sc26U7R4g2iOyIugoKkUp7ItL2U1SDHvHyh3rdTF
+X-Received: by 2002:a17:90b:588d:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3bbbb441d0fmr682908a91.14.1797920260970;
+        Mon, 21 Dec 2026 22:17:40 -0800 (PST)
+Received: from ?IPV6:2600:1700:5ae0:228d:d8e9:144d:352d:a6b2? ([2600:1700:5ae0:228d:d8e9:144d:352d:a6b2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b5c49esm15823357a91.16.2026.12.21.22.17.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 22:17:40 -0800 (PST)
+Message-ID: <34e416c9-06c9-4357-abd3-3aa3aa092aee@wkennington.com>
+Date: Mon, 21 Dec 2026 22:17:39 -0800
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -102,57 +89,82 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+User-Agent: Mozilla Thunderbird
+Subject: Re: Plans to upstream remaining AST2600 fixes from
+ AspeedTech-BMC/u-boot?
+To: Ryan Chen <ryan_chen@aspeedtech.com>,
+ ChiaWei Wang <chiawei_wang@aspeedtech.com>
+Cc: Joel Stanley <joel@jms.id.au>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Z-Kevin Chen <kevin_chen@aspeedtech.com>,
+ Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>,
+ Joe Wang <joe_wang@aspeedtech.com>,
+ "u-boot@lists.denx.de" <u-boot@lists.denx.de>,
+ "openbmc@lists.ozlabs.org" <openbmc@lists.ozlabs.org>
+References: <20261221080011.3505787-1-william@wkennington.com>
+ <PUZPR06MB787491E5C221E568AFA075FD45F258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
+Content-Language: en-US
+From: William A Kennington III <william@wkennington.com>
+In-Reply-To: <PUZPR06MB787491E5C221E568AFA075FD45F258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Wire the IPSRST1/IPSRST2 GMAC reset controls into the NPCM8xx gmac1,
-gmac2, and gmac3 nodes (IPSRST2 bit 25, IPSRST1 bit 6, and IPSRST1
-bit 21) so the stmmac driver resets each MAC on probe instead of
-relying on the bootloader to leave the controller initialized.
 
-Signed-off-by: William A. Kennington III <william@wkennington.com>
----
- arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
+On 12/21/26 6:32 PM, Ryan Chen wrote:
+>> Subject: Plans to upstream remaining AST2600 fixes from
+>> AspeedTech-BMC/u-boot?
+>>
+>> Hi Chia-Wei, Ryan, Joel, and Andrew,
+>>
+>> We are looking at migrating our AST2600 BMC platforms off openbmc/u-boot
+>> v2019.04 onto upstream U-Boot main. Comparing upstream U-Boot next
+>> against AspeedTech-BMC/u-boot (aspeed-master-v2023.10), most AST2600
+>> drivers are already upstream, but a few early init and SDRAM deltas are still
+>> only in the SDK tree:
+>>
+>> 1. arch/arm/mach-aspeed/ast2600/lowlevel_init.S:
+>>     - Fixing SCU_HWSTRAP1 offset (currently SCU_BASE + 0x510, which is
+>>       HWSTRAP2, instead of SCU_BASE + 0x500; affects timer_init and the
+>>       eMMC check before FMC50[1]).
+>>     - Remaining A1/A3 init synced from v2019.04 in 9ba828fc5e, 0f45281acf,
+>>       9d7a2b123c, 88aa595c9f, and f8af74d730 (SCU040[18] PCIeRC/E2M
+>> reset
+>>       on AC power-on, A3 UART1 routing, debug path disable, vault key
+>>       write protection, and USB port B device mode/PHY clock).
+>>
+>> 2. drivers/ram/aspeed/sdram_ast2600.c:
+>>     - DDR4 arbitration/grant/priority register updates in ffdd5528a0
+>>       (ddr_max_grant_params, arbitration_ctrl, req_limit_mask,
+>>       req_high_pri_ctrl, and regs->config).
+>>     - DT-based ECC configuration from e971d16ae7 and fc48a99735.
+>>
+>> Are there plans to upstream any of these to mainline U-Boot? If not, would you
+>> be open to us helping upstream the fixes (either new patches for the
+>> SCU_HWSTRAP1 bug or forwarding existing SDK commits with original
+>> authorship and Signed-off-by preserved)?
+> Hi William,
+>
+> Thanks for identifying the remaining gaps between the ASPEED SDK and mainline U-Boot.
+>
+> We welcome your help in upstreaming these AST2600 fixes.
+> Please feel free to submit the RFC patches, preserving the original authorship and Signed-off-by where applicable.
+Yeah of course, I'm reviewing a set of patches now and I'll make sure to 
+cross reference your repo for existing changes.
+> We can help review and clarify hardware-specific changes.
 
-diff --git a/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi b/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi
-index 4d1f8b9..da4796e 100644
---- a/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi
-+++ b/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi
-@@ -65,6 +65,8 @@
- 			interrupt-names = "macirq";
- 			clocks	= <&clk NPCM8XX_CLK_AHB>;
- 			clock-names = "stmmaceth";
-+			resets = <&rstc 0x24 25>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&rg2_pins
- 					&rg2mdio_pins>;
-@@ -79,6 +81,8 @@
- 			interrupt-names = "macirq";
- 			clocks	= <&clk NPCM8XX_CLK_AHB>;
- 			clock-names = "stmmaceth";
-+			resets = <&rstc 0x20 6>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&r1_pins
- 					&r1err_pins
-@@ -94,6 +98,8 @@
- 			interrupt-names = "macirq";
- 			clocks	= <&clk NPCM8XX_CLK_AHB>;
- 			clock-names = "stmmaceth";
-+			resets = <&rstc 0x20 21>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&r2_pins
- 					&r2err_pins
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+Thanks!
 
+>
+> Thanks for your contributions.
+>
+> Best regards,
+> Ryan
+>> Thanks,
+>> William
 
