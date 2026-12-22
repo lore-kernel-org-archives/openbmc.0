@@ -2,92 +2,126 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA04606A336
-	for <openbmc@archiver.kernel.org>; Tue, 22 Dec 2026 01:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C3A606A31A
+	for <openbmc@archiver.kernel.org>; Tue, 22 Dec 2026 02:32:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=bRNNlxsd
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=KCIcwD/1
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtdSg5jPBz2yl0;
-	Tue, 22 Dec 2026 12:53:23 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::631"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797904403;
-	cv=none; b=iRtKvc7WcoUOFE1nOncF4+K448kcW8grYpWlMOrKN/pl4zCE5F3+2IPH+k7aUdvFxDinuiFBxqLbSZTmmut5JAg7kSNlWK4NwBYAEB+q0e51dBoc5mzg1m5i7/4RDPmZTPrO0Z+O6YATb4OrT5vNHSJJ+q+eE7d0PR7SBS0iZ3xTO043CQ7Isi7OHRmFBIgOeza0KYgbPvf7aET5fqA/M/nJGavKtIHBCS9kPn+iMnTXNsL1svZqtt1uucJ9ldzp6pzjmMoQt9dNQUS2tD6T1hc1JeeZgMLXLtwL1rHuy+RwcGZ9mqBc7Um1yclyqOEpXU7u3hNmPinbrntgdWBVWg==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797904403; c=relaxed/relaxed;
-	bh=6H002jG6158FN5H2iZPx1BRl0PznyKbiUKFTnJpteac=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=d7njSelSS5YH1VZw24ecQKs/K4HqXeTnG9cx7HAQZnETRUL4D0yrOvnCffAn5g5/C6+osZQ76Rsf2ROg8Sd60jaRyJB8MCQTY4rYOeWAQsIslgImth/TycDp4jUbZqSFCaxTeFb6sfYKIFDzMqVTcwq/kYE45HUgG0mp7Rfm21WJOrNENWG5WHimxxdRJc7H24sV9mtIs0eMK5MDLUDbHlESYtoelcE618BDj6wCV0FByNbllo1HpE0QXz9z4tvSABeSQacP7fddkvx7tAGJmGuM7YGG0n85QY44npIYU1ivQ1n0FPtyd24MKmIZDVPIb4dFz4i1uGJkvEAYn1C2JA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=bRNNlxsd; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::631; helo=mail-pl1-x631.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtfKs5gdkz30YZ;
+	Tue, 22 Dec 2026 13:32:33 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c406::3" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797906753;
+	cv=pass; b=iQlHW+9uOiJSSHTiHeK41gFq0q3W9gXxYpXc3LhL8HtwxY+faIhMcWD0Edq/VpNuMVIbIVRK62ZPBPp6Ype/2qe3ZJoF4R7eaLBw+1Scvqdy+m6FLt1H2714BmUtDUXkB4QdgrPcHcTEyu2/C2z7trZXjUpE/2O4hucAXMuGAEDKzbUmiF2VpmDnhB+zKbw/9dP+ICYcs0w1Syb/EAFCYweUYaPQjGq8bxsvZjjDzJHxOCuH93WbIzcVaZjS8spIp+oyF/LBIiaCbfU/jg3hzY8jyC8thVNhuJak9HzDr8A0sWnhm0cLezJTEXHhSW9gWi1yOx8F8FolOlQav31sng==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797906753; c=relaxed/relaxed;
+	bh=HIeJYygeTxkA9cELZzdSaAI/whWx9Mk5fVyKB2RjoTc=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:MIME-Version; b=jXb25Cc4S8mtBn6pAvc2PbT8KK/XJlNAC1SaRSFWs1uR3IFQAmQ9G4w/W1/8fwodLLPNHKS9woXBxDqY7EdtAeyf14NOaH//mNuS7iqbs3yJGbrXp8EHWA8p8e9whB4bTw+FaGH8BLqBkTbzBuMK6xyRGWibVLwCYcy5PAWaaSXTXydWHjlG7fESjuoWOYfGYwc0gH0HRGO+GW4wFCnwF7ZDShQaprilW/HaNlPYi5l+cp3ulI0IZFB6gucFDKm24vrdhsVHpa+miBAGT5qn8bB52+AMjFArwUkkzwwGQ4x0QMWsX4uOHZ6tarHqGh+ofXyjoBM3kEgu9ug1jzJhBw==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; dkim=pass (2048-bit key; unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=KCIcwD/1; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c406::3; helo=os8pr02cu002.outbound.protection.outlook.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=bRNNlxsd;
+	dkim=pass (2048-bit key; unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=KCIcwD/1;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::631; helo=mail-pl1-x631.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x631.google.com (mail-pl1-x631.google.com [IPv6:2607:f8b0:4864:20::631])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=2a01:111:f403:c406::3; helo=os8pr02cu002.outbound.protection.outlook.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org)
+Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazlp170120003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c406::3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtdSd72LVz2ygn
-	for <openbmc@lists.ozlabs.org>; Tue, 22 Dec 2026 12:53:20 +1100 (AEDT)
-Received: by mail-pl1-x631.google.com with SMTP id d9443c01a7336-2f77259413aso692295ad.0
-        for <openbmc@lists.ozlabs.org>; Mon, 21 Dec 2026 17:53:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797904399; x=1798509199; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6H002jG6158FN5H2iZPx1BRl0PznyKbiUKFTnJpteac=;
-        b=bRNNlxsdioUuaDWQ3sA0G2N5mr4AOvdxP7sm5irnhAHle0JL5pIyORE5UqUFMfNA3q
-         XgE8Yq7Yer8aXMchbErQiTYuId5kFFjiGIBxMpRIzCIwMYBwdbAbYBNWEVB3lMIHxQ7s
-         7RhLntKD2OFz/QRHNk4dfRuPWKrouYWOfA3BPpDzGn1iXRCKVv2e8cDvajhDfXJfOTt5
-         2pNJ+nfABGuc2WcPw7QPizzdrlp0Ev6+9dYvpVK+R9WvIG5Jypg8hHNp2UloOUqk+vYY
-         qdWguSnLrW0v8yM9srMnk/LGRwnJW8Cu/dtHOZtqT2a+9ymxplYIrFVWEiQB8e49sZ0y
-         gHcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797904399; x=1798509199;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6H002jG6158FN5H2iZPx1BRl0PznyKbiUKFTnJpteac=;
-        b=BFQkLzuO8dI88V11J1TJxUqfs5AvX+gEYW0VOHbZ6iGR9j4RME2gjZ14eR2teWeiJT
-         IExlogqju8liq2dAFJuch3ihjCg9MDGD6bylrwsYZ5YZ5AKuhKQPZ5sKTOsQHRpIerGq
-         3AJUf1YwyX5UfOrV/XbFGI4i8iuYS3lZnYs5nUAinGX6XLLMvJ2i0BpRVQz5E8cOzXlf
-         qP68/ECnT3zAf7OOw/EM46MSA/BJiEHAFO4KP092oO9PmLi9nELym7+TohMujDXnWfyB
-         VwxX4xmKqc9wk3rLeWrAZr+kSnkF3vZPKksKYW3mLSufBrAnOOLlizrHOrSRugWP/HkA
-         lyNA==
-X-Forwarded-Encrypted: i=1; AL+hErGGAVJPURjjEJGqA/lkOelWXNrPO9KYlgvdnyV3l0gGiJJ4zUPjy9ZKhAiP00DznLCnDtKpUIdx@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHHUObRqvoPBM3rrVu4mrvBdv7tB2YI81kAT2h30Wb5b4fZEoVr
-	jdkMSZBAhoad6SYL8jJqUQ6rAH1C6xtcxxLsF64HAhon91gkvhqO7C+pt5EzY9ySZKw=
-X-Gm-Gg: AZFdTZcDarfIEcAp8viE95bCpnuXbpIDh+ISymlsKWDZvIVmnIZggeza/qqd79btFCu
-	PFEcXv5FBsSKuak4DeEENT69QcaUG+dl/pzj81ShuU/ogovoUGOboPUfaWOuiUmn1LbKJX3bo2Q
-	vUZUZXmiRIzbh0rpeIY6kqNn8xQdiiOl0mCIrvcO9XEEG/WbeWCfxSASzewP8cpLjIEkIhfCv3b
-	to//E9MOiMNkKqPw0bzyLEdZPeEUY6hyWimyYGdeS0atFeyeT8cmRlKHBwESbP1IZ0BXD6F1nWV
-	m7KX1RuybWqybOtEuJlo8ArE3AJ8tmPGM1cD+k/hjZP5Y0h6GZzT5+IDqClu/CuJE3mFOv8ncEJ
-	ucGfndAp7Zbi68qwCZzttSAMHL+2w9lJ5whNgaCSi+li0hcTny5IRmbZZQyE22HPgBYdLJMIO73
-	smUXjZbjC4WtL/WE6GRjqsGOEeMTwjhyeFLo+NJUHhQRjgyBtC6HvZpuUiO+4HR/KD51WSwgwsv
-	reooA+GoDIY+Got9iMw+DaZw+LAkadreS+b4lEU34EvQJR/zD1+iuQN/95+RliJxVFLTWex8nuC
-	nmSEySmTjsnJ9RNpeF/GZvNAnKDRsuIPXHi2sKBJiMKhBN2z2+V0zQR5SRFqFj0sqePHXfppKvV
-	EZ/t1LpoBg3hQoYC8Z1nNJ6WUAuh0Q2miGGA=
-X-Received: by 2002:a17:902:c950:b0:2f7:3a18:284c with SMTP id d9443c01a7336-2f77236e32cmr3731795ad.37.1797904398653;
-        Mon, 21 Dec 2026 17:53:18 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f66asm56603135ad.45.2026.12.21.17.53.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 17:53:18 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>
-Cc: Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	openbmc@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RESEND v4] ARM: npcm: Add CPU hotplug callbacks for kexec support
-Date: Tue, 22 Dec 2026 01:53:16 +0000
-Message-ID: <20261222015316.1546428-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtfKq4yMLz30Wd
+	for <openbmc@lists.ozlabs.org>; Tue, 22 Dec 2026 13:32:31 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GGqAcnngbpCWG4AEFUht/aQQLH5nd3iqodOpjAXllhMID/rhCnv7BgzM/eRHkAIbiN54nJq10L2VdcmZ1MCFbihaunxp1o6Uwtew1pcwgkT7pHEHatI6EQIARcXAa2f81oVvpCwAgjyPdJpIJg6ukKeIcMSlBo/X2bjhpzerBjYcfVatgY4WgRyDvdF0VD6ELD7che1Xuq7uTwPokwZ4lYcfCAKqyk4+uqUkkjkFY61C/Hw91flpqov6k/vcRHciJoYZhiDpHHcHouGiiuRJQSsIRo1+jsoXcpBEgg7/3RKvX5x7Nuy6+z/N3K3xpYF2pnsIFn48sqiHvpY8BeoGGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HIeJYygeTxkA9cELZzdSaAI/whWx9Mk5fVyKB2RjoTc=;
+ b=ud1gsZX7/28oAbJrnhcCzSI2hpigYH9dQVZDEfbAxe4u6JpDPIhWAIdLdEvdJKx86Sz6CKzhN8W+MdJ6RCY8XYAfbQ+j/D9qpUDejNvMrylsS+9S43eGejki4Nt5DJI20e+7S9aRMVioy1s18jCpMZQ/Jf+IjcsOWTwy0cIRrJlqL4qXB15t0FcXx5UC/CqYIL6zSHLjiexKKH6HiCOpWhpGOY2JXWSsShuIy553ThTy8eDMOpS+f5FlKgQhimuBsWzjUSdxbPjC1UEpZT9I+Z6L1Tfk5dbW39POOW6Hs+gEznVXvpOd5FvhmAhf0pzPPpGY1Icb8nyqzmm12bIdFQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
+ header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HIeJYygeTxkA9cELZzdSaAI/whWx9Mk5fVyKB2RjoTc=;
+ b=KCIcwD/12wG3RmD3EpCO4L8p/NA714NlBjsQmUEwlPPge2SdarGFKC6adAoen+vlsgvng7eoH8OzpyG/ajipnT9qAadK6ntdrkO9UMA4Uu5JxKEZDREPX2JNASGZt5DZ1zn5UvkG4QsBdgZiy8ZCi5wjWpyfKg7Tspxb3lhRt1zkHpqTBVg4HeAfX++BH+faGGhYhQuoJLJ6jFmaR/BNsvIyJxcJL9b4UwcGJloX8qxkkDKvFbmPjUG762yv0bV6vja2jX0QdiLHQXGT3sUQ8jj07l1Yi6Tm+FscwjCRUf/H0St+iIOHhkctJbIhfH9VVWQS0KdNU8GqJKXzDOc4Eg==
+Received: from PUZPR06MB787491.apcprd06.prod.outlook.com
+ (2603:1096:301:ca::11) by OSNPR06MB8662.apcprd06.prod.outlook.com with HTTP
+ via P2P; Tue, 22 Dec 2026 02:32:14 +0000
+Received: from PUZPR06MB787491.apcprd06.prod.outlook.com
+ ([fe80::cb54:55d9:42a2:acac]) by PUZPR06MB787491.apcprd06.prod.outlook.com
+ ([fe80::cb54:55d9:42a2:acac%4]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 02:32:14 +0000
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+To: "William A. Kennington III" <william@wkennington.com>, ChiaWei Wang
+	<chiawei_wang@aspeedtech.com>
+CC: Joel Stanley <joel@jms.id.au>, Andrew Jeffery
+	<andrew@codeconstruct.com.au>, Z-Kevin Chen <kevin_chen@aspeedtech.com>,
+	Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>, Joe Wang
+	<joe_wang@aspeedtech.com>, "u-boot@lists.denx.de" <u-boot@lists.denx.de>,
+	"openbmc@lists.ozlabs.org" <openbmc@lists.ozlabs.org>
+Subject: RE: Plans to upstream remaining AST2600 fixes from
+ AspeedTech-BMC/u-boot?
+Thread-Topic: Plans to upstream remaining AST2600 fixes from
+ AspeedTech-BMC/u-boot?
+Thread-Index: AQHdkSFRkoCbQfIpV0aRQDgtIB2lKLdoVrgQ
+Date: Tue, 22 Dec 2026 02:32:14 +0000
+Message-ID:
+ <PUZPR06MB787491E5C221E568AFA075FD45F258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
+References: <20261221080011.3505787-1-william@wkennington.com>
+In-Reply-To: <20261221080011.3505787-1-william@wkennington.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=aspeedtech.com;
+x-ms-traffictypediagnostic: PUZPR06MB787491:EE_|OSNPR06MB8662:EE_
+x-ms-publictraffictype: Email
+client-request-id: b3890c6b-2e74-4328-a053-0cd0488a0ee7
+request-id: 23231575-e224-48d9-ffb5-08df5fd3ca5f
+x-ms-office365-filtering-correlation-id: 23231575-e224-48d9-ffb5-08df5fd3ca5f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|6133799003|18002099003|22082099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|38070700021|10067099003;
+x-microsoft-antispam-message-info:
+ Myh8dhj1Fl+n/eom5zKkRoSQLyseMOJ1VM0aBF0SQU2bCxHesPPCl7qVzBf+kHDbEiGHyimpo+ZsE1v2Tfc6KM0ramCAl50CXJYQE0wStzonTixh2aQElwNz/DSirYXdO7R3fDHRuPSmkph8s16MKVUH6FB3lIL4rdO/Y/TJUiMNz2otPFeBYOiDr6EyiplSsQLZGfnBrFNH0CqXxGBf5lv4Flqsly7hQU7R9TLxSFSYndyprhfoXjYKD2uZfbNQBv+h19+iKrnikw0TJ+lCnU7gzZV99OHpeex44fl0WQ/J++xp9DqTg/0Ie8TTHr5Liy2LSSAgeb4mBpZ5pEPJ3/R/CQIeDIgxOwBdNFpBAehImQZt92cd1lvEligcuLSdMAj8EY5Nhlww3KLyPi5VqATBOrQSNIv7ikcGFbM1yVwszNq0tRjaB+2WZk23gLP0ChckMAIiPvzuLAddsSU3oz1qgFhP4AIW2p7HBl8YNTkfuS9PE5jThsfROZraa7c+l59txmsNffXaDkY2SK1Bzdisvus/2Bcgytcb8P+UUzXxxmp6ohSBrROdTJuYFW+KbCY20jC/+bPdZ/3cqoaRj3ojfnX7DaLZKtJrWeaiJDGilN3PB2uW7fa+AOJtoTEXP2q98HPUeOuxPfTsrIuFbNLWOQG2Qeo5ee9VEO0IqlGtt2ZOESqSZ8XsARVSBXhjLm4ZVXxQ2hsQKtsLMsDltDtSqkIsUV7/1o1qSnaGEeo=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(6133799003)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(38070700021)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?AnWvKoQJoH+6de/2exVevtvEBAHNkfgGSr+pWp+mAYRrod5LUKLDEVjDVc4d?=
+ =?us-ascii?Q?BNsTaytgd6vnVL24PJIxP6DXyNImpGTiGa4iFS6QpiQ9phAKhMW1ArTYmml/?=
+ =?us-ascii?Q?9Lkh6LO/GrJBZPSwi4hEE1MKVGWBzr7x6C08tX3nBiTU+z/daym0HA1Gjm+C?=
+ =?us-ascii?Q?fQ+fiZQUoY7UFG2YmT9V/Ydx/L8Iwve0EajZk44f4Xtt0nD6HgEvVjuuwoMd?=
+ =?us-ascii?Q?iB+QHzlVoD4EUPuWxYbrCHVLRq97rgVGkFl2FT18i8kU343ZJTcWSpJegexF?=
+ =?us-ascii?Q?ijXitknWuTQNo7CqmaejA1BAPEnElUzIFRvDLjtFOA+cZXkUBxoemHty1KGT?=
+ =?us-ascii?Q?F+tqnwM/SmcOnkuPZTkMQCeae67AERc5ARxyq9ggaUnYw6MJ0HIZ9cM3zfMV?=
+ =?us-ascii?Q?nXobcJ1yk9yH7QIkdHkolJAsVDWnzxkVaMOnmUlgTSBhwq2bs1RR3WqygEAl?=
+ =?us-ascii?Q?UnfdizFCvJNZeZTkcliTLuC3Yxt9zq5GvRySXi5QrIBUNMKH/iyPAKaHAp/q?=
+ =?us-ascii?Q?Eeh0P7f7GcflIJiqSiw19LIkLEsCQQUot2T9Y2iGinKr0EVHGEuu+jzToMhj?=
+ =?us-ascii?Q?429nJG70lOTA38a14u+7Z9eAj6vrtlLobywlb4pe3oTjbll5O2azmm+OgHHw?=
+ =?us-ascii?Q?W+T1O/Bf+8dJ6C4kd9Kcwz0JPZ2qpJnEgv0UkcM1THxN9ZU2RFiGi43oBgSH?=
+ =?us-ascii?Q?ThDEBw0o9JeXkFbJZxIFBVafAWeFs3fQP6lwbjPrhRmGYsLXPyZ7qhgcUK5C?=
+ =?us-ascii?Q?hTPkscj028bBjJLBNj8SP+PLtm56SjDHhWAnx3dIh2SHHT7EkzuVCS8YbGeE?=
+ =?us-ascii?Q?i9jrNm1eltvayzK2IIAVpvL0jeECeLc9uvOJ5p1dHbQaiS1aUJX+JMOxtBcL?=
+ =?us-ascii?Q?dPCnzjHqpBNM/oESWnO/wHTrCEzYlCEYeMW+N0J8PvZ5M0tZfpyujYBErUrS?=
+ =?us-ascii?Q?M8dJn997WPI+x1ZBBcWQRxd7YeUewN4AjTasv7LhS9qRVhxdsS6hDCgiqzaV?=
+ =?us-ascii?Q?2IgohcUglBhKrJ9zkOt1Z0McwvPOTqTjjI1cal2f86gCd8bH7/TwZ8cyM87D?=
+ =?us-ascii?Q?6Yec4DGto1kLlwwTtSYMM6O913I+EvnjRtsjnvP2/OSSdHQRiTIbcIZ1fna7?=
+ =?us-ascii?Q?cgH8UaF/dFvtHMDnv9CioWnhaFowZ6V+c7XwnfFoQ9+yWj06vpw4Uk8BG4hQ?=
+ =?us-ascii?Q?8xoByzrASc/i9ukjU523j4rwJmBlCtwQhCozQYiM0WphYII+bu8Ey2Yqk/31?=
+ =?us-ascii?Q?3VtTh6hrEjudKgxQfR5TT/09pdnIeEhJsCHohCEA61YvZZWLbAwJWdsHGyNq?=
+ =?us-ascii?Q?d+W0TbROlHO/U7OhTcQU4y4uYRetDJ3PtRClqTgZmnSoOrpbSutIoRe2Bn/H?=
+ =?us-ascii?Q?90IHnTkaJiPR9caQtwOTaQdl0ziGhQ/N+yAzxAvMw7SyDKKhuQ61mLtZaEa7?=
+ =?us-ascii?Q?ns8ccLunx6/tJG2V5uKNLr4odjgZu3Q3V2dsHS+Jjpj8OvcH00DPeJEzVvog?=
+ =?us-ascii?Q?aY7bD5nvz+v/MaVzYlzie/wIsPCKNNHtFL4zYttHjHDex9kONcTg1/OsJaey?=
+ =?us-ascii?Q?+cn5Dv97T9iT0z4qyDPFblwAa2Ehv6nWD1FBIwmpTW0qHhlDJnFo8mbPaf4g?=
+ =?us-ascii?Q?CX5dagI5zAYFm3hs02Zvt0i8P3AluNBVM9lniKsKCNR+Z3kuTbUpZH6hrqP4?=
+ =?us-ascii?Q?94Ja7LLRc0vmBsvgYMU836nckRJlPU+ujHmEzt8k4yGI2y2IBN+p8mnzHceS?=
+ =?us-ascii?Q?bmxM/1F3nQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -99,283 +133,74 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-OriginatorOrg: aspeedtech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PUZPR06MB787491.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 23231575-e224-48d9-ffb5-08df5fd3ca5f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 02:32:14.7368
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: C+I38uqGeUJXj8vHWzNzPbxfpq3UC8p/9N2h0zvupff82tjuvUDDYexzIokJoe9/QpOUc1P/6wGzU+YkzGEOlvcg9Gqw0P0+XpxfkJlRxl4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSNPR06MB8662
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kexec_load() fails with -EINVAL on NPCM7xx because the platform does not
-provide the CPU hotplug callbacks that machine_kexec_prepare() requires
-on SMP systems. Even crash dumps (kexec -p for kdump) go through
-machine_kexec_prepare(), and a normal reboot loses the crashed kernel's
-memory state instead of letting a crash kernel save a vmcore. Add the
-CPU hotplug callbacks so kdump and kexec work on NPCM7xx.
+> Subject: Plans to upstream remaining AST2600 fixes from
+> AspeedTech-BMC/u-boot?
+>=20
+> Hi Chia-Wei, Ryan, Joel, and Andrew,
+>=20
+> We are looking at migrating our AST2600 BMC platforms off openbmc/u-boot
+> v2019.04 onto upstream U-Boot main. Comparing upstream U-Boot next
+> against AspeedTech-BMC/u-boot (aspeed-master-v2023.10), most AST2600
+> drivers are already upstream, but a few early init and SDRAM deltas are s=
+till
+> only in the SDK tree:
+>=20
+> 1. arch/arm/mach-aspeed/ast2600/lowlevel_init.S:
+>    - Fixing SCU_HWSTRAP1 offset (currently SCU_BASE + 0x510, which is
+>      HWSTRAP2, instead of SCU_BASE + 0x500; affects timer_init and the
+>      eMMC check before FMC50[1]).
+>    - Remaining A1/A3 init synced from v2019.04 in 9ba828fc5e, 0f45281acf,
+>      9d7a2b123c, 88aa595c9f, and f8af74d730 (SCU040[18] PCIeRC/E2M
+> reset
+>      on AC power-on, A3 UART1 routing, debug path disable, vault key
+>      write protection, and USB port B device mode/PHY clock).
+>=20
+> 2. drivers/ram/aspeed/sdram_ast2600.c:
+>    - DDR4 arbitration/grant/priority register updates in ffdd5528a0
+>      (ddr_max_grant_params, arbitration_ctrl, req_limit_mask,
+>      req_high_pri_ctrl, and regs->config).
+>    - DT-based ECC configuration from e971d16ae7 and fc48a99735.
+>=20
+> Are there plans to upstream any of these to mainline U-Boot? If not, woul=
+d you
+> be open to us helping upstream the fixes (either new patches for the
+> SCU_HWSTRAP1 bug or forwarding existing SDK commits with original
+> authorship and Signed-off-by preserved)?
 
-The NPCM7xx cannot reset or power down a single core, so hand an offlined
-core back to the boot ROM instead of leaving it in a WFI loop in kernel
-text. The dying core switches to a static stack, takes the identity
-mapping, disables caches and branch prediction, flushes L1, leaves
-coherency, turns the MMU off and jumps to the reset vector in the ROM.
-The ROM then parks it as it does after a real reset, overwriting SCRPAD
-and waiting in WFE for npcm7xx_smp_boot_secondary(). The core can
-therefore be brought back online, and it no longer executes from RAM that
-a kexec'd kernel is free to overwrite.
+Hi William,
 
-cpu_kill() waits for the ROM to overwrite the kernel entry point left in
-SCRPAD before reporting the core dead.
+Thanks for identifying the remaining gaps between the ASPEED SDK and mainli=
+ne U-Boot.
 
-Map the GCR once in smp_prepare_cpus() since it is now also needed after
-init.
+We welcome your help in upstreaming these AST2600 fixes.
+Please feel free to submit the RFC patches, preserving the original authors=
+hip and Signed-off-by where applicable.
 
-Tested on an NPCM730 board running Linux 7.3.6:
-- CPU1 offline/online: 20 cycles before kexec and 50 cycles after kexec
-  with 0 failures (SCRPAD transitioned to the boot ROM parking address
-  0xffff0218 on each offline).
-- SMP kexec: kexec -l / kexec -e into the same 7.3.6 kernel booted with
-  both CPUs online and passed 50 subsequent CPU1 offline/online cycles.
-- kdump: kexec -p followed by a sysrq panic booted the crash kernel and
-  captured a vmcore cleanly.
+We can help review and clarify hardware-specific changes.
 
-Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
-Signed-off-by: William A. Kennington III <william@wkennington.com>
----
-Resending v4 unchanged: the original Dec 8 mail was sent before
-SPF/DKIM/DMARC records were published for wkennington.com, causing
-DMARC/SPF delivery failures to Gmail recipients.
-Link to original v4: https://lore.kernel.org/r/20261208173121.3432396-1-william@wkennington.com
+Thanks for your contributions.
 
-Changes in v4:
-- Document the kdump motivation and NPCM730 test results in the commit message.
-- Pick up Tomer's Reviewed-by.
-- Link to v3: https://lore.kernel.org/r/20261128095254.358131-1-william@wkennington.com
-
-Changes in v3:
-- Park offlined secondary cores back in the boot ROM reset vector instead of a
-  WFI loop in kernel text so cores can be re-onlined and do not execute from
-  RAM across kexec.
-- Poll GCR SCRPAD in cpu_kill() until the ROM overwrites the kernel entry
-  point, and map GCR once in smp_prepare_cpus().
-- Drop Tomer's Reviewed-by due to the implementation rewrite.
-- Link to v2: https://lore.kernel.org/r/20231102101009.15104-1-william@wkennington.com
-
-Changes in v2:
-- Fix NPCM7xx/NPCN8xx typo in the commit message.
-
- arch/arm/mach-npcm/headsmp.S |  38 ++++++++++++
- arch/arm/mach-npcm/platsmp.c | 109 ++++++++++++++++++++++++++++-------
- 2 files changed, 127 insertions(+), 20 deletions(-)
-
-diff --git a/arch/arm/mach-npcm/headsmp.S b/arch/arm/mach-npcm/headsmp.S
-index 84d2b6daaf0b7..1718b70b7e1d2 100644
---- a/arch/arm/mach-npcm/headsmp.S
-+++ b/arch/arm/mach-npcm/headsmp.S
-@@ -5,6 +5,7 @@
- #include <linux/linkage.h>
- #include <linux/init.h>
- #include <asm/assembler.h>
-+#include <asm/cp15.h>
- 
- .arch armv7-a
- 
-@@ -17,3 +18,40 @@ ENTRY(npcm7xx_secondary_startup)
- 
- 	b	secondary_startup
- ENDPROC(npcm7xx_secondary_startup)
-+
-+#ifdef CONFIG_HOTPLUG_CPU
-+/*
-+ * void npcm7xx_cpu_park(unsigned long phys_reset, unsigned long rom_addr)
-+ *
-+ * Exit cache coherency and jump back to the boot ROM reset vector via
-+ * cpu_reset() in the identity mapping.  Must be called after
-+ * setup_mm_for_reboot() with IRQs and FIQs disabled, and must not access
-+ * memory or the stack once SCTLR.C is cleared.
-+ */
-+ENTRY(npcm7xx_cpu_park)
-+	mov	r7, r0
-+	mov	r8, r1
-+
-+	mrc	p15, 0, r0, c1, c0, 0
-+	bic	r0, r0, #(CR_I | CR_Z)
-+	bic	r0, r0, #(CR_C | CR_A)
-+	mcr	p15, 0, r0, c1, c0, 0
-+	isb
-+
-+	bl	v7_flush_dcache_louis
-+
-+	mrc	p15, 0, r0, c1, c0, 1
-+	bic	r0, r0, #(1 << 6)		@ clear ACTLR.SMP
-+	mcr	p15, 0, r0, c1, c0, 1
-+
-+	mov	r0, #0
-+	mcr	p15, 0, r0, c7, c5, 0		@ ICIALLU
-+	mcr	p15, 0, r0, c7, c5, 6		@ BPIALL
-+	dsb
-+	isb
-+
-+	mov	r0, r8
-+	mov	r1, #0
-+	bx	r7
-+ENDPROC(npcm7xx_cpu_park)
-+#endif
-diff --git a/arch/arm/mach-npcm/platsmp.c b/arch/arm/mach-npcm/platsmp.c
-index 4c1fc9983746c..6055d44075acd 100644
---- a/arch/arm/mach-npcm/platsmp.c
-+++ b/arch/arm/mach-npcm/platsmp.c
-@@ -7,37 +7,35 @@
- #include <linux/delay.h>
- #include <linux/smp.h>
- #include <linux/io.h>
-+#include <linux/iopoll.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- #include <asm/cacheflush.h>
-+#include <asm/idmap.h>
-+#include <asm/irqflags.h>
-+#include <asm/proc-fns.h>
- #include <asm/smp.h>
- #include <asm/smp_plat.h>
- #include <asm/smp_scu.h>
- 
- #define NPCM7XX_SCRPAD_REG 0x13c
- 
-+/* The boot ROM is mapped at the high vectors and holds the reset vector. */
-+#define NPCM7XX_ROM_RESET_VECTOR 0xffff0000
-+
- extern void npcm7xx_secondary_startup(void);
-+#ifdef CONFIG_HOTPLUG_CPU
-+extern void __noreturn npcm7xx_cpu_park(unsigned long phys_reset,
-+					unsigned long rom_addr);
-+#endif
-+
-+static void __iomem *gcr_base;
- 
- static int npcm7xx_smp_boot_secondary(unsigned int cpu,
- 				      struct task_struct *idle)
- {
--	struct device_node *gcr_np;
--	void __iomem *gcr_base;
--	int ret = 0;
--
--	gcr_np = of_find_compatible_node(NULL, NULL, "nuvoton,npcm750-gcr");
--	if (!gcr_np) {
--		pr_err("no gcr device node\n");
--		ret = -ENODEV;
--		goto out;
--	}
--	gcr_base = of_iomap(gcr_np, 0);
--	of_node_put(gcr_np);
--	if (!gcr_base) {
--		pr_err("could not iomap gcr");
--		ret = -ENOMEM;
--		goto out;
--	}
-+	if (!gcr_base)
-+		return -ENODEV;
- 
- 	/* give boot ROM kernel start address. */
- 	iowrite32(__pa_symbol(npcm7xx_secondary_startup), gcr_base +
-@@ -45,13 +43,12 @@ static int npcm7xx_smp_boot_secondary(unsigned int cpu,
- 	/* make sure the previous write is seen by all observers. */
- 	dsb_sev();
- 
--	iounmap(gcr_base);
--out:
--	return ret;
-+	return 0;
- }
- 
- static void __init npcm7xx_smp_prepare_cpus(unsigned int max_cpus)
- {
-+	struct device_node *gcr_np;
- 	struct device_node *scu_np;
- 	void __iomem *scu_base;
- 
-@@ -70,11 +67,83 @@ static void __init npcm7xx_smp_prepare_cpus(unsigned int max_cpus)
- 	scu_enable(scu_base);
- 
- 	iounmap(scu_base);
-+
-+	gcr_np = of_find_compatible_node(NULL, NULL, "nuvoton,npcm750-gcr");
-+	if (!gcr_np) {
-+		pr_err("no gcr device node\n");
-+		return;
-+	}
-+	gcr_base = of_iomap(gcr_np, 0);
-+	of_node_put(gcr_np);
-+	if (!gcr_base)
-+		pr_err("could not iomap gcr\n");
-+}
-+
-+#ifdef CONFIG_HOTPLUG_CPU
-+/*
-+ * The dying CPU moves to this stack before it takes the identity mapping,
-+ * because its vmapped idle stack is not guaranteed to be mapped there. One
-+ * stack is enough: CPU hotplug is serialised and npcm7xx_cpu_kill() waits
-+ * for the CPU to leave the kernel.
-+ */
-+static u64 npcm7xx_cpu_die_stack[64];
-+
-+/*
-+ * The SoC cannot reset or power down a single core, so hand the core back
-+ * to the boot ROM instead. Entered through the reset vector with the MMU
-+ * and caches off, the ROM parks a secondary core the same way it does
-+ * after a real reset: it overwrites SCRPAD and waits in WFE for
-+ * npcm7xx_smp_boot_secondary(). The core no longer executes from RAM.
-+ */
-+static void __noreturn npcm7xx_cpu_reset(void)
-+{
-+	unsigned long phys_reset = virt_to_idmap(cpu_reset);
-+
-+	setup_mm_for_reboot();
-+	npcm7xx_cpu_park(phys_reset, NPCM7XX_ROM_RESET_VECTOR);
-+}
-+
-+static void npcm7xx_cpu_die(unsigned int cpu)
-+{
-+	u64 *stack = npcm7xx_cpu_die_stack +
-+		     ARRAY_SIZE(npcm7xx_cpu_die_stack);
-+
-+	local_fiq_disable();
-+
-+	asm volatile("mov\tsp, %0\n\t"
-+		     "mov\tfp, #0\n\t"
-+		     "bx\t%1"
-+		     :
-+		     : "r" (stack), "r" (npcm7xx_cpu_reset)
-+		     : "memory");
-+
-+	unreachable();
-+}
-+
-+static int npcm7xx_cpu_kill(unsigned int cpu)
-+{
-+	u32 val;
-+
-+	if (!gcr_base)
-+		return 0;
-+
-+	/*
-+	 * The boot ROM overwrites the kernel entry point left in SCRPAD once
-+	 * the core is parked, so wait for that before declaring it dead.
-+	 */
-+	return !readl_poll_timeout(gcr_base + NPCM7XX_SCRPAD_REG, val,
-+				   val != __pa_symbol(npcm7xx_secondary_startup),
-+				   100, 100 * USEC_PER_MSEC);
- }
-+#endif
- 
- static struct smp_operations npcm7xx_smp_ops __initdata = {
- 	.smp_prepare_cpus = npcm7xx_smp_prepare_cpus,
- 	.smp_boot_secondary = npcm7xx_smp_boot_secondary,
-+#ifdef CONFIG_HOTPLUG_CPU
-+	.cpu_die = npcm7xx_cpu_die,
-+	.cpu_kill = npcm7xx_cpu_kill,
-+#endif
- };
- 
- CPU_METHOD_OF_DECLARE(npcm7xx_smp, "nuvoton,npcm750-smp", &npcm7xx_smp_ops);
+Best regards,
+Ryan
+>=20
+> Thanks,
+> William
 
