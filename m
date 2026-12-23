@@ -2,50 +2,37 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 237BD606A333
-	for <openbmc@archiver.kernel.org>; Tue, 22 Dec 2026 15:14:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVRbysrU
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35AAF606A33B
+	for <openbmc@archiver.kernel.org>; Wed, 23 Dec 2026 02:05:29 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtzDM06MTz2ygL;
-	Wed, 23 Dec 2026 02:13:55 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797952434;
-	cv=none; b=Ws8cWi3ZGKqvhX832OJ79H6T/yPa4wirzdcrT6HfFdqEcu8v/EVVi+FHuksz2zAOJK6/W/I28AZCftki/pCIKgU7e2YMykUguiUrTQhXMozKiCe0GjWuCkfthsgsmXxESQRW+tIKBqBhN4q1XXK4y02RntZXZa8910Zt/czVR3nx9VvBOYJkqa/bXAmU3kwZTogKEh4Jg06F4QVh/ADWlfD+XRS3bMAOSEb/R3WzaYnLkVXXb///Kr5gt5qpwh3JRY2vocNexzrPvpU5LreSqHETAB/aXygMCAB7A6rGAOyPc2KmTPUmSO9posU9lVPjy4dI8xg8QbK9bH07uU46QQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jvFh04bj4z2yHD;
+	Wed, 23 Dec 2026 13:05:20 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=211.20.114.72
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797991520;
+	cv=none; b=gEWhkrkqeiANWxrLepHTLHus5OUnRph6sEKbJOAIuG8IIAsBruw22qVVkkHCAEJCnmwD+0tiTu5v+rXLaLJR+8wqbbO398N5/dQpW6vOXTZn/VH+y7YAbRyzso5gKZeogcLnAsoBuoptGC1h4a6z3LRR2c6LTOVsJMyoI4/EbcmNviUAaayDSeLfZAgJEiHR6CnU3XN8YLdd+fgQm3ZYfoSvIKP6JbklM9Z0rvlEcoNdfsLZBLqFqx3Vfv+Wso02F+4yoUs0ncf9NHy2BSwOdiXdnEbUxIArDNFzyNJ6bDl3u9QYuD0RdfZgA44m7eKxE2S74XnjDNUKVl5orEF2KQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797952434; c=relaxed/relaxed;
-	bh=mwz3j3Ua5ejsoCLUtpLJciiSi3Qdsuj+1X71qPveesw=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=Yt5904uXNYxN5I5I0hfCA43hR9Y3xuIyvqP9BUUELvw70pI/M7FDNJ/+MxK+N7udDIkGB5sTOr60p9NcHABZIWe66uTiCuuw8eR1NR0QG23cN77FHpcW+PL8Pbifby0zgSV1lzqFkXoMNKp+NRWLO0MUTScwR8e3pW4GbpYbaNzZx/1sZA0vK5hHEZ9ANsYbJie1+nR0o4toL6BYxvoOoDMNHPV/sIu7qYsiO4b7t6UPGj0P0iREQHUjywyAEDeD77Ey+MujxCJMjsyJhvH6NANnbjplXSSFBZvAS63K6QJ6gNXjMk6Ll/BNfl769fTfra/0i/2OaUAspnHu6ZKjig==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVRbysrU; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVRbysrU;
-	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	t=1797991520; c=relaxed/relaxed;
+	bh=A/DI/RM6SEfd6w4nW/J6vCHg26XRczMI9uWhQC/NYro=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-ID:To:CC; b=K8dXuQoEuh6wjMu5C0EQ5iFIB28QjOvNN71Hl3pQN3KaV85uBUDGG6nz1xP+juEZpDYSrfolbiIBQ5DeiklHS8ZhH+lXuJSuTJNt+uxtKAEK49AlOX9HYroyjLRqNZcThsUUWaLgHU/m+VPNBe9zm5A82z6WkJ4EkvyjukNP/QGXNtpJj+aMz/Rs88m4/gSaScsf0czeqt8skKgY+bRCjN4XPTZsrh3ftpUSTbHGqdKhyQ3gSN6DXBvgRNYxsJ5wTW+5DBQ+2J+hbAMkc0kIENTNYf+n3MMgrJ5hT0cahy2jDCEewnZFZcr3Jp3MKSCXssb2wYMmpTZk9d5NPlXa+Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; spf=pass (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=jammy_huang@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=jammy_huang@aspeedtech.com; receiver=lists.ozlabs.org)
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtzDK4lrXz2yRc
-	for <openbmc@lists.ozlabs.org>; Wed, 23 Dec 2026 02:13:53 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8E38D61262;
-	Tue, 22 Dec 2026 15:13:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7391F000D9;
-	Tue, 22 Dec 2026 15:13:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797952430;
-	bh=mwz3j3Ua5ejsoCLUtpLJciiSi3Qdsuj+1X71qPveesw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=UVRbysrUnbMG5gW9bGuj6eBaOdw1oIzJXJD0qlAmGhztwZxPDh1fY8IqUaoQio3gh
-	 2ebYTgKx0u7mSDyyVLiV1DbYwyfZxy7GpK0zugd14hkaMiHlFj9DtD0QhNfCbBtezx
-	 TOu8idCzOoKEm47OMfQ0Lp2UfCgpn9kS/FtDmcuVCHbdYpSQf/K8w7BKXLe7eSqZLE
-	 gt42YL/14t7Da8u2HCfddx7mHVc3P/43Wgzlc+FjSclwEFIArjhWXneXhMKCF3wJqV
-	 r6sC4hfarMvSC72N5r/hNhC1WtmOtf21KlQsrGuDkeU1I4sjzAUH81FcvPJvzfRvva
-	 amkDwYoG7aILg==
-Message-ID: <2d5c5ef5-fc7a-435f-8b79-22bed623cc17@kernel.org>
-Date: Tue, 22 Dec 2026 16:13:40 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvFgz2vjFz2y70;
+	Wed, 23 Dec 2026 13:05:19 +1100 (AEDT)
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Wed, 23 Dec
+ 2026 10:05:02 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Wed, 23 Dec 2026 10:05:02 +0800
+From: Jammy Huang <jammy_huang@aspeedtech.com>
+Date: Wed, 23 Dec 2026 10:05:01 +0800
+Subject: [PATCH] media: aspeed: Fix capture mode when only the refresh rate
+ changes
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -57,158 +44,90 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: soc: nuvoton: npcm-gcr: Add
- nuvoton,disable-gfx
-To: "William A. Kennington III" <william@wkennington.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Tomer Maimon <tmaimon77@gmail.com>,
- =?UTF-8?Q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>,
- Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
- Benjamin Fair <benjaminfair@google.com>, Stanley Chu <yschu@nuvoton.com>,
- Jim Liu <JJLIU0@nuvoton.com>, devicetree@vger.kernel.org,
- openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261222101842.848164-1-william@wkennington.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261222101842.848164-1-william@wkennington.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+Message-ID: <20261223-aspeed-video-refresh-rate-v1-1-ac67a616878a@aspeedtech.com>
+X-B4-Tracking: v=1; b=H4sIAEwsK2sC/x2MsQqAMAwFf0UyG9CIHfwVcSj2qVlUEhGh+O8Wx
+ +O4y+QwhdNQZTLc6nrsBdq6onmL+wrWVJikkdCKCEc/gcS3JhxsWAy+scULHHoJErqE2MxU+rN
+ Yff73OL3vB0vdEFFrAAAA
+X-Change-ID: 20261222-aspeed-video-refresh-rate-6526263dea0c
+To: Eddie James <eajames@linux.ibm.com>, Mauro Carvalho Chehab
+	<mchehab@kernel.org>, Joel Stanley <joel@jms.id.au>, Andrew Jeffery
+	<andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, "Billy
+ Tsai" <billy_tsai@aspeedtech.com>
+CC: <linux-media@vger.kernel.org>, <openbmc@lists.ozlabs.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-aspeed@lists.ozlabs.org>,
+	Jammy Huang <jammy_huang@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991502; l=2355;
+ i=jammy_huang@aspeedtech.com; s=20251124; h=from:subject:message-id;
+ bh=ykJyJM2BSwgPn6M4+UMDiNzCTbAYuWHHj5T21lWziCg=;
+ b=WT4rQ9inp+HV+lIC9afmVnqtKjvxmTvSze/lPldTe2NlCZpc/iXkz1AzfG59NkLgDyHSlg2s7
+ bL4Va4baH1vBgaF6+4uioxu6e/MWEqwT9huJ1XWACf9vYagxTDJCDr6
+X-Developer-Key: i=jammy_huang@aspeedtech.com; a=ed25519;
+ pk=E5YwijeJZZcuDR6srvwNlXrNHvLxwipUg3Mb/xxUF9o=
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 22/12/2026 11:18, William A. Kennington III wrote:
-> Headless NPCM8xx platforms that do not use BMC graphics need firmware
-> (such as U-Boot) to lock the host-facing Graphics Core off via the GCR
-> Module Disable Lock Register (MDLR bit 3, GFXOFF) and skip selecting
-> GFX_PLL as the pixel clock source.
-> 
-> The host-facing Graphics Core has no BMC platform device node in
-> devicetree (nuvoton,npcm845-gfxi only describes the separate status
-> snooping block used by VCD), and MDLR is a GCR register. Document a
-> boolean nuvoton,disable-gfx property on nuvoton,npcm845-gcr so a single
-> firmware build can serve both graphics-enabled and headless boards via
-> their devicetrees.
-> 
-> Signed-off-by: William A. Kennington III <william@wkennington.com>
-> ---
-> Notes:
-> - Companion U-Boot patch: "board: nuvoton: arbel: Allow disabling
->   GFX via devicetree" (sent to u-boot@lists.u-boot-project.org).
-> - YAML parsed cleanly with PyYAML and passed checkpatch.pl --strict
->   (dt-validate is not installed on this host).
-> 
->  .../soc/nuvoton/nuvoton,npcm-gcr.yaml         | 24 +++++++++++++++++++
->  1 file changed, 24 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml b/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
-> index 9f6f009ec991..8ee3cc69d876 100644
-> --- a/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
-> +++ b/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
-> @@ -32,10 +32,28 @@ properties:
->    reg:
->      maxItems: 1
->  
-> +  nuvoton,disable-gfx:
+aspeed_video_resolution_work() calls aspeed_video_init_regs(), which
+resets VE_CTRL to its default and thereby clears VE_CTRL_DIRECT_FETCH.
+The capture mode and the VE_TGS_* frame edges are only programmed again
+by aspeed_video_set_resolution(), which runs when userspace calls
+VIDIOC_S_DV_TIMINGS after a source change event.
 
-You described the desired Linux feature or behavior, not the actual
-hardware. The bindings are about the latter, so instead you need to
-rephrase the property and its description to match actual hardware
-capabilities/features/configuration etc.
+If only the refresh rate changes, the frame size stays the same, no
+source change event is sent and userspace has no reason to set the
+timings again. The engine is then left in sync mode with stale frame
+edges.
 
-> +    type: boolean
-> +    description:
-> +      Disable the host-facing BMC Graphics Core (GFX) via the GCR Module
-> +      Disable Lock Register (MDLR.GFXOFF) and skip GFX pixel clock setup
-> +      on headless boards that do not use BMC graphics.
+When the detected frame size matches the active one and a valid signal
+is present, apply the detected timings again before restarting
+streaming. The frame size is unchanged, so the format and the vb2
+buffers are not affected, and size changes and signal loss are still
+reported to userspace through the source change event.
 
-Lack of display connectors defines that there is no display thus some
-things should be disabled. You do not get a new property for that.
+Fixes: d2b4387f3bdf ("media: platform: Add Aspeed Video Engine driver")
+Signed-off-by: Jammy Huang <jammy_huang@aspeedtech.com>
+---
+ drivers/media/platform/aspeed/aspeed-video.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-> +
->  required:
->    - compatible
->    - reg
->  
-> +allOf:
-> +  - if:
-> +      not:
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              const: nuvoton,npcm845-gcr
-> +    then:
-> +      properties:
-> +        nuvoton,disable-gfx: false
-> +
->  additionalProperties:
->    type: object
->  
-> @@ -52,3 +70,9 @@ examples:
->          idle-states = <2>;
->        };
->      };
-> +  - |
-> +    gcr: system-controller@f0800000 {
+diff --git a/drivers/media/platform/aspeed/aspeed-video.c b/drivers/media/platform/aspeed/aspeed-video.c
+index 95bb3b75d2f..a6f5c0b7d7c 100644
+--- a/drivers/media/platform/aspeed/aspeed-video.c
++++ b/drivers/media/platform/aspeed/aspeed-video.c
+@@ -1867,9 +1867,18 @@ static void aspeed_video_resolution_work(struct work_struct *work)
+ 
+ 		v4l2_dbg(1, debug, &video->v4l2_dev, "fire source change event\n");
+ 		v4l2_event_queue(&video->vdev, &ev);
+-	} else if (test_bit(VIDEO_STREAMING, &video->flags)) {
++	} else {
++		/*
++		 * Frame size is unchanged, but other timings (e.g. refresh rate)
++		 * may differ and aspeed_video_init_regs() has reset the capture
++		 * mode, so apply the detected timings again.
++		 */
++		if (!video->v4l2_input_status)
++			aspeed_video_update_timings(video, &video->detected_timings);
++
+ 		/* No resolution change so just restart streaming */
+-		aspeed_video_start_frame(video);
++		if (test_bit(VIDEO_STREAMING, &video->flags))
++			aspeed_video_start_frame(video);
+ 	}
+ 
+ done:
 
-Drop
-
-> +      compatible = "nuvoton,npcm845-gcr", "syscon";
-> +      reg = <0xf0800000 0x1000>;
-> +      nuvoton,disable-gfx;
-> +    };
-
+---
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+change-id: 20261222-aspeed-video-refresh-rate-6526263dea0c
 
 Best regards,
-Krzysztof
+-- 
+Jammy Huang <jammy_huang@aspeedtech.com>
+
 
