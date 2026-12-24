@@ -2,85 +2,90 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF41606A31A
-	for <openbmc@archiver.kernel.org>; Thu, 24 Dec 2026 04:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A73E606A31A
+	for <openbmc@archiver.kernel.org>; Thu, 24 Dec 2026 07:50:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bTU5SJGk
+	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=Imb2P6ga
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jvwTK2KPPz2yVZ;
-	Thu, 24 Dec 2026 15:13:25 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798085605;
-	cv=none; b=MMXgWdcy41W6opge4QuSfjWAoem6q7dVH9IHprytTO/qWCwGEPi7UX+YprNA9Xu3oQe4RvrPpPoy/2Ml4Y7xiN++MKO71FRm3CE9d/+4Lm8JozPQ3rJ/UJs54Vv3xQg0sUPpO3qUY/KXND5poqV2NhxFfiSypt1lxEcytlVQS3ZMGRUfOdPQTkvbUcRLPey87tmfTEYa05ZWXuwXv3OxwchAaCNoaDpHyZPSSs7aQtYjP+HJ5mfqEEwlNsy//NNuQO/4OMoUHJo/ThJIEzWbdrf3MRe+uKn3Feu9gD55kFjdWMJdao426eW7+2g3ib8+SPT9rOeHhIyMGCgGia6WJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798085605; c=relaxed/relaxed;
-	bh=zAGA6mzQGqlmkLU5dEQhVMEPOzE3FVV/ww1Nx9GLDjU=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=ANOX56ZSOwdNGkOz4eXCgRqovfR9DyJW43ko/vEczbnN9hoexyCkoA0U/2tol2/uqqVnyvijQpUl3DsDpM6Q+uQV40E6p32AAO4bgr6IbcRSCg3UkOnTF+f1JJBvKd3Hno3zyT26dLUqWYcSITGHw9LdpNwJDuKb8YAGhZNl8O/vCVCSiPvWkQlR75llNebTFKf7l3IkeeqoSZxueZnbnz3s2jl9yCdp6vFOngm2kwD1MJky5wc/7eqrL8wGNsyY5nKPUrSPZ1heClqiXe9O6WZr/lHqV+gvGqS44wXuoXmcPiKZrZ298kWw+CytvSVtp+/yBbft/cP/kTc8EAV0TQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bTU5SJGk; dkim-atps=neutral; spf=pass (client-ip=192.198.163.14; helo=mgamail.intel.com; envelope-from=lkp@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jw1H72kJGz30DH;
+	Thu, 24 Dec 2026 18:49:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c101::7" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798098595;
+	cv=pass; b=Chz4gbCv1f59GDqwSx65CEOmVhaXOZtJcNNEmgSCxj9z3ksJoe/hf8L+f+gbPWwIfePA+nqtUgJZk6Gx9G7ozaoHxhvPRjb4ZkzKZSnAcpiEyXO0OYUJafu4VorSzHQidUjix0LirEMuYWAyCcGH6pcPVxU95QeIuNWEjAUGxGDPlOOew3XITN5ArLcolFDKgUzWgwcq5OJ62QBBZ8f6tprLYfNEY8ydzHpX3kHoOS+7N0l4ooRXt1LYtuvOxhbKnD6gzvYrVwlQdwmDwN5XWvJywXk/prMyPRx6C0i5Aaszr9tTYw++JAYxs1gkIJZ7qdzrYedbt3yDZS2ChPKqFw==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1798098595; c=relaxed/relaxed;
+	bh=W42FXtSmTWsgkHcty/LqE1EDHJJi7TtB9FK/8RQzQFE=;
+	h=Message-ID:Date:Subject:From:To:Cc:References:In-Reply-To:
+	 Content-Type:MIME-Version; b=BUrxAnLEE0JIEMbbWdYDNXUD7h9Pu0AW6tEv2IAZbE3xtBLem6qNaSn0yrZeaJgRdOL8+3KLQpYjuUC+X90lnytodKJpaCFJZvq9/g1mIuu/NNeqsJKhOe5M+v2qyS40Cy+2K4d0xViybWoieUOZeuaEc5HuDNFX+yyoCyXDfkAH0pFCs7G2X6AnvCPVHMHd1sVKXRsIJCoG9VUOsBRAPwacY1duTGcmzj51KbxftRP4/64rHgpOnOxHWj8d4B6M4EA6GXC07maeSmCK+g1OTDLQUJodvNcxeyPPlPgGwT8PwYts2ozJ0zz0eYKhQExBZgOxyLNWWIlTvY2QGkRdLQ==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com; dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=Imb2P6ga; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c101::7; helo=bl0pr03cu003.outbound.protection.outlook.com; envelope-from=akavi@axiado.com; receiver=lists.ozlabs.org) smtp.mailfrom=axiado.com
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=axiado.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bTU5SJGk;
+	dkim=pass (2048-bit key; unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=Imb2P6ga;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=192.198.163.14; helo=mgamail.intel.com; envelope-from=lkp@intel.com; receiver=lists.ozlabs.org)
-X-Greylist: delayed 66 seconds by postgrey-1.37 at boromir; Thu, 24 Dec 2026 15:13:22 AEDT
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=axiado.com (client-ip=2a01:111:f403:c101::7; helo=bl0pr03cu003.outbound.protection.outlook.com; envelope-from=akavi@axiado.com; receiver=lists.ozlabs.org)
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazlp170120007.outbound.protection.outlook.com [IPv6:2a01:111:f403:c101::7])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvwTG5mDPz2ySc
-	for <openbmc@lists.ozlabs.org>; Thu, 24 Dec 2026 15:13:22 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798085603; x=1829621603;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=zAGA6mzQGqlmkLU5dEQhVMEPOzE3FVV/ww1Nx9GLDjU=;
-  b=bTU5SJGkSIyvL/VT0pERbTMgTE7RazKDfKf9BMaBGVADLj1dm1hqqMM7
-   4WNHVps/faPo/qUsHIzF9kqApjSWPLaqdD+L3sYRQPFmqP5A+ttJ28rtD
-   /cwEh2ubVx9dQsQVZ9gnCnsFHaKecyrsUJMEGa1Bv7wiMukQuGyLfo6v9
-   FJCHODXABPXsgsVhsCw8XiLbo4iwAQxFUwJDb8fSOUg/qUwXkMHMrq5nB
-   jePH5DKBu8XybrFBMPYakEmaBVrIHs5nTNSuc9guYmwd8q942ibYRb0e9
-   VJXjD/vSKpAMT9Fq+N52MN65kXfQ13aXlFTfQwpX1Ru1MFE2Br7XxOOIP
-   g==;
-X-CSE-ConnectionGUID: MN7tOHi7SzKPUhRB9D9R/Q==
-X-CSE-MsgGUID: muBb2yqJTM2jRZk8hAIluA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7172396"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7172396"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 20:11:56 -0800
-X-CSE-ConnectionGUID: +OCFkRZYTU2Mji2ebkfR5g==
-X-CSE-MsgGUID: Tnv5Cf92RLaF6bavuQFJQw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19595901"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 23 Dec 2026 20:11:53 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgaBC-000000001gB-0sfx;
-	Thu, 24 Dec 2026 04:11:50 +0000
-Date: Thu, 24 Dec 2026 05:11:15 +0100
-From: kernel test robot <lkp@intel.com>
-To: "William A. Kennington III" <william@wkennington.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Stanley Chu <yschu@nuvoton.com>, Jim Liu <JJLIU0@nuvoton.com>,
-	devicetree@vger.kernel.org, openbmc@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: soc: nuvoton: npcm-gcr: Add
- nuvoton,disable-gfx
-Message-ID: <20261224050052.EFsg17Qr-lkp@intel.com>
-References: <20261222101842.848164-1-william@wkennington.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jw1H53Chnz2ybK
+	for <openbmc@lists.ozlabs.org>; Thu, 24 Dec 2026 18:49:52 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KsGadVemAUdwUue59zR06XG+QSS88uSZ3ia43LpNiPa9bAsnXWCd+nCG1GxRabrsD4XQPnNhRSvloR7UdJ/RppuoWQML4Ro2njkgYmLw7V6vaMBR1qJfJuSuwr5cLFWEznhcUlmNVQOpvpvhQdaLSTF047GcARv7AOvhtC3F6My5vw1EHcuRY4ArLExHb3uv676Cvs1f1UfQlRDkK96DsTJcYuO1nc2cT7AgZzvbR/cd2ba4WrK5f2W/YDY9gpvnjDWwUq5R10ky5hKcVkPJ8I8UExMngRcUnFxiyYAtdIboUM60PJJ8nFlJWk9z2VZ9pDy3GpPwZJ4OzCwylC0azw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=W42FXtSmTWsgkHcty/LqE1EDHJJi7TtB9FK/8RQzQFE=;
+ b=onTs4p8bwojW6KeWHSao/GoxGTvWjj+kbOVBD/jXM580WbC05zlN79v3Vj7mUVb1U6KOWq5ljldZd2NmkZfgP92222yAa3GanI3lmAImLEy+p8JV8Cr/SvZjj/ndZt+TjOXkSwUhh5/c7gXTlkwpdrxGm6rx43bNGD6A7wornTuXpa/RUFxvgaYNdCu7xyMGVGVBgkjgeWRbdw/VZTWf88rMT05NjbnI0KhhHFPPZHtgi7seKa72sPr5aQCRhOFLUU0zBzS2q4lUI3fGlwdBeYvCLIGpCJcUryWAXlSL6qAJuBXBQpesPM3Nyxvw0z6dRUbWivr6qGh7Du2IgZt8lA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=axiado.com; dmarc=pass action=none header.from=axiado.com;
+ dkim=pass header.d=axiado.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=W42FXtSmTWsgkHcty/LqE1EDHJJi7TtB9FK/8RQzQFE=;
+ b=Imb2P6gaLFS0nogvZ6zxciPMouZwR3AmAf1D+hHqhmN7luXkch6AbuJJXj/PdxtW/8Zz+8Zb4dT5O8vzybDUSZNIs2Qc7fs5CX8bA4BPi7KvAUNtQ8BvlxngAnYuGmjdHjcRh9W5/pS9LgnU+yGZ0XNke4ir2gveWMcI6qdxsXD1Oat31+qBhi3pvp4ipIS6LSdqC4Vmq5Cbc7vPHwmdt4ezaaQ+yXXFbeerSBP/L0GtuREQwYoPkEZ0bIcJmQvawkl9xVCiZA33MjMylGsdXGkKsBWLS9AKcaelMn+wo6XwB3ZQBysqD2xMzxn+KEaDSg5W3MXyUPupPh0HP+t+NA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=axiado.com;
+Received: from SA3PR18MB5675.namprd18.prod.outlook.com (2603:10b6:806:398::7)
+ by BN9PR18MB4234.namprd18.prod.outlook.com (2603:10b6:408:118::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Thu, 24 Dec
+ 2026 07:49:36 +0000
+Received: from SA3PR18MB5675.namprd18.prod.outlook.com
+ ([fe80::c7fa:77b5:8f3c:4348]) by SA3PR18MB5675.namprd18.prod.outlook.com
+ ([fe80::c7fa:77b5:8f3c:4348%5]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 07:49:36 +0000
+Message-ID: <25d645af-6bb6-44b4-b25d-6d2efee5bc9a@axiado.com>
+Date: Thu, 24 Dec 2026 13:19:26 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/2] net: mctp: Add MCTP transport for the Axiado
+ AX3005 IRoT
+From: Akhila Kavi <akavi@axiado.com>
+To: Jeremy Kerr <jk@codeconstruct.com.au>,
+ Sammai Chakravarthy <schakravarthy@axiado.com>,
+ Prasad Bolisetty <pbolisetty@axiado.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Tzu-Hao Wei <twei@axiado.com>,
+ Karthikeyan Mitran <kmitran@axiado.com>,
+ Matt Johnston <matt@codeconstruct.com.au>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ openbmc@lists.ozlabs.org, Adam Young <admiyo@amperemail.onmicrosoft.com>
+References: <20261101-mctp-transport-irot-ax3005-v1-0-36ceb822f01e@axiado.com>
+ <4102c20ece135c4d94e94af4441a01425ad159fc.camel@codeconstruct.com.au>
+ <f752d203-8239-4203-aa04-884b4d7e5d80@axiado.com>
+ <63b0ab24f2ec4f83ac87add03f2aa9517f7f73dd.camel@codeconstruct.com.au>
+ <38800531-df70-4c8f-bca6-b385e017cc52@axiado.com>
+Content-Language: en-US
+In-Reply-To: <38800531-df70-4c8f-bca6-b385e017cc52@axiado.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA0PR01CA0112.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:11d::15) To SA3PR18MB5675.namprd18.prod.outlook.com
+ (2603:10b6:806:398::7)
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -92,46 +97,105 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222101842.848164-1-william@wkennington.com>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA3PR18MB5675:EE_|BN9PR18MB4234:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4f9898f8-efff-4dd2-7a8e-08df61927448
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|366016|1800799024|376014|7416014|23010399003|56012099006|4143699003|22082099003|921020|18002099003|261026140227099003|261022105027099003|261026121527099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	vEVxk9ykf9vc4Slao64PSiD0S4G86r138JhnjCHwBhrUN9nFI6FlTSTQMxkw7mox1DaGMW/PKvbuAFdfuEbrDXJQts1Ke47TNwhGawtL1Dpy0xaPcBTUSLGHGvDYiMLtmCRtDfhOPhYCccCFbO2OeyJ61u4xAmxH7A1kGM/+Rn2CrR/BN2jMYupA3iAjnj42yKGcg0tZvHrOp8eg3aw0WtGT8uaBhcPUj9C+7N2Ts/k+mFR8IdQYZHnu+5jEbAs6Cg03DFogxr+CYR9Pxwi8ZXfdvzCwAt7WSNld0t+PTOn/pbX86LCmTazx5uiNO9tnwxEpyP8svcUZxwqSPNOuGbc0kanDJA+3LZxpYwmoXG1WKsuh3gTn5vHeLBV0GBySdVTScXiIlUelP2ykQBCk4yYi74XUSwVanM8u3MuqChU/a6h9hF4pD7thbYXYu5CcY3//aZETNj5sMBLefXwAycbHV1k/YtcSlFvlL1YjG52y0YaCa9E24MYDc6Gv4O7RU9b7RYCWlzYVexDW0I7IrFixsdLGEkzY+hiqYBwsIvco+TL34t3Bw4p72XjplpadBIEcwgmrP+zMY8TnMuSF/a4BGH4od/DqHrCCwD5IEmhuvoPDxF2xXWyE2bqdC5qQjDBhioKEGcemt9qJBEINRM5zrqVZL0K+10tBeXqu8ZlBe0tdb2p4wPTygOFA7rcmfxanPy88wNtlrXCQqz/Liw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR18MB5675.namprd18.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(1800799024)(376014)(7416014)(23010399003)(56012099006)(4143699003)(22082099003)(921020)(18002099003)(261026140227099003)(261022105027099003)(261026121527099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?M0RrZEVCVXVmTkIxN2tXbGwrQ3VGVTJ1TncxZ0tzNU5rMDdCK2xPTmtzNHgr?=
+ =?utf-8?B?cUFhc01BaytMS2g3MThOMklqWWJvWUVwZjdiQnpnajhoRXFtSFRIYUMwelZU?=
+ =?utf-8?B?eFVPZ2R5SmpmT1p5WlppWnc4OFFtanFVOEdSb0EwbkVkR0dmRTFhSWF3N1Rt?=
+ =?utf-8?B?amgzUzN6S2JySHR2cTJ2M1IxUXJ6UXcrQm85MFJ0UThIVzhVM282emU4UmFs?=
+ =?utf-8?B?dVZGNWV4NU9ZemhPMGJUaEtCVCs1ci9ibWVhZTRGRVRpaDBUYUxqbDRidmx5?=
+ =?utf-8?B?UldPSTNVN2FtQXZ4RE1YWnN4L2p4dUs3YXpNY2hCdEFING5DazJVTkFIS3hZ?=
+ =?utf-8?B?emhUQVNtRHFMWldQZit6b211MkZYVndndFpuZndWQmZBNnZEL1VOeHlhdWxD?=
+ =?utf-8?B?WnhwSjRwdCtjTS9YLzRhSWRVM2FEaFZaSEI2RjArSGhjUTVyMisyUXN1S3dH?=
+ =?utf-8?B?dkxGMS81RzVxekpGZHJtWGoxOXdNRUZXUVBTOVlqNTlGbzdNOFJxZmx2M24r?=
+ =?utf-8?B?RmswOERtbHJMcDAyY1lXNTdhMmN4VXg3Y1hQd1ZKZEpDWVF4aDduWm8wbldp?=
+ =?utf-8?B?Q1FNb0h2M2dYK3hlNXRidStxdUVqaTJwQTNHNXZzSzR2Z28wdk03TW1ZMFcw?=
+ =?utf-8?B?a0FyZVJhdlpSRnpRbFQ1dkp2ZzdCalFJV1hLNGRITDFGdGJkWTIzNnpDUmVQ?=
+ =?utf-8?B?QlNlYWNiN2wvWGt1bDZUVG40VU1tZ1JEbVcxZTM5bjZwRzltK090TXFoWjVL?=
+ =?utf-8?B?dHhpZENEakRKNEY3RzFCS0JvTHJMcnNpSVo0LzA3aVpuYk1MTzZGaTVXYWNl?=
+ =?utf-8?B?N0VOR0tRWUFYRVRUOUkwVVhHdzY2cEtsSlJDR3lPUXEzQ2VKZFMzQkZncVNY?=
+ =?utf-8?B?UStJa201ekFDSTVVYmNKY3hnT2N2SGcwaUFHQ2JiaUhQMldOSkNaS2VYTHly?=
+ =?utf-8?B?NXhsb1NMWTFyOTRkQ1NqS0xhclRVZ204aUJDZ3RUclduYXVLTEFBRWRWQUwv?=
+ =?utf-8?B?V3pUN0hPQzhQWS8vdy9ZQmc4ZXZ1Mzl0OXRsbmFBZ1hKNXZLVk5nRXNCNDdD?=
+ =?utf-8?B?WUVoMmc4OUpiYUpxeEREYzdmNU5zWUcwcTJlZmMvR3pnNW5DUW04cGhPY0FP?=
+ =?utf-8?B?dkRpUVBKM1dFNXJtZ2tCY0NlclN2bjhyR2tRRlYzRk5VTTZxUUpaa2NRT1pn?=
+ =?utf-8?B?SnpleHVSWmhDWDZLZFpSZHIrMnBsUEN5NWo1blc2TFZJYkJZQXRwaEpwRktF?=
+ =?utf-8?B?aUhJUUxkRTZ6bjlGdE93QlUvdkdhQTNrR3VJbVB6YVQ4SVdERXVic3dKQWsy?=
+ =?utf-8?B?U0M5RFRvTStsYjZaekNUSlJJeCswSXFIWFlTUjlWYXl1RHRTMGY5UHkwcSsw?=
+ =?utf-8?B?TGJ2bTNuWnB1cEYyK2wvOEsvUksyalRoVERXdEtZRUhLYjBxZnUwL25Odllx?=
+ =?utf-8?B?VFl4MHdoWkRnL0lmTS9zUjg3MWF5aDMyYUFFdUtCY2VmaHFwb1VqR3ZQN0tl?=
+ =?utf-8?B?dkM0ci9CNm9LdEhLZG0yL0ZYM0pzdm9UMDZRbmVNTFVIcDdIejlFbGN1OHdo?=
+ =?utf-8?B?T1pWZDQ3Yy9Yd0JmY1J2MzRFU3FpTXduNWo1dkQySmpVdDVhbjlPTVlPQlRG?=
+ =?utf-8?B?NDN1Rnk0T0dJNUNKVjRLdlpDckhvV01oSkpFNkZIN1JKVERYZUF4Rm54dXp6?=
+ =?utf-8?B?Q2JYNmdkWXdudFR2ZllvKytMdUJHSEdtWFdWMWZVRk1qUHJBMURrbW9WZ21F?=
+ =?utf-8?B?N1pJZE1MVVVCYUNqUGpNcHB2ckc1Qi9yNmZLd2ZIdEk3eTZCMmFmWk5oM1lM?=
+ =?utf-8?B?S3FEN0ppSjhPMEFabFRIMWFManNvb2crU2ZjSWlXb3NmOGRVZDlLVzJWTkp0?=
+ =?utf-8?B?UFFOQUhiUExTQ2xERDBZQ2x1S2lmckNZWHVYb0k5TXJwWjZ1UHZvajJOVXM2?=
+ =?utf-8?B?K3RlTGI2eDFWV0dHL1h3Ym8yY3I3RnZRUmlaN2J4UWRJeWFzSE5KZmtkRUZS?=
+ =?utf-8?B?NnlJU2N4R29UZWdFNW1YSlNUTHRxa2ppVVpoQ2xaVVZvZlZVdGJERUtOYUdN?=
+ =?utf-8?B?bFBUVGR1YmE2VDRLYUdqUXcwSHFTcG5qZ2tVeStadFcxQ01oWXV0QVFPUnlY?=
+ =?utf-8?B?ODdvaGVFbm44eEN5OE15QnFySE9CcHg1RjkvT1YwVk92bDZUY3lHaWFENVhP?=
+ =?utf-8?B?cWZBZ0JZbTA2TnVlZG8ySXY2RjNCQ0wrSVFtQS9kM3l6N0lNTVNGMVRHM1Yy?=
+ =?utf-8?B?ck8zaHEzY1N2OXhYYkt5VE4vdmF0UEpEYjFLeHdqQm1pTkIrckxGQVNmRnhv?=
+ =?utf-8?B?MVVUK3ZoVTFqRHpuTzJlbFBJR1lVMDd1SEQxRFBxc2tnSFFCT2swQT09?=
+X-OriginatorOrg: axiado.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4f9898f8-efff-4dd2-7a8e-08df61927448
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR18MB5675.namprd18.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 07:49:36.1234
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fPOjHvH2YBCgGLWjq9nZ+aEdPR/EkkPLo0y2ezeZ35YsUrL8MpLGQ5hokyWUhfoz6mNqS/CL1p+TMuzsXtq3jg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN9PR18MB4234
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi William,
+Hi Jeremy,
 
-kernel test robot noticed the following build errors:
+>
+>>
+>>> Please send the implementation comments when you're ready; I'll fold
+>>> them into v2.
+>> OK, shall do.
+>
+> Thank you, will wait.
 
-[auto build test ERROR on robh/for-next]
-[also build test ERROR on krzk-dt/for-next linus/master v7.4 next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/William-A-Kennington-III/dt-bindings-soc-nuvoton-npcm-gcr-Add-nuvoton-disable-gfx/20261222-101842
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
-patch link:    https://lore.kernel.org/r/20261222101842.848164-1-william%40wkennington.com
-patch subject: [PATCH] dt-bindings: soc: nuvoton: npcm-gcr: Add nuvoton,disable-gfx
-config: powerpc-allnoconfig (https://download.01.org/0day-ci/archive/20261224/20261224050052.EFsg17Qr-lkp@intel.com/config)
-compiler: powerpc-linux-gcc (GCC) 16.2.0
-dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224050052.EFsg17Qr-lkp@intel.com/reproduce)
+Whenever you have time, could you please send the implementation
+comments? I'd like to fold them into v2.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224050052.EFsg17Qr-lkp@intel.com/
+There's no rush over the holidays. Just a friendly reminder!
 
-All errors (new ones prefixed by >>):
+>
+>
+>>
+>> Cheers,
+>>
+>>
+>> Jeremy
+>
+> Regards,
+> Akhila Kavi
 
-   Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.example.dts:46.41-50.11: ERROR (duplicate_label): /example-1/system-controller@f0800000: Duplicate label 'gcr' on /example-1/system-controller@f0800000 and /example-0/syscon@800000
->> ERROR: Input tree has errors, aborting (use -f to force output)
+Regards,
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Akhila Kavi
+
 
