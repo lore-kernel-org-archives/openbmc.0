@@ -2,59 +2,85 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA32606A31A
-	for <openbmc@archiver.kernel.org>; Wed, 23 Dec 2026 21:42:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF41606A31A
+	for <openbmc@archiver.kernel.org>; Thu, 24 Dec 2026 04:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=gPSykOdy
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bTU5SJGk
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jvlp116b9z2yf5;
-	Thu, 24 Dec 2026 08:42:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=192.134.164.83
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798043334;
-	cv=none; b=FzLhJ4s2tSkFXGYp2r7PZMG7f+xvmv9B93fNoyUSf5+mWtfLY6ey8kp4N6yAMoMVkLEGcrdpEmlYEZZ+/Sdsfop7sO6YiFs7ELrS4HnJEb+yOzDsKfn/puAXAGn0gTg/8wUGoXGZNGZfAUuElJKHJfAfBO+wsvC0xvaf89UDhWsYbeDIej1Qv/XbVHVV11x5EFT/yVQ1zhfFVRVcUV91s/fq4EwjWCWqqJXmQIpA7DMSKPpi5mIjQtDPSUrnZIEzSI9fXKvFcL0BzZwYL5G2UQuDtz7hRy6ALDR1p6srLw7CuZNFLiVD3GFhkygK7W0aTP1sp44uCuEZcD6ER6x/xw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jvwTK2KPPz2yVZ;
+	Thu, 24 Dec 2026 15:13:25 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798085605;
+	cv=none; b=MMXgWdcy41W6opge4QuSfjWAoem6q7dVH9IHprytTO/qWCwGEPi7UX+YprNA9Xu3oQe4RvrPpPoy/2Ml4Y7xiN++MKO71FRm3CE9d/+4Lm8JozPQ3rJ/UJs54Vv3xQg0sUPpO3qUY/KXND5poqV2NhxFfiSypt1lxEcytlVQS3ZMGRUfOdPQTkvbUcRLPey87tmfTEYa05ZWXuwXv3OxwchAaCNoaDpHyZPSSs7aQtYjP+HJ5mfqEEwlNsy//NNuQO/4OMoUHJo/ThJIEzWbdrf3MRe+uKn3Feu9gD55kFjdWMJdao426eW7+2g3ib8+SPT9rOeHhIyMGCgGia6WJA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798043334; c=relaxed/relaxed;
-	bh=8PQVHw9tBFLHIjinFv4zhW0Nd8pFjwfOqGY0sr73p5E=;
-	h=Date:From:To:cc:Subject:Message-ID:MIME-Version:Content-Type; b=JQzeq62RDzifM8lNvhRnWGf/njKoCUZRJiQKrzRHI4qBwyer1OJEK7gxL0vxZ6V1tS7LxIR7MT3HzWyZ9uXXQRhnOjOkw0wQG73A/U6h6vn3xu4MiIwgr0kuzKDIQfEXJR6k654uJut6cEM38rnZlB4nJhQwiXjOHC8mhsM4yCtoEgMrCGgDaebtFZj4EOuu3ir2eoNPnNijgdPHDDYGstG3oPdI4Ui1ROkqqUoHMpU07tC72F4vwSxs2qCunG2B8Tv5eQ/ZGd/8wqMZF+wobtdClwZ8ktr6iqPaIpDFgDE6SbQYCa5svgP+BgahqjCnF0fZfxV9kz5t/r+cPvDKVQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=inria.fr; dkim=pass (1024-bit key; unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=gPSykOdy; dkim-atps=neutral; spf=pass (client-ip=192.134.164.83; helo=mail2-relais-roc.national.inria.fr; envelope-from=julia.lawall@inria.fr; receiver=lists.ozlabs.org) smtp.mailfrom=inria.fr
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+	t=1798085605; c=relaxed/relaxed;
+	bh=zAGA6mzQGqlmkLU5dEQhVMEPOzE3FVV/ww1Nx9GLDjU=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=ANOX56ZSOwdNGkOz4eXCgRqovfR9DyJW43ko/vEczbnN9hoexyCkoA0U/2tol2/uqqVnyvijQpUl3DsDpM6Q+uQV40E6p32AAO4bgr6IbcRSCg3UkOnTF+f1JJBvKd3Hno3zyT26dLUqWYcSITGHw9LdpNwJDuKb8YAGhZNl8O/vCVCSiPvWkQlR75llNebTFKf7l3IkeeqoSZxueZnbnz3s2jl9yCdp6vFOngm2kwD1MJky5wc/7eqrL8wGNsyY5nKPUrSPZ1heClqiXe9O6WZr/lHqV+gvGqS44wXuoXmcPiKZrZ298kWw+CytvSVtp+/yBbft/cP/kTc8EAV0TQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bTU5SJGk; dkim-atps=neutral; spf=pass (client-ip=192.198.163.14; helo=mgamail.intel.com; envelope-from=lkp@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=gPSykOdy;
+	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bTU5SJGk;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=inria.fr (client-ip=192.134.164.83; helo=mail2-relais-roc.national.inria.fr; envelope-from=julia.lawall@inria.fr; receiver=lists.ozlabs.org)
-X-Greylist: delayed 64 seconds by postgrey-1.37 at boromir; Thu, 24 Dec 2026 03:28:51 AEDT
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=192.198.163.14; helo=mgamail.intel.com; envelope-from=lkp@intel.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 66 seconds by postgrey-1.37 at boromir; Thu, 24 Dec 2026 15:13:22 AEDT
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvcrM2f0Qz30FP
-	for <openbmc@lists.ozlabs.org>; Thu, 24 Dec 2026 03:28:51 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvwTG5mDPz2ySc
+	for <openbmc@lists.ozlabs.org>; Thu, 24 Dec 2026 15:13:22 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=8PQVHw9tBFLHIjinFv4zhW0Nd8pFjwfOqGY0sr73p5E=;
-  b=gPSykOdyChu8CKc5izT06fTfi1tLsFcDVOrfEX9Hbm9x9jmTz/YWJpOI
-   3ZXSacI9jToJfWGNLPKZQunkjo6fzN5GsYUnDh1WaE1l999BoodVrokK4
-   G6fz6QT7qR5Qs8uefuMwUqbVSnqhp6kldxrWP1qIGF0ig8jurdeY17fvj
-   w=;
-X-CSE-ConnectionGUID: Lwh/5pN/QWe1wlRY/4+46g==
-X-CSE-MsgGUID: EaKY20uxSaGnicBmmU4uSA==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,122,1794870000"; 
-   d="scan'208";a="311775848"
-Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 17:27:41 +0100
-Date: Wed, 23 Dec 2026 17:27:41 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: "William A. Kennington III" <william@wkennington.com>, 
-    Andrew Jeffery <andrew@codeconstruct.com.au>, 
-    Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
-    Tali Perry <tali.perry1@gmail.com>, Russell King <linux@armlinux.org.uk>
-cc: Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>, 
-    Benjamin Fair <benjaminfair@google.com>, openbmc@lists.ozlabs.org, 
-    linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RESEND v4] ARM: npcm: Add CPU hotplug callbacks for kexec
- support (fwd)
-Message-ID: <aad6607a-85b3-6916-490b-f2a3242ee6b7@inria.fr>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798085603; x=1829621603;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=zAGA6mzQGqlmkLU5dEQhVMEPOzE3FVV/ww1Nx9GLDjU=;
+  b=bTU5SJGkSIyvL/VT0pERbTMgTE7RazKDfKf9BMaBGVADLj1dm1hqqMM7
+   4WNHVps/faPo/qUsHIzF9kqApjSWPLaqdD+L3sYRQPFmqP5A+ttJ28rtD
+   /cwEh2ubVx9dQsQVZ9gnCnsFHaKecyrsUJMEGa1Bv7wiMukQuGyLfo6v9
+   FJCHODXABPXsgsVhsCw8XiLbo4iwAQxFUwJDb8fSOUg/qUwXkMHMrq5nB
+   jePH5DKBu8XybrFBMPYakEmaBVrIHs5nTNSuc9guYmwd8q942ibYRb0e9
+   VJXjD/vSKpAMT9Fq+N52MN65kXfQ13aXlFTfQwpX1Ru1MFE2Br7XxOOIP
+   g==;
+X-CSE-ConnectionGUID: MN7tOHi7SzKPUhRB9D9R/Q==
+X-CSE-MsgGUID: muBb2yqJTM2jRZk8hAIluA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7172396"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7172396"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 20:11:56 -0800
+X-CSE-ConnectionGUID: +OCFkRZYTU2Mji2ebkfR5g==
+X-CSE-MsgGUID: Tnv5Cf92RLaF6bavuQFJQw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="19595901"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 23 Dec 2026 20:11:53 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgaBC-000000001gB-0sfx;
+	Thu, 24 Dec 2026 04:11:50 +0000
+Date: Thu, 24 Dec 2026 05:11:15 +0100
+From: kernel test robot <lkp@intel.com>
+To: "William A. Kennington III" <william@wkennington.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Stanley Chu <yschu@nuvoton.com>, Jim Liu <JJLIU0@nuvoton.com>,
+	devicetree@vger.kernel.org, openbmc@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: soc: nuvoton: npcm-gcr: Add
+ nuvoton,disable-gfx
+Message-ID: <20261224050052.EFsg17Qr-lkp@intel.com>
+References: <20261222101842.848164-1-william@wkennington.com>
 X-Mailing-List: openbmc@lists.ozlabs.org
 List-Id: <openbmc.lists.ozlabs.org>
 List-Help: <mailto:openbmc+help@lists.ozlabs.org>
@@ -66,90 +92,44 @@ List-Subscribe: <mailto:openbmc+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222101842.848164-1-william@wkennington.com>
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
----------- Forwarded message ----------
-Date: Wed, 23 Dec 2026 17:17:41 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: Re: [PATCH RESEND v4] ARM: npcm: Add CPU hotplug callbacks for kexec
-    support
-
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261222015316.1546428-1-william@wkennington.com>
-References: <20261222015316.1546428-1-william@wkennington.com>
-TO: "William A. Kennington III" <william@wkennington.com>
-TO: Andrew Jeffery <andrew@codeconstruct.com.au>
-TO: Avi Fishman <avifishman70@gmail.com>
-TO: Tomer Maimon <tmaimon77@gmail.com>
-TO: Tali Perry <tali.perry1@gmail.com>
-TO: Russell King <linux@armlinux.org.uk>
-CC: Patrick Venture <venture@google.com>
-CC: Nancy Yuen <yuenn@google.com>
-CC: Benjamin Fair <benjaminfair@google.com>
-CC: openbmc@lists.ozlabs.org
-CC: linux-arm-kernel@lists.infradead.org
-CC: linux-kernel@vger.kernel.org
-
 Hi William,
 
-kernel test robot noticed the following build warnings:
+kernel test robot noticed the following build errors:
 
-[auto build test WARNING on soc/for-next]
-[also build test WARNING on linus/master v7.4 next-20261221]
-[cannot apply to arm/for-next arm/fixes]
+[auto build test ERROR on robh/for-next]
+[also build test ERROR on krzk-dt/for-next linus/master v7.4 next-20261221]
 [If your patch is applied to the wrong git tree, kindly drop us a note.
 And when submitting patch, we suggest to use '--base' as documented in
 https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/William-A-Kennington-III/ARM-npcm-Add-CPU-hotplug-callbacks-for-kexec-support/20261222-015316
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git for-next
-patch link:    https://lore.kernel.org/r/20261222015316.1546428-1-william%40wkennington.com
-patch subject: [PATCH RESEND v4] ARM: npcm: Add CPU hotplug callbacks for kexec support
-:::::: branch date: 2 days ago
-:::::: commit date: 2 days ago
-config: arm-randconfig-r2108-20261223 (https://download.01.org/0day-ci/archive/20261223/20261223171135.Y8kbZoE2-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 12.5.0
+url:    https://github.com/intel-lab-lkp/linux/commits/William-A-Kennington-III/dt-bindings-soc-nuvoton-npcm-gcr-Add-nuvoton-disable-gfx/20261222-101842
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
+patch link:    https://lore.kernel.org/r/20261222101842.848164-1-william%40wkennington.com
+patch subject: [PATCH] dt-bindings: soc: nuvoton: npcm-gcr: Add nuvoton,disable-gfx
+config: powerpc-allnoconfig (https://download.01.org/0day-ci/archive/20261224/20261224050052.EFsg17Qr-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224050052.EFsg17Qr-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261223171135.Y8kbZoE2-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224050052.EFsg17Qr-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> arch/arm/mach-npcm/platsmp.c:108:14-35: WARNING: opportunity for ARRAY_END
+All errors (new ones prefixed by >>):
 
-vim +108 arch/arm/mach-npcm/platsmp.c
-
-94160556b49645d William A. Kennington III 2026-12-22  105
-94160556b49645d William A. Kennington III 2026-12-22  106  static void npcm7xx_cpu_die(unsigned int cpu)
-94160556b49645d William A. Kennington III 2026-12-22  107  {
-94160556b49645d William A. Kennington III 2026-12-22 @108  	u64 *stack = npcm7xx_cpu_die_stack +
-94160556b49645d William A. Kennington III 2026-12-22  109  		     ARRAY_SIZE(npcm7xx_cpu_die_stack);
-94160556b49645d William A. Kennington III 2026-12-22  110
-94160556b49645d William A. Kennington III 2026-12-22  111  	local_fiq_disable();
-94160556b49645d William A. Kennington III 2026-12-22  112
-94160556b49645d William A. Kennington III 2026-12-22  113  	asm volatile("mov\tsp, %0\n\t"
-94160556b49645d William A. Kennington III 2026-12-22  114  		     "mov\tfp, #0\n\t"
-94160556b49645d William A. Kennington III 2026-12-22  115  		     "bx\t%1"
-94160556b49645d William A. Kennington III 2026-12-22  116  		     :
-94160556b49645d William A. Kennington III 2026-12-22  117  		     : "r" (stack), "r" (npcm7xx_cpu_reset)
-94160556b49645d William A. Kennington III 2026-12-22  118  		     : "memory");
-94160556b49645d William A. Kennington III 2026-12-22  119
-94160556b49645d William A. Kennington III 2026-12-22  120  	unreachable();
-94160556b49645d William A. Kennington III 2026-12-22  121  }
-94160556b49645d William A. Kennington III 2026-12-22  122
+   Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.example.dts:46.41-50.11: ERROR (duplicate_label): /example-1/system-controller@f0800000: Duplicate label 'gcr' on /example-1/system-controller@f0800000 and /example-0/syscon@800000
+>> ERROR: Input tree has errors, aborting (use -f to force output)
 
 -- 
 0-DAY CI Kernel Test Service
